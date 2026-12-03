@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="guide.css?v=b6b322c9">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
-<link rel="stylesheet" href="layout.css?v=fb280cbb">
+<link rel="stylesheet" href="layout.css?v=eb58a6ef">
 <script src="layout.js?v=19de74b9"></script>
 </head>
 <body class="pg-norm chapter">
@@ -52,6 +52,8 @@
 </table></div>
 <p>הפתרון: לפרק. אבל לא כל פירוק טוב. שלוש תכונות רצויות של פירוק:</p>
 <ol><li><strong>משמר מידע</strong> (lossless join) — הצירוף מחזיר בדיוק את היחס המקורי.</li><li><strong>משמר תלויות</strong> (dependency preservation) — אפשר לבדוק כל תלות בלי לחשב צירוף.</li><li><strong>בלי כפילות מידע</strong> — זה מה שהצורות הנורמליות מודדות.</li></ol>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>שלוש הדרישות — ועל אחת אי אפשר לוותר</div><p>אי אפשר תמיד לקבל את שלושתן יחד. משמר מידע הוא הדרישה ש״על זה אי אפשר לוותר״. שימור תלויות — ״שם שהוא קצת מטעה״: הכוונה היא ליכולת לאכוף את התלויות בלי לחשב צירוף.</p></div>
+<div class="box tip"><h4>אנלוגיה מההרצאה: דחיסה</h4><p>פירוק משמר מידע הוא כמו דחיסה ללא אובדן (zip): אפשר לשחזר בדיוק את המקור. פירוק שאינו משמר הוא כמו JPEG — משהו הולך לאיבוד.</p><p>והמידע הוא לא רק הערכים, אלא גם <b>הקשרים ביניהם</b>: ״אבל יכול שאיבדתי את הקשר בין תעודת זהות לכתובת״. כל הערכים עדיין שם, אבל אי אפשר לדעת מה שייך למה.</p></div>
 </section>
 
 <section id="lossless">
@@ -67,9 +69,37 @@
 <div class="box rule"><h4>משפט הפירוק (לשתי תבניות)</h4><p>הפירוק של R ל־R1, R2 משמר מידע אם לפחות אחת מהתלויות הבאות ב־<code class="xp">F⁺</code>:</p>
 <p class="mathline"><code class="xp">R1 ∩ R2 → R1</code></p>
 <p class="mathline"><code class="xp">R1 ∩ R2 → R2</code></p>
-<p>כלומר: החיתוך הוא מפתח־על של אחד החלקים. בודקים בעזרת הסגור של החיתוך.</p></div>
+<p>כלומר: החיתוך הוא מפתח־על של אחד החלקים. בודקים בעזרת הסגור של החיתוך.</p>
+<p><b>״אם ורק אם״:</b> המרצה (30/11): ״תכתבו במחברות אם ורק אם״ — כל עוד האילוצים הם תלויות פונקציונליות בלבד, כמו בקורס. עם אילוצים מסוג אחר (למשל תלויות רב־ערכיות) הכיוון ההפוך כבר לא נכון, ונשאר רק ״אם״.</p></div>
+<div class="box tip"><h4>האינטואיציה: למה החיתוך צריך להיות מפתח</h4><p>אם החיתוך הוא מפתח של אחד החלקים, כל ערך של החיתוך מופיע בחלק הזה <b>פעם אחת בלבד</b>. לכן כל שורה מהחלק השני מתחברת לשורה אחת לכל היותר, ולא נוצרות שורות חדשות.</p><p>ב־Amt-scheme זה בדיוק מה שנשבר: הסכום 1500 מופיע פעמיים בכל צד, ולכן הצירוף מייצר 2 × 2 = 4 שורות, שתיים מהן מזויפות.</p></div>
 <p>דוגמה: <code class="xp">Lending</code> ל־<code class="xp">R1=(branch-name, assets, branch-city)</code> ו־<code class="xp">R2=(branch-name, loan-number, customer-name, amount)</code>. החיתוך הוא branch-name, ו־<code class="xp">branch-name → assets, branch-city</code>, כלומר החיתוך קובע את כל R1. משמר מידע.</p>
-<div class="box warn"><h4>פירוק ליותר משתי תבניות</h4><p>המשפט מדבר על שתי תבניות. לפירוק ל־3 תבניות ומעלה משתמשים ב<strong>שיטת הטבלה</strong> (chase) — ראה שאלה 7 בתרגיל 6.</p></div>
+<div class="box rule"><h4>מה אם amount היה קובע את הלקוח? (מההרצאה, 30/11)</h4><p>נניח — רק לצורך הדוגמה, זו הנחה לא סבירה — שמתקיימת התלות:</p>
+<p class="mathline"><code class="xp">amount → customer-name</code></p>
+<p><b>שלב 1: היחס שבשקף כבר אינו חוקי.</b> יש בו שתי הלוואות של 1500 עם לקוחות שונים (Avivi ו־Lerner). שתי שורות שמסכימות על amount ונבדלות ב־customer-name מפרות את התלות.</p>
+<p><b>שלב 2: מתקנים את היחס.</b> למשל משנים את הסכום של ההלוואה של Lerner ל־1700.</p>
+<p><b>שלב 3: בודקים שוב את הפירוק.</b> החיתוך של Amt-scheme ו־Loan-scheme הוא amount. עכשיו:</p>
+<p class="mathline"><code class="xp">amount → customer-name, amount</code></p>
+<p>כלומר amount קובע את כל Amt-scheme — הוא מפתח שלה. לפי המשפט הפירוק משמר מידע, ובאמת: כל ערך של amount מופיע ב־Amt-scheme פעם אחת, ואין יותר שורות מזויפות.</p>
+<p class="sxnote">המסקנה: המשפט מדבר על <b>יחסים חוקיים</b> בלבד. אותו פירוק יכול להיות משמר או לא — לפי האילוצים.</p></div>
+<div class="box warn"><h4>פירוק ליותר משתי תבניות</h4><p>המשפט מדבר על שתי תבניות. לפירוק ל־3 תבניות ומעלה משתמשים ב<strong>שיטת הטבלה</strong> (chase) — ראה שאלה 7 בתרגיל 6.</p><p>באלגוריתמי הפירוק עצמם (BCNF ו־3NF) משתמשים בפועל רק בפירוק לשתיים בכל צעד. פירוק ישיר ל־n תבניות ״דורש אלגוריתמיקה מורכבת״, ״ואנחנו לא נעשה את זה בקורס שלנו״.</p></div>
+<h3 id="lending3">Lending עד הסוף: שלוש תבניות (מההרצאה, 30/11)</h3>
+<p>התבנית והתלויות:</p>
+<p class="mathline"><code class="xp">Lending = (branch-name, assets, branch-city, loan-number, customer-name, amount)</code></p>
+<p class="mathline"><code class="xp">branch-name → assets, branch-city</code></p>
+<p class="mathline"><code class="xp">loan-number → amount, branch-name</code></p>
+<div class="box rule"><h4>שלב 1: Lending ל־Branch ול־Borrow</h4>
+<p class="mathline"><code class="xp">Branch = (branch-name, assets, branch-city)</code></p>
+<p class="mathline"><code class="xp">Borrow = (branch-name, loan-number, customer-name, amount)</code></p>
+<p>החיתוך הוא branch-name. מחשבים את הסגור שלו:</p><ol class="calcsteps" dir="ltr"><li>result = branch-name</li><li>branch-name → assets, branch-city &nbsp;⇒&nbsp; + assets, branch-city &nbsp;= branch-name, assets, branch-city</li></ol><p class="mathline"><code class="xp">branch-name⁺ = branch-name, assets, branch-city</code></p>
+<p>הסגור מכיל את כל Branch, ולכן החיתוך הוא מפתח של Branch, והפירוק משמר מידע.</p></div>
+<div class="box rule"><h4>שלב 2: Borrow ל־Loan-info ול־Owners</h4>
+<p class="mathline"><code class="xp">Loan-info = (loan-number, amount, branch-name)</code></p>
+<p class="mathline"><code class="xp">Owners = (loan-number, customer-name)</code></p>
+<p><b>משמר מידע?</b> החיתוך הוא loan-number:</p><ol class="calcsteps" dir="ltr"><li>result = loan-number</li><li>loan-number → amount, branch-name &nbsp;⇒&nbsp; + amount, branch-name &nbsp;= loan-number, amount, branch-name</li><li>branch-name → assets, branch-city &nbsp;⇒&nbsp; + assets, branch-city &nbsp;= loan-number, amount, branch-name, assets, branch-city</li></ol><p class="mathline"><code class="xp">loan-number⁺ ⊇ loan-number, amount, branch-name</code></p>
+<p>הסגור מכיל את כל Loan-info — כן, משמר מידע.</p>
+<p><b>משמר תלויות?</b> כל תלות נמצאת בשלמותה בתבנית אחת: <bdi dir="ltr">branch-name → assets, branch-city</bdi> בתוך Branch, ו־<bdi dir="ltr">loan-number → amount, branch-name</bdi> בתוך Loan-info — כן.</p>
+<p><b>BCNF?</b></p><ul><li>ב־Branch אגף השמאל היחיד הוא branch-name, והוא מפתח של Branch.</li><li>ב־Loan-info אגף השמאל היחיד הוא loan-number, והוא מפתח של Loan-info.</li><li>ב־Owners אין תלות לא טריוויאלית: ללקוח כמה הלוואות, והלוואה יכולה להיות משותפת.</li></ul><p>שלוש התבניות ב־BCNF.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>״המקרה האידיאלי״</div><p>הפירוק משמר מידע, משמר תלויות ונקי מכפילות. ועוד דבר: כל תלות הפכה ל<b>אילוץ מפתח</b> — כדי לאכוף אותה מספיק להגדיר primary key, וזה קל מאוד.</p></div>
 </section>
 
 <section id="preserve">
@@ -77,6 +107,9 @@
 <p>אם תלות מתפצלת בין שתי תבניות, כל עדכון מחייב לחשב צירוף כדי לבדוק אותה. <strong>הצמצום</strong> <code class="xp">Fi</code> של F ל־Ri הוא קבוצת התלויות ב־<code class="xp">F⁺</code> שכל התכונות שלהן ב־Ri. הפירוק משמר תלויות אם:</p>
 <p class="mathline"><code class="xp">(F1 ∪ F2 ∪ … ∪ Fn)⁺ = F⁺</code></p>
 <p>תמיד מתקיים ⊆. בפועל בודקים: לכל תלות <code class="xp">α→β</code> ב־F, מחשבים את <code class="xp">α⁺</code> לפי <code class="xp">F1 ∪ … ∪ Fn</code> ובודקים ש־<code class="xp">β ⊆ α⁺</code>.</p>
+<div class="box rule" id="pres11"><h4>דוגמה מההרצאה: פירוק שאינו משמר תלויות</h4>
+<p class="mathline"><code class="xp">R = (A, B, C, D)</code></p><p class="mathline"><code class="xp">F = { A → B,  B → C,  D → B }</code></p><p class="mathline"><code class="xp">R1 = AB ,  R2 = BC ,  R3 = CD</code></p>
+<div class="p11"></div></div>
 <div class="box tip"><h4>קיצור דרך</h4><p>אם כל תלות ב־F נמצאת בשלמותה בתבנית אחת — הפירוק משמר תלויות. ההפך לא נכון: תלות שמתפצלת עדיין יכולה לנבוע מהצמצומים. במקרה כזה חייבים לחשב.</p></div>
 </section>
 
@@ -85,6 +118,15 @@
 <div class="box rule"><h4>הגדרה</h4><p>R ב־BCNF ביחס ל־F אם לכל תלות <code class="xp">α→β</code> ב־<code class="xp">F⁺</code> (כש־<code class="xp">α, β ⊆ R</code>) מתקיים לפחות אחד:</p>
 <ul><li><code class="xp">α→β</code> טריוויאלית (<code class="xp">β ⊆ α</code>)</li><li>α מפתח־על של R</li></ul>
 <p>בסיס נתונים ב־BCNF אם כל התבניות בו ב־BCNF.</p></div>
+<div class="box rule"><h4>מאיפה ההגדרה באה: איזו תלות <b>לא</b> יוצרת כפילות?</h4>
+<p>שאלה בסגנון מבחן מההרצאה: ״תלויות פונקציונליות במקרה הכללי מכניסות כפילות מידע — הסבר ונמק״.</p>
+<p class="mathline"><code class="xp">R = (A, B, C, D) ,   F = { A → B }</code></p>
+<div class="tbl"><table dir="ltr"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>1</td><td>2</td><td>4</td><td>5</td></tr></table></div>
+<p>היחס חוקי. אבל בשורה השנייה הערך B=2 ידוע מראש: A=1 כבר הופיע עם B=2, והתלות מחייבת אותו ערך. הוא נשמר פעמיים — זו כפילות.</p>
+<p>מתי תלות <b>לא</b> יוצרת כפילות? רק בשני מקרים:</p>
+<ul><li><b>היא טריוויאלית</b> (β ⊆ α), למשל <bdi dir="ltr">ABC → C</bdi> — היא לא מגבילה שום ערך.</li><li><b>α מפתח־על</b> — אז כל ערך של α מופיע פעם אחת בלבד, ואין ״חזרה״ שתחייב ערך כפול.</li></ul>
+<p>ואלה בדיוק שני התנאים בהגדרה של BCNF. כלומר BCNF היא ״אין תלות שיוצרת כפילות״. המרצה: הצורות הנורמליות הן ״בסך הכל קטגוריה של כפילות מידע, לא שום דבר אחר״.</p>
+<p class="sxnote">BCNF היא תכונה של <b>תבנית</b>, ולא קשורה לשאלה אם הפירוק משמר מידע. פירוק נמצא ב־BCNF אם כל התבניות שלו ב־BCNF.</p></div>
 <p>במילים: כל דבר שקובע משהו הוא מפתח. ב־lending, <code class="xp">branch-name → assets</code> מפר BCNF — branch-name אינו מפתח של lending — וזו בדיוק הסיבה לכפילות.</p>
 <pre class="algo" dir="ltr">result = {R}
 while (result contains a scheme Ri not in BCNF)
@@ -110,17 +152,18 @@ if no scheme in result contains a candidate key of R
   result = result ∪ {any candidate key of R}</pre>
 <div class="tbl"><table>
 <tr><th>צורה</th><th>תנאי</th><th>פירוק משמר מידע</th><th>משמר תלויות</th></tr>
-<tr><td><strong>1NF</strong></td><td>כל הערכים אטומיים — אין רשימות, קבוצות או תכונות מורכבות</td><td>—</td><td>—</td></tr>
-<tr><td><strong>2NF</strong></td><td>1NF, וכל תכונה לא־ראשונית תלויה תלות <strong>שלמה</strong> במפתח קביל — לא בחלק ממנו</td><td>—</td><td>—</td></tr>
+<tr><td><strong>1NF</strong> <span class="scopetag">לא נלמד</span></td><td>כל הערכים אטומיים — אין רשימות, קבוצות או תכונות מורכבות</td><td>—</td><td>—</td></tr>
+<tr><td><strong>2NF</strong> <span class="scopetag">לא נלמד</span></td><td>1NF, וכל תכונה לא־ראשונית תלויה תלות <strong>שלמה</strong> במפתח קביל — לא בחלק ממנו</td><td>—</td><td>—</td></tr>
 <tr><td><strong>3NF</strong></td><td>ההגדרה למעלה</td><td>תמיד</td><td>תמיד (באלגוריתם הסינתזה)</td></tr>
 <tr><td><strong>BCNF</strong></td><td>כל אגף שמאל לא־טריוויאלי הוא מפתח־על</td><td>תמיד</td><td>לא תמיד</td></tr>
-<tr><td><strong>4NF</strong></td><td>כמו BCNF, גם עבור תלויות רב־ערכיות</td><td>תמיד</td><td>לא תמיד</td></tr>
+<tr><td><strong>4NF</strong> <span class="scopetag">מחוץ לתחום</span></td><td>כמו BCNF, גם עבור תלויות רב־ערכיות</td><td>תמיד</td><td>לא תמיד</td></tr>
 </table></div>
 <p class="sxnote">תלות שלמה: <code class="xp">α→β</code> שלמה אם הורדת כל תכונה מ־α שוברת אותה. תבנית שכל המפתחות הקבילים שלה בני תכונה אחת היא תמיד ב־2NF.</p>
 </section>
 
 <section id="mvd">
 <h2>תלויות רב־ערכיות ו־4NF</h2>
+<div class="lec scope"><div class="lech"><span class="lect">היקף החומר</span>לא נלמד בהרצאה (נכון ל־30/11)</div><p>המרצה: BCNF היא הצורה החזקה ביותר בקורס, ו־3NF תילמד בשבוע הבא. 4NF ותלויות רב־ערכיות ״מחוץ לתחום״, וגם 1NF ו־2NF ״לא נלמד״. הפרק נשאר כאן למקרה שהנושא מופיע בתרגיל 6 — כדאי לבדוק בדף התרגיל.</p></div>
 <p>לפעמים אין שום תלות פונקציונלית, ובכל זאת יש כפילות. בדוגמה מהמצגת, ללקוח יכולות להיות כמה הלוואות וכמה כתובות, והן בלתי תלויות זו בזו:</p>
 <p class="mathline"><code class="xp">BC = (loan-number, customer-name, street, customer-city)</code></p>
 <p class="mathline"><code class="xp">customer-name →→ street, customer-city</code></p>
@@ -196,6 +239,6 @@ while (result contains a scheme Ri not in 4NF)
 </main>
 </div>
 <script src="guide.js?v=8c3c214b"></script>
-<script src="gstep.js?v=2d3baaee"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=32771505"></script><script src="normpage.js?v=5fb79501"></script>
+<script src="gstep.js?v=2d3baaee"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=308f777b"></script><script src="normpage.js?v=55c308f6"></script>
 </body>
 </html>

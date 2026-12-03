@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="guide.css?v=b6b322c9">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
-<link rel="stylesheet" href="layout.css?v=fb280cbb">
+<link rel="stylesheet" href="layout.css?v=eb58a6ef">
 <script src="layout.js?v=19de74b9"></script>
 </head>
 <body class="pg-fd chapter">
@@ -81,10 +81,15 @@
 <div class="box rule"><h4>הסגור של <bdi dir="ltr">F</bdi></h4><p><bdi dir="ltr">F</bdi>⁺ היא קבוצת <strong>כל</strong> התלויות שנובעות מ־<bdi dir="ltr">F</bdi> — כל תלות שמתקיימת בכל יחס שמקיים את <bdi dir="ltr">F</bdi>. למשל <bdi dir="ltr">A → H</bdi> שייכת ל־<bdi dir="ltr">F</bdi>⁺ אף שאינה ב־<bdi dir="ltr">F</bdi>:</p>
 <p class="mathline"><code class="xp">A → H ∈ F⁺</code></p></div>
 
-<p>בדיקה עצמית — הסגורים של קבוצות תכונות בדוגמה (השיטה בפרק <a href="#closure">סגור α⁺</a>):</p>
+<p>הסגורים של קבוצות תכונות בדוגמה הזו מחושבים צעד אחרי צעד בפרק <a href="#closure">סגור α⁺</a>, והמפתח הקביל בפרק <a href="#keys">מפתח קביל</a>. התוצאות שם:</p>
 <p class="mathline"><code class="xp">A⁺ = ABCH</code></p>
-<p class="mathline"><code class="xp">AG⁺ = ABCGHI</code></p>
-<p>הסגור של <bdi dir="ltr">AG</bdi> הוא כל <bdi dir="ltr">R</bdi>, ואף תת־קבוצה שלו אינה מספיקה (<bdi dir="ltr">A</bdi>⁺ ו־<bdi dir="ltr">G</bdi>⁺ קטנים מ־<bdi dir="ltr">R</bdi>). לכן <bdi dir="ltr">AG</bdi> הוא מפתח קביל — והיחיד בתבנית הזו.</p>
+<p class="mathline"><code class="xp">AG⁺ = ABCGHI = R</code></p>
+<p>לכן <bdi dir="ltr">AG</bdi> הוא מפתח־על, ומאלגוריתם המפתח הקביל יוצא שהוא גם המפתח הקביל היחיד.</p>
+<div class="box rule"><h4>״למה תלות היא אילוץ״ — דוגמה מהחיים</h4><p>המרצה הביא טבלת תשלומים של מדור שכר לימוד:</p>
+<p class="mathline"><code class="xp">Payments = (student-id, first-name, last-name, user, date, amount)</code></p>
+<p>לסטודנט יש הרבה תשלומים, ולכן <bdi dir="ltr">student-id</bdi> חוזר בהרבה שורות. אבל בכל השורות האלה השם ושם המשתמש חייבים להיות זהים:</p>
+<p class="mathline"><code class="xp">student-id → first-name, last-name, user</code></p>
+<p>אם אותו <bdi dir="ltr">student-id</bdi> מופיע פעם עם ״יוסי״ ופעם עם ״נעמה״, ״זו בוודאות שגיאה״. שום טיפוס, מפתח או מפתח זר לא תופסים את זה — רק התלות.</p></div>
 
 <h3 id="fd-notation">סימון — מה נכון לכתוב</h3>
 <div class="tbl"><table>
@@ -137,14 +142,33 @@
 <tr><th>כלל</th><th>אם</th><th>אז</th><th>דוגמה</th></tr>
 <tr><td><strong>איחוד</strong> (union)</td><td><code class="xp">α→β, α→γ</code></td><td><code class="xp">α→βγ</code></td><td><code class="xp">C→B, C→D</code> ⇐ <code class="xp">C→BD</code></td></tr>
 <tr><td><strong>פירוק</strong> (decomposition)</td><td><code class="xp">α→βγ</code></td><td><code class="xp">α→β, α→γ</code></td><td><code class="xp">A→BCE</code> ⇐ <code class="xp">A→B</code></td></tr>
-<tr><td><strong>טרנזיטיביות מדומה</strong> (pseudotransitivity)</td><td><code class="xp">α→β, γβ→δ</code></td><td><code class="xp">αγ→δ</code></td><td><code class="xp">C→B</code>, ומ־<code class="xp">BD</code>… ראה תרגיל 5 שאלה 3</td></tr>
+<tr><td><strong>טרנזיטיביות מדומה</strong> (pseudotransitivity)</td><td><code class="xp">α→β, γβ→δ</code></td><td><code class="xp">αγ→δ</code></td><td>בדוגמת ההרצאה: <code class="xp">A→C, CG→I</code> ⇐ <code class="xp">AG→I</code></td></tr>
 </table></div>
+<h3 id="arm-proofs">הוכחת הכללים הנגזרים — ״עם מילים״</h3>
+<p>במבחן המרצה מצפה ״לראות קצת יותר מילים״: בכל שורה כותבים מאיזה כלל היא נובעת ובאילו תלויות משתמשים.</p>
+<div class="box rule"><h4>כלל הפירוק</h4><p>נתון:</p><p class="mathline"><code class="xp">α → βγ</code></p>
+<div class="steps proof">
+<p><b>1.</b> לפי רפלקסיביות, כי <bdi dir="ltr">β ⊆ βγ</bdi>:</p><p class="mathline"><code class="xp">βγ → β</code></p>
+<p><b>2.</b> מהנתון ומשורה 1, לפי טרנזיטיביות:</p><p class="mathline"><code class="xp">α → β</code></p>
+<p><b>3.</b> באותו אופן, רפלקסיביות (<bdi dir="ltr">γ ⊆ βγ</bdi>) ואז טרנזיטיביות:</p><p class="mathline"><code class="xp">α → γ</code></p></div></div>
+<div class="box rule"><h4>כלל האיחוד</h4><p>נתון:</p><p class="mathline"><code class="xp">α → β ,   α → γ</code></p>
+<div class="steps proof">
+<p><b>1.</b> השלמה של <bdi dir="ltr">α → β</bdi> בעזרת α (ו־<bdi dir="ltr">αα = α</bdi>):</p><p class="mathline"><code class="xp">α → αβ</code></p>
+<p><b>2.</b> השלמה של <bdi dir="ltr">α → γ</bdi> בעזרת β:</p><p class="mathline"><code class="xp">αβ → βγ</code></p>
+<p><b>3.</b> משורות 1 ו־2, לפי טרנזיטיביות:</p><p class="mathline"><code class="xp">α → βγ</code></p></div>
+<p class="sxnote">את ההוכחה הזו המרצה עשה בהרצאת הבוקר של 23/11, שההקלטה שלה חסרה ב־Panopto.</p></div>
+<div class="box rule"><h4>טרנזיטיביות מדומה — על דוגמת ההרצאה</h4><p>נתון:</p><p class="mathline"><code class="xp">A → C ,   CG → I</code></p>
+<div class="steps proof">
+<p><b>1.</b> השלמה של <bdi dir="ltr">A → C</bdi> בעזרת G:</p><p class="mathline"><code class="xp">AG → CG</code></p>
+<p><b>2.</b> משורה 1 ומ־<bdi dir="ltr">CG → I</bdi>, לפי טרנזיטיביות:</p><p class="mathline"><code class="xp">AG → I</code></p></div>
+<p>ובאותה דוגמה, לפי איחוד:</p><p class="mathline"><code class="xp">CG → H ,  CG → I   ⇒   CG → HI</code></p>
+<p>בדיקה בסגור: <bdi dir="ltr">I</bdi> שייכת ל־<bdi dir="ltr">AG⁺ = ABCGHI</bdi>.</p></div>
 <div class="box rule"><h4>נאותות ושלמות (ארמסטרונג, 1974)</h4><p><strong>נאותה</strong> (sound): כל תלות שמסיקים בכללים מתקיימת בכל יחס חוקי. <strong>שלמה</strong> (complete): בכללים אפשר להסיק את כל התלויות ב־<code class="xp">F⁺</code>.</p></div>
 </section>
 
 <section id="closure">
 <h2>סגור של קבוצת תכונות α⁺</h2>
-<p>לחשב את כל <code class="xp">F⁺</code> זה אקספוננציאלי. במקום זה מחשבים את <strong>הסגור של קבוצת תכונות</strong>: כל התכונות ש־α קובעת.</p>
+<p>לחשב את כל <code class="xp">F⁺</code> זה אקספוננציאלי: כבר מרפלקסיביות לבדה, כל אחת מ־<code class="xp">2^|R|</code> תתי־הקבוצות של R היא אגף שמאל של תלות טריוויאלית. לעומת זאת α⁺ חסומה בגודל R. (המרצה: לא יבקשו לחשב את F⁺ או את גודלה; כן צריך לדעת להכריע אם תלות שייכת לה.) במקום זה מחשבים את <strong>הסגור של קבוצת תכונות</strong>: כל התכונות ש־α קובעת.</p>
 <p class="mathline"><code class="xp">α⁺ = { A ∈ R | α→A ∈ F⁺ }</code></p>
 <div class="tbl"><table><tr><th>האלגוריתם</th><th>שימוש</th></tr>
 <tr><td><pre class="algo" dir="ltr">result = α
@@ -155,6 +179,35 @@ repeat
 until no change</pre></td><td><p><strong>האם <code class="xp">α→β ∈ F⁺</code>?</strong> בודקים אם <code class="xp">β ⊆ α⁺</code>. זו הדרך הקצרה ביותר לענות על ״האם התלות נובעת״.</p><p><strong>האם α מפתח־על?</strong> בודקים אם <code class="xp">α⁺ = R</code>.</p></td></tr></table></div>
 
 <div class="ex gstep" data-gen="f-closA"><div class="q"><b>דוגמה</b>על <code class="xp">R=(A,B,C,D,E)</code> עם <code class="xp">F={A→BCE, CD→E, B→D, E→A, C→B}</code>, חשב את <code class="xp">A⁺</code>.</div></div>
+<h3 id="clo-lecture">הדוגמה של ההרצאה, ״בסדר הכי גרוע״</h3>
+<p>המרצה חישב את <bdi dir="ltr">A⁺</bdi> על הדוגמה הקבועה, וסידר את התלויות בכוונה בסדר הגרוע ביותר (״מסיבות דידקטיות... זה הסדר הכי גרוע״), כדי שיהיו כמה מעברים. כאן רואים כל מעבר וכל תלות שנבדקה:</p>
+<div class="ex gstep" data-gen="f-lecA"><div class="q"><b>דוגמה מההרצאה</b>על <code class="xp">R=(A,B,C,G,H,I)</code> עם התלויות בסדר <code class="xp">CG→H, CG→I, B→H, A→B, A→C</code>, חשב את <code class="xp">A⁺</code>.</div></div>
+<div class="ex gstep" data-gen="f-lecAG"><div class="q"><b>דוגמה מההרצאה</b>באותה תבנית ובאותו סדר, חשב את <code class="xp">AG⁺</code>. האם <code class="xp">AG</code> מפתח־על?</div></div>
+
+<div class="box rule"><h4>למה האלגוריתם נכון, ומתי הוא עוצר</h4>
+<p><b>נכונות (סקיצה מההרצאה, באינדוקציה):</b> בכל שלב מתקיים <bdi dir="ltr">result ⊆ α⁺</bdi>.</p>
+<ul><li><b>בסיס:</b> לפי רפלקסיביות <bdi dir="ltr">α → α</bdi>, ולכן <bdi dir="ltr">α ⊆ α⁺</bdi>.</li>
+<li><b>צעד:</b> נניח <bdi dir="ltr">α → result</bdi>, ו־<bdi dir="ltr">β → γ</bdi> ב־F עם <bdi dir="ltr">β ⊆ result</bdi>. לפי רפלקסיביות <bdi dir="ltr">result → β</bdi>, ולכן לפי טרנזיטיביות <bdi dir="ltr">α → γ</bdi>. לפי איחוד:</li></ul>
+<p class="mathline"><code class="xp">α → result ∪ γ</code></p>
+<p>(המרצה לא הוכיח את הכיוון ההפוך — שבסיום מתקבל בדיוק α⁺ ולא פחות.)</p>
+<p><b>עצירה:</b> בכל מעבר שאינו האחרון נוספת לפחות תכונה אחת, ולכן יש לכל היותר |R| מעברים כאלה.</p>
+<p><b>סיבוכיות:</b> כל מעבר עובר על |F| תלויות, ומספר המעברים חסום בערך ב־<bdi dir="ltr">min(|F|, |R|) + 1</bdi>. המקרה הגרוע: שרשרת שעוברים עליה בסדר הפוך, כך שבכל מעבר נוספת תכונה אחת:</p></div>
+<div class="ex gstep" data-gen="f-chain"><div class="q"><b>דוגמה מההרצאה</b>על <code class="xp">R=(A,B,C,D)</code> עם התלויות בסדר <code class="xp">C→D, B→C, A→B</code>, חשב את <code class="xp">A⁺</code> וספור את המעברים.</div></div>
+
+<h3 id="clo-notin">איך מראים שתלות <b>אינה</b> ב־F⁺</h3>
+<p>שתי דרכים נכונות, ודרך אחת שאינה הוכחה. הדוגמה: האם <bdi dir="ltr">A → G</bdi> שייכת ל־F⁺ בדוגמת ההרצאה?</p>
+<div class="box rule"><h4>דרך א׳: סגור</h4><p>מחשבים את הסגור של אגף השמאל (בדוגמה למעלה):</p><p class="mathline"><code class="xp">A⁺ = ABCH</code></p><p><bdi dir="ltr">G</bdi> לא בפנים, ולכן:</p><p class="mathline"><code class="xp">A → G ∉ F⁺</code></p></div>
+<div class="box rule"><h4>דרך ב׳: יחס נגדי חוקי</h4><p>בונים שתי שורות שמסכימות <b>בדיוק</b> על <bdi dir="ltr">A⁺ = ABCH</bdi> ונבדלות בכל השאר:</p>
+<div class="tbl"><table dir="ltr"><tr><th></th><th>A</th><th>B</th><th>C</th><th>G</th><th>H</th><th>I</th></tr>
+<tr><td>t1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>t2</td><td>1</td><td>1</td><td>1</td><td>2</td><td>1</td><td>2</td></tr></table></div>
+<p>בודקים שהיחס חוקי — מקיים את כל F:</p>
+<ul><li><bdi dir="ltr">A → B ,  A → C</bdi>: ערכי A שווים, וגם ערכי B ו־C שווים ✓</li>
+<li><bdi dir="ltr">B → H</bdi>: ערכי B שווים, וגם ערכי H ✓</li>
+<li><bdi dir="ltr">CG → H ,  CG → I</bdi>: ערכי CG הם (1,1) ו־(1,2) — שונים, אז אין מה לבדוק ✓</li></ul>
+<p>אבל ערכי A שווים וערכי G שונים, כלומר <bdi dir="ltr">A → G</bdi> מופרת ביחס חוקי. זו הוכחה שהיא אינה ב־F⁺. המרצה: ״זה תרגיל נחמד לעשות באמת. אני מציע לכל אחד״.</p></div>
+<div class="box warn"><h4>זו לא הוכחה</h4><p>״ניסיתי שרשראות של כללים ולא הצלחתי להגיע ל־<bdi dir="ltr">A → G</bdi>, אז היא לא נכונה״ — אינה הוכחה. אולי פשוט לא מצאת את השרשרת.</p></div>
+
 </section>
 
 <section id="keys">
@@ -165,6 +218,9 @@ for each attribute A in result
   if (result − A)⁺ = R
     result = result − A</pre>
 <div class="ex gstep" data-gen="f-key"><div class="q"><b>דוגמה</b>מצא מפתח קביל של <code class="xp">R=(A,B,C,D,E)</code> עם <code class="xp">F={A→BCE, CD→E, B→D, E→A, C→B}</code>.</div></div>
+<div class="ex gstep" data-gen="f-lecKey"><div class="q"><b>דוגמה מההרצאה</b>מצא מפתח קביל של <code class="xp">R=(A,B,C,G,H,I)</code> עם <code class="xp">F={A→B, A→C, CG→H, CG→I, B→H}</code>, בהסרה משמאל לימין.</div></div>
+<div class="ex gstep" data-gen="f-twoKeys"><div class="q"><b>דוגמה מההרצאה</b>מצא מפתח קביל של <code class="xp">R=(A,B,C)</code> עם <code class="xp">F={A→B, B→A}</code>. מה קורה אם משנים את סדר ההסרה?</div></div>
+
 <div class="box tip"><h4>קיצורי דרך למציאת כל המפתחות</h4>
 <ul><li>תכונה שלא מופיעה באף אגף ימין <strong>חייבת</strong> להיות בכל מפתח — אף אחד לא קובע אותה.</li>
 <li>תכונה שמופיעה רק באגף ימין (ולא באף אגף שמאל) לא תהיה באף מפתח.</li>
@@ -185,6 +241,7 @@ for each attribute A in result
 <tr><td><code class="xp">E→AD</code>, <code class="xp">E→H</code> (מ־F1)</td><td>F2</td><td><code class="xp">E⁺ = ACDEH</code></td><td>✓</td></tr>
 </table></div>
 <p>כל תלות בכל צד נובעת מהצד השני — הקבוצות שקולות. F2 פשוטה יותר: זה בדיוק מה שהכיסוי הקנוני עושה.</p>
+<div class="box tip"><h4>טיפ מההרצאה: עוצרים את הסגור מוקדם</h4><p>כשבודקים אם <bdi dir="ltr">α → β</bdi> נובעת, עוצרים את חישוב <bdi dir="ltr">α⁺</bdi> ברגע ש־β כולה בפנים (״אני יכול לעצור פה למרות שאולי יש עוד דברים״). למשל בבדיקת <bdi dir="ltr">A → CD</bdi> לפי F1, אחרי <bdi dir="ltr">A → C</bdi> ו־<bdi dir="ltr">AC → D</bdi> כבר יש <bdi dir="ltr">ACD</bdi> — אין צורך להמשיך.</p><p>שקילות היא יחס שקילות: רפלקסיבית, סימטרית וטרנזיטיבית.</p></div>
 </section>
 
 <section id="canon">
@@ -193,6 +250,23 @@ for each attribute A in result
 <p>תכונה שאפשר להוריד מתלות בלי לשנות את <code class="xp">F⁺</code>. עבור <code class="xp">α→β</code> ב־F:</p>
 <ul><li><strong>A עודפת באגף שמאל</strong> אם <code class="xp">(α−A)→β</code> נובעת מ־F. בודקים: <code class="xp">β ⊆ (α−A)⁺</code>, כשהסגור מחושב לפי F <strong>המקורית</strong>.</li>
 <li><strong>A עודפת באגף ימין</strong> אם F נובעת מ־F′ שבה התלות הוחלפה ב־<code class="xp">α→(β−A)</code>. בודקים: <code class="xp">A ∈ α⁺</code>, כשהסגור מחושב לפי <strong>F′</strong> — בלי A בתלות הזאת.</li></ul></div>
+<h3 id="canon-why">למה בודקים רק כיוון אחד</h3>
+<p>להוריד תכונה זה להחליף את F ב־F′. כדי שהן שקולות צריך שכל אחת תגרור את השנייה — אבל כיוון אחד תמיד נכון מעצמו, ורק את השני צריך לבדוק. המרצה: ״זה הכיוון המיידי. וזה כיוון שצריך לבדוק״, ו״התכוונתי למה הכיוון הזה הוא מיידי״ — כלומר צריך להבין את זה, לא רק לבצע.</p>
+<div class="tbl"><table><tr><th>מורידים תכונה</th><th>הכיוון המיידי (לא בודקים)</th><th>הכיוון שבודקים</th></tr>
+<tr><td>מאגף <b>ימין</b>: <code class="xp">α→β</code> הופכת ל־<code class="xp">α→(β−A)</code></td><td>F גוררת את F′, לפי כלל ה<b>פירוק</b></td><td>F′ גוררת את <code class="xp">α→β</code>: האם <code class="xp">A ∈ α⁺</code> לפי F′</td></tr>
+<tr><td>מאגף <b>שמאל</b>: <code class="xp">α→β</code> הופכת ל־<code class="xp">(α−A)→β</code></td><td>F′ גוררת את F, לפי <b>השלמה</b> (מוסיפים את A לשמאל)</td><td>F גוררת את <code class="xp">(α−A)→β</code>: האם <code class="xp">β ⊆ (α−A)⁺</code> לפי F</td></tr></table></div>
+
+<h3 id="canon-ex7">דוגמה מההרצאה: תכונה עודפת בכל אגף</h3>
+<div class="box rule"><h4>אגף ימין</h4><p>נתון:</p><p class="mathline"><code class="xp">F = { A → B,   D → AB,   C → E }</code></p><p>האם <bdi dir="ltr">B</bdi> עודפת ב־<bdi dir="ltr">D → AB</bdi>? אחרי ההסרה:</p><p class="mathline"><code class="xp">F′ = { A → B,   D → A,   C → E }</code></p><p>הכיוון המיידי: F גוררת את F′ (פירוק). הכיוון שבודקים: מחשבים את <bdi dir="ltr">D⁺</bdi> לפי F′:</p>
+<ol class="calcsteps" dir="ltr"><li>result = D</li><li>D→A &nbsp;⇒&nbsp; + A &nbsp;= AD</li><li>A→B &nbsp;⇒&nbsp; + B &nbsp;= ABD</li></ol><p class="mathline"><code class="xp">D⁺ = ABD</code></p><p><bdi dir="ltr">AB ⊆ ABD</bdi>, ולכן <bdi dir="ltr">B</bdi> עודפת.</p></div>
+<div class="box rule"><h4>אגף שמאל</h4><p>נתון:</p><p class="mathline"><code class="xp">F = { A → B,   D → A,   ADC → E }</code></p><p>האם <bdi dir="ltr">A</bdi> עודפת ב־<bdi dir="ltr">ADC → E</bdi>? הכיוון המיידי: <bdi dir="ltr">DC → E</bdi> גוררת את <bdi dir="ltr">ADC → E</bdi> (השלמה). הכיוון שבודקים: מחשבים את <bdi dir="ltr">DC⁺</bdi> לפי F <b>המקורית</b>:</p>
+<ol class="calcsteps" dir="ltr"><li>result = CD</li><li>D→A &nbsp;⇒&nbsp; + A &nbsp;= ACD</li><li>ADC→E &nbsp;⇒&nbsp; + E &nbsp;= ACDE</li><li>A→B &nbsp;⇒&nbsp; + B &nbsp;= ABCDE</li></ol><p class="mathline"><code class="xp">DC⁺ = ABCDE</code></p><p><bdi dir="ltr">E</bdi> בפנים, ולכן <bdi dir="ltr">A</bdi> עודפת: מחליפים את <bdi dir="ltr">ADC → E</bdi> ב־<bdi dir="ltr">DC → E</bdi>.</p></div>
+
+<div class="box tip"><h4>קיצורי דרך מההרצאה</h4><ul>
+<li><b>תכונה בודדת באגף שמאל לעולם אינה עודפת</b> — אין מה לבדוק (״קיצור מספר אחת... אין מה לבדוק״).</li>
+<li><b>תכונה שמופיעה בשני האגפים תמיד עודפת באגף ימין</b>, ורק שם. למשל ב־<bdi dir="ltr">AB → BC</bdi> ה־B שמימין עודפת, כי <bdi dir="ltr">AB → B</bdi> טריוויאלית.</li>
+<li>אם התכונה היחידה באגף ימין עודפת, מתקבלת תלות טריוויאלית — ומוחקים אותה.</li></ul></div>
+<div class="lec exam"><div class="lech"><span class="lect">חוזר כל שנה במבחן</span>אסור ״לצמצם״ כמו באלגברה</div><p>מ־<bdi dir="ltr">AB → BC</bdi> <b>אי אפשר</b> לעבור ל־<bdi dir="ltr">A → C</bdi>. מורידים רק תכונה שהוכחנו שהיא עודפת, אחת בכל פעם, עם חישוב סגור. ה־B מימין אכן עודפת (<bdi dir="ltr">AB → C</bdi>), אבל ה־B משמאל לא בהכרח. המרצה: ״לפעמים אני רואה את זה במבחן... כל שנה... 2 3 כאלה״.</p></div>
 <p><strong>כיסוי קנוני</strong> <code class="xp">F<sub>c</sub></code> הוא קבוצה שקולה ל־F, שאין בה תכונות עודפות, ולכל אגף שמאל בה יש תלות אחת. האלגוריתם:</p>
 <pre class="algo" dir="ltr">result = F
 repeat
@@ -201,6 +275,11 @@ repeat
   delete it
 until no change
 remove trivial f.d.'s</pre>
+<p class="sxnote">סדר הצעדים: במצגת (וב־Korth) מאחדים קודם ואז מורידים עודפות, בלולאה. המרצה הציג גם סדר אחר: קודם מורידים את כל העודפות, אחר כך מאחדים, ובסוף מוחקים תלויות טריוויאליות. שני הסדרים נכונים.</p>
+<h3 id="canon-lecture">שלוש דוגמאות מההרצאה</h3>
+<div class="ex gstep" data-gen="f-canonK"><div class="q"><b>דוגמה מההרצאה</b>חשב כיסוי קנוני של <code class="xp">F={A→BC, B→C, A→B, AB→C}</code> (הדוגמה של Korth, ש״כמעט מגוחכת״).</div></div>
+<div class="ex gstep" data-gen="f-canon9"><div class="q"><b>דוגמה מההרצאה</b>על <code class="xp">R=(A,B,C,D,E,G,H)</code> עם <code class="xp">F={AB→BC, C→AH, DE→GH, D→E}</code>, חשב כיסוי קנוני.</div></div>
+<div class="ex gstep" data-gen="f-canonTwo"><div class="q"><b>דוגמה מההרצאה</b>על <code class="xp">R=(A,B,C)</code> עם <code class="xp">F={AB→C, A→B, B→A}</code>: הראה שיש שני כיסויים קנוניים שונים.</div></div>
 <div class="box warn"><h4>שתי טעויות נפוצות</h4><p>1. בבדיקת אגף ימין, מחשבים את הסגור <strong>בלי</strong> התכונה שבודקים — אחרת היא תמיד ״נובעת״ מעצמה.</p><p>2. אחרי כל הורדה, F השתנתה. ממשיכים לבדוק לפי F החדשה, ומאחדים שוב אגפי שמאל שהפכו לזהים.</p></div>
 </section>
 
@@ -212,6 +291,7 @@ remove trivial f.d.'s</pre>
 <li><h3>״מצא מפתח קביל״</h3><p>התחל מהתכונות שלא מופיעות באף אגף ימין. הוסף תכונות עד ש־<code class="xp">α⁺ = R</code>, ובדוק מינימליות: הורדת כל תכונה מקטינה את הסגור.</p></li>
 <li><h3>״חשב F<sub>c</sub>״</h3><p>איחוד אגפים ← עודפות באגף שמאל ← עודפות באגף ימין ← שוב איחוד. בכל שלב כתוב את הסגור שהצדיק את ההורדה.</p></li>
 <li><h3>״הוכח מההגדרה״</h3><p>קח שתי שורות t1, t2 שמסכימות על אגף השמאל של המסקנה, והראה שהן מסכימות גם על אגף הימין — כל צעד מנומק בתלות נתונה.</p></li>
+<li><h3>״הראה ש־<bdi dir="ltr">α→β</bdi> אינה ב־<bdi dir="ltr">F⁺</bdi>״</h3><p>חשב α⁺ והראה ש־β לא בפנים, <b>או</b> בנה יחס חוקי של שתי שורות שמסכימות בדיוק על α⁺ ומפרות את התלות (<a href="#clo-notin">דוגמה</a>). ״ניסיתי ולא הצלחתי״ אינה הוכחה.</p></li>
 </ol>
 </section>
 
@@ -226,7 +306,12 @@ remove trivial f.d.'s</pre>
 <div class="lec exam"><div class="lech"><span class="lect">חוזר כל שנה במבחן</span>החץ הוא לא גרירה לוגית</div><p>קוראים ״α גורר β״, אבל α ו־β הן קבוצות של תכונות ולא פסוקים. לכן ״טרנזיטיביות, ברור״ אינה הוכחה — צריך להוכיח מההגדרה (ראה <a href="#fd-proof-ah">ההוכחה של <bdi dir="ltr">A → H</bdi></a>).</p></div>
 <div class="lec exam"><div class="lech"><span class="lect">חוזר כל שנה במבחן</span><code class="xp">t[α]</code> — לא π</div><p>הצמצום של שורה לתכונות α נכתב <code class="xp">t[α]</code>. לכתוב <code class="xp">π_α(t)</code> זו טעות: הטלה פועלת על יחסים. וכותבים <code class="xp">AC → D</code> בלי סוגריים מסולסלים.</p></div>
 <div class="lec key"><div class="lech"><span class="lect">דגש</span>התבנית היא קבוצת תכונות</div><p>בפרק הזה מתעלמים מטיפוסים ומאילוצים אחרים: <bdi dir="ltr">R</bdi> היא פשוט קבוצת תכונות, והאותיות היווניות הן תת־קבוצות שלה.</p></div>
-<div class="lec scope"><div class="lech"><span class="lect">היקף החומר</span>עד איפה הגענו</div><p>ההרצאה של 16/11 נעצרה בהגדרת <bdi dir="ltr">F</bdi>⁺. כללי ארמסטרונג, α⁺ והכיסוי הקנוני — בשבוע הבא (הם כבר מוסברים בעמוד הזה, לפי המצגת). החומר על מפתחות ותלויות נמצא במצגת נפרדת, ולא בחוברת.</p></div>
+<div class="lec scope"><div class="lech"><span class="lect">היקף החומר</span>עד איפה הגענו (נכון ל־30/11)</div><p>בהרצאות 23/11 ו־30/11 נלמדו: כללי ארמסטרונג והכללים הנגזרים, α⁺ (כולל נכונות וסיבוכיות), מפתח קביל, שקילות וכיסוי קנוני. ב־30/11 התחיל פרק התיכון והנרמול. החומר על מפתחות ותלויות נמצא במצגת נפרדת, ולא בחוברת.</p></div>
+<div class="lec exam"><div class="lech"><span class="lect">במבחן</span>הוכחה בכללי ארמסטרונג — ״עם מילים״</div><p>בכל שורה כותבים את שם הכלל ואת התלויות שבהן משתמשים (״אני מצפה לראות קצת יותר מילים״). ראה <a href="#arm-proofs">ההוכחות של הכללים הנגזרים</a>.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>מה צריך לדעת על F⁺</div><p>לא יבקשו לחשב את F⁺ או את גודלה (״הפעם לא תצטרכו לחשב את הגודל״). כן צריך לדעת להכריע אם תלות שייכת ל־F⁺ — בעזרת α⁺, ״מושג שהוא מאוד מאוד שימושי לדברים הבאים״.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>למה כיסוי קנוני</div><p>״בפרק הבא נראה מה החשיבות של זה״ — הכיסוי הקנוני הוא הצעד הראשון בפירוק ל־<bdi dir="ltr">3NF</bdi> בפרק התיכון.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>הסימון ״קצת סלופי״</div><p>כותבים R בסוגריים עגולים, (A, B, C), אבל מתייחסים אליה כקבוצה. פסיקים בין התכונות מותרים.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">הערה</span>כללי ארמסטרונג בדף הנוסחאות</div><p>המרצה הזכיר ש״תמיד תמיד שמים את זה״ בדפי נוסחאות. מהתמלול לא ברור אם הכוונה לדף שמקבלים בבחינה או לדף שמכינים לבד — כדאי לבדוק.</p></div>
 </div>
 </section>
 <!-- /LECTURES:lec-fd -->
@@ -242,6 +327,7 @@ remove trivial f.d.'s</pre>
 <tr><td>״A → B ו־B → C, לכן A → C לפי טרנזיטיביות״ — בלי הוכחה</td><td>החץ אינו גרירה לוגית; אלה קבוצות תכונות, לא פסוקים</td><td>להוכיח מההגדרה עם t1, t2 — או לצטט את כלל ארמסטרונג אחרי שהוכח</td></tr>
 <tr><td><code class="xp">π_α(t)</code></td><td>הטלה מוגדרת על יחסים, לא על שורות</td><td><code class="xp">t[α]</code></td></tr>
 <tr><td>״האם A → C מתקיימת?״ על טבלה שבה היא מתקיימת — ״כן״</td><td>שאלה מכשילה: תלות היא אילוץ על התבנית. מופע יכול רק להפריך</td><td>״לא ניתן לדעת מהמופע״ — וכך גם ״מה המפתח?״</td></tr>
+<tr><td>״<bdi dir="ltr">AB→BC</bdi>, אז מצמצמים ל־<bdi dir="ltr">A→C</bdi>״</td><td>אין ״צמצום״ של אגפים. ה־B מימין עודפת (תמיד), אבל זה לא אומר כלום על ה־B משמאל</td><td>מורידים תכונה אחת בכל פעם, רק אחרי בדיקת סגור. טעות שהמרצה רואה בכל שנה במבחן</td></tr>
 <tr><td>״הכיסוי הקנוני הוא יחיד״</td><td>סדר הבדיקה משפיע על התוצאה</td><td>כל תוצאה תקינה אם אין עודפות ויש שקילות</td></tr>
 </table></div>
 </section>
@@ -263,6 +349,6 @@ remove trivial f.d.'s</pre>
 </main>
 </div>
 <script src="guide.js?v=8c3c214b"></script>
-<script src="sqldata.js?v=aa87ac7c"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=0e2f8be9"></script><script src="gstep.js?v=2d3baaee"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=32771505"></script>
+<script src="sqldata.js?v=aa87ac7c"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=0e2f8be9"></script><script src="gstep.js?v=2d3baaee"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=308f777b"></script>
 </body>
 </html>

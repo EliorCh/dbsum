@@ -25,7 +25,7 @@ function keyFig(R,cur,A,ok){return `<div class="keyfig">${[...R].map(c=>`<span c
 /* full closure trace: the F used, then every step of the algorithm */
 function trace(X,G,note){const cl=FD.closure(X,G);
   return `<div class="ctrace">${note?`<p class="ctn">${note}</p>`:''}<div class="ctf" dir="ltr">F = { ${G.map(f=>`${f.l}→${f.r}`).join(', ')} }</div>
-  <ol class="calcsteps" dir="ltr"><li>result = ${FD.S(X)||'∅'}</li>${cl.steps.map(s=>`<li>${s.fd.l}→${s.fd.r} &nbsp;⇒&nbsp; + ${s.add} &nbsp;= ${s.res}</li>`).join('')}${cl.steps.length?'':'<li>no FD adds anything</li>'}</ol>${m(`${FD.S(X)||'∅'}⁺ = ${cl.res||'∅'}`)}</div>`;}
+  <ol class="calcsteps" dir="ltr"><li>result = ${FD.S(X)||'∅'}</li>${cl.steps.map(s=>`<li>${s.fd.l}→${s.fd.r} &nbsp;⇒&nbsp; + ${s.add} &nbsp;= ${s.res}</li>`).join('')}${cl.steps.length?'':'<li>(אף תלות לא מוסיפה)</li>'}</ol>${m(`${FD.S(X)||'∅'}⁺ = ${cl.res||'∅'}`)}</div>`;}
 /* candidate keys, explained */
 function keysHow(R,F){R=FD.S(R);const ks=FD.keys(R,F);const rhs=FD.S(F.map(f=>f.r).join(''));const core=FD.minus(R,rhs);
   let h=`<p>תכונה שלא מופיעה באף אגף ימין אף תלות לא קובעת — ולכן היא חייבת להיות בכל מפתח: ${x(core||'∅')}.${core?'':' אין כזו, אז בודקים קבוצות מהקטנה לגדולה, ומדלגים על כל קבוצה שמכילה מפתח שכבר נמצא.'}</p>`;
@@ -84,3 +84,64 @@ document.querySelectorAll('.fdcheck').forEach(el=>{const R=el.dataset.r,F=FD.par
 {const host=document.getElementById('ddl5');const K=window.SQLKIT;if(host&&K){const sql=host.querySelector('script[type="text/plain"]').textContent.trim();
   host.querySelector('.ddlbtn').onclick=function(){const ed=host.querySelector('.ddled');ed.hidden=!ed.hidden;this.textContent=ed.hidden?'ערוך והרץ':'סגור עורך';if(!ed.dataset.made){ed.dataset.made=1;K.editor(ed,'empty',sql,r=>K.resultHTML(r,'התוצאה'));}};}}
 })();
+/* ============ lecture 23/11 + 30/11 examples (gap report 3/12) ============ */
+(function(){const {x,m}=H;const T=(X,F,n)=>FDX.trace(X,F,n);
+/* closure with every pass and every FD checked — the lecturer's "worst order" run */
+function passSteps(X,F){let r=FD.S(X);const out=[];const R=FD.S(F.map(f=>f.l+f.r).join('')+X);
+  const fig=(rows,cur)=>`<div class="pfig"><table class="rt pass" dir="ltr"><thead><tr><th>תלות</th><th>α ⊆ result</th><th>result</th></tr></thead><tbody>${rows.map(w=>`<tr class="${w.add?'add':w.ok?'ok':'no'}"><td>${w.f.l}→${w.f.r}</td><td>${w.ok?'✓':'✗'}${w.add?' + '+w.add:w.ok?' (אין חדש)':''}</td><td>${w.res}</td></tr>`).join('')}</tbody></table><div class="muted" dir="ltr">result = ${cur}</div></div>`;
+  out.push({h:`התחלה: ${x('result = '+r)}`,p:`<p>הסגור מתחיל מהתכונות עצמן. בכל <b>מעבר</b> עוברים על כל התלויות בסדר שבו הן כתובות. תלות ״פועלת״ אם אגף השמאל שלה כולו בתוך result.</p>`,cap:`result = ${r}`,fig:(r0=>()=>fig([],r0))(r)});
+  for(let pass=1;pass<20;pass++){const rows=[];let ch=false;
+    F.forEach(f=>{const ok=FD.sub(f.l,r),add=ok?FD.minus(f.r,r):'';if(add){r=FD.uni(r,f.r);ch=true}rows.push({f,ok,add,res:r})});
+    const snap=r;const added=rows.filter(w=>w.add).map(w=>`${x(w.f.l+'→'+w.f.r)} מוסיפה ${x(w.add)}`);
+    out.push({h:`מעבר ${pass}`,p:ch?`<p>${added.join('; ')}.</p><p>${rows.filter(w=>!w.ok).length?`התלויות ${rows.filter(w=>!w.ok).map(w=>x(w.f.l+'→'+w.f.r)).join(', ')} לא פועלות — אגף השמאל שלהן עוד לא כולו ב־result.`:''}</p><p>היה שינוי, ולכן עושים עוד מעבר.</p>`
+      :`<p>אף תלות לא מוסיפה תכונה חדשה — האלגוריתם עוצר.</p>${m(`${FD.S(X)}⁺ = ${r}`)}<p>${FD.sub(R,r)?`הסגור הוא כל R, ולכן ${x(FD.S(X))} מפתח־על.`:`הסגור אינו כל R, ולכן ${x(FD.S(X))} אינו מפתח־על.`}</p>`,cap:ch?`אחרי מעבר ${pass}: result = ${snap}`:`${FD.S(X)}⁺ = ${snap}`,fig:()=>fig(rows,snap)});
+    if(!ch)break;}
+  return out;}
+const FL=FD.parse('CG->H, CG->I, B->H, A->B, A->C');
+GEN['f-lecA']=()=>({steps:passSteps('A',FL)});
+GEN['f-lecAG']=()=>({steps:passSteps('AG',FL)});
+GEN['f-chain']=()=>({steps:passSteps('A',FD.parse('C->D, B->C, A->B'))});
+/* candidate key by elimination, left to right */
+const kfig=(R,cur,A,ok)=>`<div class="keyfig">${[...R].map(c=>`<span class="kc ${cur.includes(c)?'in':'out'}${c===A?(ok?' drop':' keep'):''}">${c}</span>`).join('')}</div>`;
+function keySteps(R,F){const {key,steps}=FD.oneKey(R,F);let cur=R;const out=[{h:`התחלה: ${x('result = R = '+R)}`,p:'<p>R כולה היא תמיד מפתח־על. מנסים להוריד ממנה תכונה אחת בכל פעם, משמאל לימין. תכונה יוצאת רק אם מה שנשאר עדיין קובע את כל R.</p>',cap:`result = ${R}`,fig:()=>kfig(R,R,'')}];
+  steps.forEach(s=>{if(s.ok)cur=s.try;const now=cur;
+    out.push({h:`מנסים להוריד את ${s.A}`,p:`<p>בודקים את ${x(s.try||'∅')}:</p>${T(s.try,F)}<p>${s.ok?`הסגור הוא כל R — ${s.A} מיותרת ויוצאת.`:`הסגור אינו כל R — ${s.A} נחוצה ונשארת.`}</p>`,cap:`result = ${now}`,fig:()=>kfig(R,now,s.A,s.ok)});});
+  out.push({h:'התוצאה',p:`<p>המפתח שהתקבל: ${x(key)}.</p>`,cap:`מפתח קביל: ${key}`,fig:()=>kfig(R,key,'')});
+  return out;}
+GEN['f-lecKey']=()=>{const s=keySteps('ABCGHI',FD.parse('A->B, A->C, CG->H, CG->I, B->H'));s[s.length-1].p+=`<p>הוא גם המפתח הקביל <b>היחיד</b>: ${x('A')} ו־${x('G')} לא מופיעות באף אגף ימין, ולכן הן חייבות להיות בכל מפתח, ו־${x('AG')} כבר מפתח.</p>`;return {steps:s};};
+GEN['f-twoKeys']=()=>{const F=FD.parse('A->B, B->A'),R='ABC';
+  const a=keySteps(R,F);const F2=FD.oneKey('BAC',F);
+  a[a.length-1].p+=`<p><b>אותו אלגוריתם, סדר אחר:</b> אם מנסים להוריד קודם את ${x('B')}, נשארת ${x('AC')}:</p>${T('AC',F)}<p>ולכן מתקבל המפתח ${x('AC')}. לתבנית הזו שני מפתחות קבילים: ${x(FD.keys(R,F).join(', '))}. סדר ההסרה קובע איזה מהם האלגוריתם מוצא.</p>`;return {steps:a};};
+/* canonical cover with a fixed, explained order of checks */
+function canonManual(F0,plan,final){const out=[];let F=F0.map(f=>({...f}));
+  out.push({h:'התחלה',p:`<p>מתחילים מ־F:</p>${m('F = { '+FD.fds(F)+' }')}`,cap:`${F.length} תלויות`,fig:()=>fdList(F0)});
+  plan.forEach(st=>{const before=F.map(f=>({...f}));if(st.F)F=FD.parse(st.F);const after=F.map(f=>({...f}));
+    out.push({h:st.h,p:st.p(before),cap:st.cap||`${after.length} תלויות`,fig:()=>`<div class="cvfig"><div><div class="rtname">לפני</div>${fdList(before)}</div><div class="cvarr">←</div><div><div class="rtname">אחרי</div>${fdList(after)}</div></div>`})});
+  out.push({h:'הכיסוי הקנוני',p:`${m('F<sub>c</sub> = { '+final+' }')}<p>אין יותר תכונות עודפות, ולכל אגף שמאל תלות אחת.</p>`,cap:'F_c',fig:()=>fdList(FD.parse(final.replace(/→/g,'->')))});
+  return out;}
+const P=s=>FD.parse(s);
+GEN['f-canonK']=()=>({steps:canonManual(P('A->BC, B->C, A->B, AB->C'),[
+ {h:'איחוד אגפי שמאל זהים',F:'A->BC, B->C, AB->C',p:()=>`<p>${x('A→BC')} ו־${x('A→B')} בעלות אותו אגף שמאל, ולכן מאחדים אותן ל־${x('A→BC')}.</p>`},
+ {h:`האם ${x('A')} עודפת ב־${x('AB→C')}?`,F:'A->BC, B->C',p:b=>`<p>תכונה באגף <b>שמאל</b>: מחשבים את הסגור של מה שנשאר, ${x('B')}, לפי F הנוכחית:</p>${T('B',b)}<p>${x('C')} בפנים — ${x('A')} עודפת. ${x('AB→C')} הופכת ל־${x('B→C')}, שכבר קיימת, ולכן נשארת פעם אחת.</p>`},
+ {h:`האם ${x('C')} עודפת ב־${x('A→BC')}?`,F:'A->B, B->C',p:()=>`<p>תכונה באגף <b>ימין</b>: מורידים אותה ומחשבים את ${x('A⁺')} לפי F′:</p>${T('A',P('A->B, B->C'))}<p>${x('C')} בפנים — עודפת.</p>`},
+ {h:`האם ${x('B')} עודפת ב־${x('A→B')}? האם ${x('C')} עודפת ב־${x('B→C')}?`,p:()=>`<p>מורידים את ${x('B')} — התלות נעלמת. מחשבים את ${x('A⁺')} לפי מה שנשאר:</p>${T('A',P('B->C'))}<p>${x('B')} לא בפנים — לא עודפת. באותו אופן:</p>${T('B',P('A->B'))}<p>${x('C')} לא בפנים — לא עודפת.</p>`,cap:'אין שינוי'}],'A→B, B→C')});
+GEN['f-canon9']=()=>({steps:canonManual(P('AB->BC, C->AH, DE->GH, D->E'),[
+ {h:`${x('B')} באגף ימין של ${x('AB→BC')}`,F:'AB->C, C->AH, DE->GH, D->E',p:()=>`<p>${x('B')} מופיעה בשני האגפים — היא תמיד עודפת באגף ימין (התלות ${x('AB→B')} טריוויאלית). בבדיקה המלאה, לפי F′ עם ${x('AB→C')}:</p>${T('AB',P('AB->C, C->AH, DE->GH, D->E'))}<p>${x('B')} בפנים — עודפת.</p>`},
+ {h:`${x('A')} או ${x('B')} באגף שמאל של ${x('AB→C')}`,p:b=>`<p>מורידים את ${x('A')} ומחשבים את ${x('B⁺')} לפי F:</p>${T('B',b)}<p>${x('C')} לא בפנים — ${x('A')} לא עודפת. מורידים את ${x('B')}:</p>${T('A',b)}<p>גם כאן ${x('C')} לא בפנים — ${x('B')} לא עודפת.</p>`,cap:'אין שינוי'},
+ {h:`${x('A')} או ${x('H')} באגף ימין של ${x('C→AH')}`,p:()=>`<p>בלי ${x('A')}:</p>${T('C',P('AB->C, C->H, DE->GH, D->E'))}<p>${x('A')} לא בפנים — לא עודפת. בלי ${x('H')}:</p>${T('C',P('AB->C, C->A, DE->GH, D->E'))}<p>${x('H')} לא בפנים — לא עודפת.</p>`,cap:'אין שינוי'},
+ {h:`${x('E')} באגף שמאל של ${x('DE→GH')}`,F:'AB->C, C->AH, D->GH, D->E',p:b=>`<p>מחשבים את ${x('D⁺')} לפי F:</p>${T('D',b)}<p>${x('GH')} בפנים — ${x('E')} עודפת, ו־${x('DE→GH')} הופכת ל־${x('D→GH')}.</p>`},
+ {h:'בדיקת שאר התכונות, ואיחוד',F:'AB->C, C->AH, D->EGH',p:()=>`<p>בלי ${x('G')} ב־${x('D→GH')}:</p>${T('D',P('AB->C, C->AH, D->H, D->E'))}<p>${x('G')} לא בפנים. באותו אופן ${x('H')} ו־${x('E')} לא עודפות. לבסוף מאחדים את ${x('D→GH')} ו־${x('D→E')} ל־${x('D→EGH')}.</p>`}],'AB→C, C→AH, D→EGH')});
+GEN['f-canonTwo']=()=>{const F=P('AB->C, A->B, B->A');return {steps:[
+ {h:'שתי תכונות שכל אחת מהן עודפת',p:`<p>ב־${x('AB→C')} אפשר לבדוק את ${x('A')} ואת ${x('B')}:</p>${T('B',F,'בלי A:')}${T('A',F,'בלי B:')}<p>בשני המקרים ${x('C')} בפנים — כל אחת מהן <b>לבדה</b> עודפת. אבל אחרי שמורידים אחת, השנייה נשארת לבדה באגף שמאל, ותכונה בודדת באגף שמאל לעולם אינה עודפת. ״אולי זה עודף או זה עודף — אבל לא שניהם״.</p>`,cap:'שתי אפשרויות',fig:()=>fdList(F)},
+ {h:`אפשרות 1: מורידים את ${x('A')}`,p:`<p>מתקבל ${x('{ B→C, A→B, B→A }')}, ואחרי איחוד:</p>${m('F<sub>c1</sub> = { A→B, B→AC }')}`,cap:'F_c1',fig:()=>fdList(P('A->B, B->AC'))},
+ {h:`אפשרות 2: מורידים את ${x('B')}`,p:`<p>מתקבל ${x('{ A→C, A→B, B→A }')}, ואחרי איחוד:</p>${m('F<sub>c2</sub> = { A→BC, B→A }')}<p>שני הכיסויים שונים, אבל שניהם שקולים ל־F ושקולים זה לזה. לכן הכיסוי הקנוני <b>אינו יחיד</b>, ובמבחן כל אחד מהם נכון.</p>`,cap:'F_c2',fig:()=>fdList(P('A->BC, B->A'))}]};};
+})();
+
+/* ex5 Q6: an alternative canonical cover, every closure shown */
+{const host=document.querySelector('#canon6alt .c6steps');if(host&&window.FDX){const {x}=H,T=FDX.trace,P=FD.parse;
+ const F=P('E->NS, NL->EMD, EN->LCD, C->S, D->M, M->D, EPD->AE, NLCP->A');
+ const F1=P('E->NS, NL->EMD, EN->LCD, C->S, D->M, M->D, EPD->A, NLCP->A');
+ host.innerHTML=`<p><b>1. ${x('E')} באגף ימין של ${x('EPD→AE')}</b> — ${x('E')} מופיעה בשני האגפים, ולכן היא עודפת מימין (התלות ${x('EPD→E')} טריוויאלית). נשארת ${x('EPD→A')}.</p>
+ <p><b>2. ${x('D')} באגף שמאל של ${x('EPD→A')}</b> — מחשבים את הסגור של מה שנשאר, ${x('EP')}, לפי F הנוכחית:</p>${T('EP',F1)}<p>${x('A')} בפנים, ולכן ${x('D')} עודפת: ${x('EPD→A')} הופכת ל־${x('EP→A')}.</p>
+ <p><b>3. כל אגף ימין של ${x('NLCP→A')}</b> — מורידים את ${x('A')} (התלות נעלמת) ובודקים אם עדיין אפשר להסיק אותה:</p>${T('CLNP',P('E->NS, NL->EMD, EN->LCD, C->S, D->M, M->D, EP->A'))}<p>${x('A')} בפנים, ולכן כל התלות מיותרת ונמחקת.</p>
+ <p><b>4. שאר הצעדים</b> — כמו בפתרון שלמעלה: ${x('N')} עודפת ב־${x('EN→LCD')}, ${x('M')} עודפת ב־${x('NL→EMD')}, ${x('D')} עודפת ב־${x('NL→ED')} ו־${x('S')} עודפת ב־${x('E→NS')}, ואחר כך מאחדים את אגפי השמאל ${x('E')}.</p>`;}}

@@ -67,3 +67,15 @@ function joinFig(host,cols,rows,p1,p2,names){const a=proj(rows,cols,p1),b=proj(r
   const EX={ex6:['ABCDE','A→BC, CD→E, B→D, E→A','ABC; ADE'],q2:['ABCDE','A→BC, CD→E, B→D, E→A','ABC; CDE'],q7:['ABCDE','A→C, B→C, C→D, DE→C, CE→A','AD; AB; BE; CDE; AE'],lend:['BACLNM','B→AC, L→MB','BAC; BLNM']};
   C.querySelectorAll('[data-ex]').forEach(b0=>b0.onclick=()=>{const [R,F,D]=EX[b0.dataset.ex];C.querySelector('[name=R]').value=R;C.querySelector('[name=F]').value=F;C.querySelector('[name=D]').value=D;go();});go();}}
 })();
+/* lecture 30/11: dependency preservation that fails, every closure shown */
+(function(){const host=document.querySelector('#pres11 .p11');if(!host||!window.FDX)return;const {x,m}=H,T=FDX.trace,P=FD.parse;
+ const F=P('A->B, B->C, D->B'),parts=['AB','BC','CD'];
+ const G=[].concat(...parts.map(p=>FD.restrict(F,p)));
+ const one=c=>`<p>${x(c+'⁺')} לפי F:</p>${T(c,F)}`;
+ host.innerHTML=`<p><b>שלב 1: הסגורים לפי F</b> — כדי לדעת אילו תלויות נשארות בכל תבנית:</p>${['A','B','C','D'].map(one).join('')}
+ <p><b>שלב 2: הצמצומים</b> — מכל סגור לוקחים רק את מה שבתוך התבנית (בלי תלויות טריוויאליות):</p>
+ <ul><li>${x('R1 = AB')}: ${x('A → B')}</li><li>${x('R2 = BC')}: ${x('B → C')}</li><li>${x('R3 = CD')}: ${x('D⁺ ∩ CD = CD')}, ולכן ${x('D → C')}</li></ul>
+ ${m('U = F1 ∪ F2 ∪ F3 = { '+FD.fds(G)+' }')}
+ <p><b>שלב 3: בודקים כל תלות ב־F לפי U</b></p><ul><li>${x('A → B')} נמצאת ב־U ✓</li><li>${x('B → C')} נמצאת ב־U ✓</li></ul>
+ <p>${x('D → B')}: מחשבים את ${x('D⁺')} לפי U בלבד:</p>${T('D',G)}<p>${x('B')} לא בפנים ✗ — הפירוק <b>אינו משמר תלויות</b>. כדי לבדוק את ${x('D → B')} צריך לחשב צירוף.</p>
+ <p class="sxnote">המרצה: אילו במקום ${x('D → B')} הייתה ${x('D → C')} או ${x('C → D')}, היא הייתה נכנסת כולה לתבנית ${x('CD')}, והפירוק היה משמר.</p>`;})();
