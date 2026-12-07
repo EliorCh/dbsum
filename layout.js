@@ -2,7 +2,8 @@
 window.EX3SHEET={"intro": {"1": {"t": "בהתייחס לבסיס הנתונים היחסי של שאלה מס' 2, דף תרגיל מס' 2, עם תבניות היחסים הבאות:", "s": ["Person = (p_id, p_name, address)", "Owns = (p_id, license)", "Car = (license, model, year)", "Accident = (license, date, driver, damage)"], "a": "כתוב את שאילתות SQL הבאות:"}, "2": {"t": "בהתייחס לבסיס הנתונים היחסי של שאלה מס' 3 דף תרגיל מס' 2, עם תבניות היחסים הבאות, כתוב שאילתת SQL לכל אחת מהשאילתות בשאלה הנ\"ל.", "s": ["Lives = (person-name, street, city)", "Works = (person-name, company-name, salary)", "Located-in = (company-name, city)", "Manages = (person-name, manager-name)"], "a": "(השאילתות עצמן — מתוך תרגיל 2, שאלה 3.)"}, "3": {"t": "בהתייחס לבסיס הנתונים היחסי של שאלה מס' 3 דף תרגיל מס' 2, כתוב ביטוי SQL לכל אחת מהשאילתות הבאות:", "s": ["Lives = (person-name, street, city)", "Works = (person-name, company-name, salary)", "Located-in = (company-name, city)", "Manages = (person-name, manager-name)"]}, "4": {"t": "בהתייחס לבה\"נ היחסי של שאלה 1:", "s": ["Person = (p_id, p_name, address)", "Owns = (p_id, license)", "Car = (license, model, year)", "Accident = (license, date, driver, damage)"]}, "5": {"t": "בהתייחס לבסיס הנתונים היחסי של שאלה מס' 3 דף תרגיל מס' 2, כתוב ביטוי SQL לכל אחת מהשאילתות הבאות:", "s": ["Lives = (person-name, street, city)", "Works = (person-name, company-name, salary)", "Located-in = (company-name, city)", "Manages = (person-name, manager-name)"]}}, "sub": {"e1a": "מצא מספר האנשים שמכוניתם היתה מעורבת בתאונה ב־1989.", "e1b": "מצא מספר התאונות שבהן היו מעורבות המכוניות בבעלותו של 'Cohen'.", "e1c": "הוסף אדם חדש לבה\"נ.", "e1d": "מחק מבה\"נ את המכונית מדגם 'Mazda' השייכת ל־'Cohen'.", "e1e": "הוסף רשומת תאונה למכונית 'Toyota' של 'Levi'.", "e2a": "מצא שמות כל העובדים בחברת \"Elta\".", "e2b": "מצא שמות וכתובות העובדים בחברת \"Elta\".", "e2c": "מצא שמות וכתובות העובדים בחברת \"Elta\" המרוויחים יותר מ־10,000 ש\"ח לחודש.", "e2d": "מצא שמות העובדים הגרים בעיר שבה נמצאת החברה בה הם עובדים.", "e2e": "מצא שמות העובדים הגרים בעיר שבה מתגורר המנהל שלהם.", "e2f": "מצא שמות העובדים שאינם עובדים ב־\"Elta\".", "e2g": "מצא שמות העובדים שמרוויחים יותר מכל עובד בחברת \"Bezek\".", "e2h": "נניח כי כל חברה עשויה להיות ממוקמת במספר ערים (כלומר המפתח הראשי של התבנית Located-in הוא company-name, city). מצא את שמות כל החברות, הממוקמות בכל עיר שבה ממוקמת \"Elta\".", "e3a": "שנה את עיר מגוריו של 'Lahav' ל־'Haifa'.", "e3b": "הענק לכל העובדים בחברת 'Elta' העלאה של 10% בשכרם.", "e3c": "הענק 10% העלאה לכל המנהלים.", "e3d": "מחק מהיחס works את כל ה־n־יות של חברת 'Elta'.", "e4a": "הגדר תצפית pers_acc שתציג לכל אדם מספר התאונות בהן היו מעורבות מכוניות בבעלותו.", "e4b": "כנ\"ל, אך התצפית צריכה להציג עבור לקוחות שבבעלותם 2 מכוניות או יותר, את שמות הלקוחות, את מס' התאונות שבהן היו מכוניותיו מעורבות ואת הנזק הממוצע לתאונה.", "e5a": "המשכורת הממוצעת בכל חברה.", "e5b": "המשכורת הממוצעת של כל העובדים בבה\"נ. (הנח כי כל אדם עובד בחברה אחת בלבד.)", "e5c": "שם החברה המעסיקה את מספר העובדים המירבי.", "e5d": "שם החברה שבה המשכורת המינימלית היא הנמוכה ביותר.", "e5e": "שמות החברות שבהן המשכורת הממוצעת גבוהה מהמשכורת הממוצעת בחברת 'Elit'.", "e5f": "שם החברה שבה מספר המנהלים הגרים ב־'Haifa' הוא מיזערי. (הנח כי לכל אדם בבסיס הנתונים כתובת אחת בלבד, כי כל אדם עובד בחברה אחת בלבד וכי לכל חברה כתובת אחת בלבד.)"}};
 (function(){
 var on=true;
-if(on&&!/(^|\/)(index\.html)?$/.test(location.pathname)){try{localStorage.setItem('mta-menu-collapsed','1')}catch(e){};document.documentElement.classList.add('mta-menu-collapsed')}
+/* the side menu starts open; it folds away by itself only while a data panel is on screen (see autoMenu below) */
+try{localStorage.setItem('mta-menu-collapsed','0')}catch(e){}
 function toggle(){}
 if(!on){document.addEventListener('DOMContentLoaded',toggle);return}
 document.documentElement.classList.add('proto');document.documentElement.setAttribute('data-theme','light');
@@ -353,9 +354,9 @@ function init(){
  /* ---- the panel appears only beside the sections that use it, from the top of the screen ---- */
  secs.length=0;cards.forEach(function(c){var s=c.closest('section');if(s&&secs.indexOf(s)<0)secs.push(s)});secs.forEach(function(s){s.classList.add('dsec')});
  function place(){if(innerWidth<760){dock.classList.remove('off');return}
-  var dr=dock.getBoundingClientRect().right;document.documentElement.style.setProperty('--dockr',(dr+10)+'px');
+  var dr=dock.offsetLeft+dock.offsetWidth;document.documentElement.style.setProperty('--dockr',(dr+10)+'px');
   var wr=(document.querySelector('main .wrap')||document.body).getBoundingClientRect();secs.forEach(function(s){s.style.setProperty('--dsw',Math.max(320,wr.right-(dr+28))+'px')});
-  var top=1e9,bot=-1e9;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;top=Math.min(top,r.top);bot=Math.max(bot,r.bottom)});
+  var top=1e9,bot=-1e9;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight*.6)return;top=Math.min(top,r.top);bot=Math.max(bot,r.bottom)});
   var on=bot>-1e9;dock.classList.toggle('off',!on);document.documentElement.classList.toggle('dock-vis',on);
   if(on){dock.style.top='8px';dock.style.bottom='8px';document.documentElement.classList.add('dock-top')}}
  addEventListener('scroll',function(){if(!place.t)place.t=requestAnimationFrame(function(){place.t=0;place()})},{passive:true});
@@ -414,4 +415,27 @@ function init(){
  addEventListener('resize',function(){Z={};pick()});
  pick();
 }
+})();
+
+/* ===== the side menu folds away while a data panel is on screen =====
+   Entering a page: the menu is open and the text is centred. Reaching the examples: the menu slides out
+   and the data panel slides in, together. Back above the examples: the menu returns.
+   On exercise pages the split view starts below the page title. A click on the menu's own fold/open
+   buttons wins for the rest of the visit. */
+(function(){
+var H=document.documentElement,manual=false,t=0,started=false;
+function wide(){return innerWidth>900}
+function want(){
+ if(H.classList.contains('dock-vis')||H.classList.contains('srcdock-vis'))return true;
+ if(document.body&&document.body.classList.contains('exw')){var h=document.querySelector('main .hero, main section:first-of-type');if(!h)return true;return h.getBoundingClientRect().bottom<innerHeight*.45}
+ return false}
+function apply(){t=0;if(manual||!wide())return;var w=want();if(H.classList.contains('mta-menu-collapsed')!==w)H.classList.toggle('mta-menu-collapsed',w)}
+function soon(){if(!t)t=setTimeout(apply,started?120:0)}
+document.addEventListener('DOMContentLoaded',function(){
+ H.classList.add('automenu');
+ H.classList.remove('mta-menu-collapsed');
+ document.addEventListener('click',function(e){if(e.target.closest('.mta-collapse,.mta-expand'))manual=true},true);
+ new MutationObserver(soon).observe(H,{attributes:true,attributeFilter:['class']});
+ addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);
+ apply();setTimeout(function(){started=true},600)});
 })();

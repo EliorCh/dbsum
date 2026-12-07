@@ -521,3 +521,16 @@ html.has-srcdock .ex .srcside,html.has-srcdock .srclegend{display:none!important
 html.has-srcdock .srcrel td.use,html.has-srcdock .srcrel tr.on td.use{background:transparent!important;box-shadow:none!important}
 html.has-srcdock .srcrel th.use{background:#ede9fe!important;box-shadow:inset 0 -3px 0 #9B4DCA!important}
 .scopetag{display:inline-block;font-size:11px;font-weight:700;background:#f5f5f4;color:#78716c;border:1px solid #e7e5e4;border-radius:99px;padding:0 8px;margin-inline-start:6px;vertical-align:1px}
+
+/* the menu and the data panel trade places with a short slide (see autoMenu in layout.js) */
+html.automenu main{transition:padding-left .3s ease}
+html.automenu body .wrap>section{transition:max-width .3s ease}
+@media (min-width:760px){
+ html.has-dock:not(.dock-vis) main,html.has-srcdock:not(.srcdock-vis) main{padding-left:clamp(16px,4vw,56px)!important}
+ html.has-dock .dock{transition:opacity .3s ease,transform .3s ease}
+ html.has-dock .dock.off{transform:translateX(-40px)}
+ html.has-srcdock .srcpanel{transition:opacity .3s ease,transform .3s ease!important}
+ html.has-srcdock .srcpanel.off{transform:translateX(-40px)!important}
+}
+/* beside the data panel the examples go one under the other, so the panel follows every one of them */
+html.has-dock .sumgrid.sg2{grid-template-columns:minmax(0,1fr)}
