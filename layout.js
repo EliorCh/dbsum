@@ -400,7 +400,7 @@ function init(){
 document.addEventListener('DOMContentLoaded',function(){setTimeout(init,1400)});
 function init(){
  if(document.querySelector('.dock')||typeof SRC==='undefined'||document.body.classList.contains('exw'))return;
- var exs=[].slice.call(document.querySelectorAll('.ex')).filter(function(e){return e.querySelector('.srcBtn,.srcDataBtn')});
+ var exs=[].slice.call(document.querySelectorAll(innerWidth>=760?'.ex, .oprow':'.ex')).filter(function(e){return e.querySelector('.srcBtn,.srcDataBtn')});
  if(!exs.length)return;
  var H=document.documentElement;H.classList.add('has-srcdock');
  var cur=null,panel=null;

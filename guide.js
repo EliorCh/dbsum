@@ -524,11 +524,12 @@ const SRC=(()=>{
     const ids=new Set();results.forEach(r=>(r.prov||[]).forEach(p=>p.forEach(x=>ids.add(x))));
     const has=results.length>0;
     sub.textContent=title||'';
-    const names=Object.keys(D),score=n=>{const r=D[n];return (r.rows.some((_,i)=>ids.has(n+'#'+i))?2:0)+(r.attrs.some(a=>used.has(a))?1:0);};
-    const order=names.map((n,ci)=>[n,ci]).sort((a,b)=>score(b[0])-score(a[0]));
+    const U=typeof used==='function'?used:(n,a)=>used.has(a);
+    /* the tables keep their order: the panel never rearranges itself between examples */
+    const order=Object.keys(D).map((n,ci)=>[n,ci]);
     body.innerHTML=order.map(([n,ci])=>{const r=D[n];
       const on=r.rows.map((_,i)=>ids.has(n+'#'+i));const cnt=on.filter(Boolean).length;
-      const ucols=r.attrs.map(a=>used.has(a));const relevant=cnt>0||ucols.some(Boolean);
+      const ucols=r.attrs.map(a=>U(n,a));const relevant=cnt>0||ucols.some(Boolean);
       const head=r.attrs.map((a,i)=>`<th class="${ucols[i]?'use':''}">${esc(a)}</th>`).join('');
       const rows=r.rows.map((t,i)=>`<tr data-id="${n}#${i}" class="${on[i]?'on':(has?'off':'')}">${t.map((v,j)=>`<td class="${ucols[j]?'use':''}">${esc(fmt(v))}</td>`).join('')}</tr>`).join('');
       return `<div class="srcrel c${ci%4} ${relevant?'':'quiet'}"><div class="srcname">${n}${has?`<span>${cnt} מתוך ${r.rows.length} שורות</span>`:''}</div><table class="rt"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;}).join('');
@@ -547,6 +548,7 @@ const SRC=(()=>{
     if(ex._state){const {q,k}=ex._state,st=q.steps[k];let res=[];
       if(st.ev){const o=st.ev();res=Array.isArray(o)?o.map(x=>x[1]):[o];}
       draw(q.data,res,usedFrom(q.data,st.expr,res,st.schema?st.schema[1]:[]),`${ex.querySelector('.q b').textContent} · שלב ${k+1}`);}
+    else if(ex._op){const O=ex._op;draw(O.data,[O.res],O.used,O.title);}
     else if(ex._ladder){const L=ex._ladder;const res=L.showRes&&L.res?[L.res]:[];
       draw(L.data,res,usedFrom(L.data,'',res,[]),L.title);}
   }
@@ -676,14 +678,24 @@ document.querySelectorAll('.ex.alg').forEach(ex=>{const q=ALGQ[ex.dataset.q];if(
   if(ol){ol.className='oplist';
     ol.innerHTML=ops.map((o,k)=>{
       const rels=o.ins.map(x=>x[1]),res=o.f(rels),ids=new Set();res.prov.forEach(p=>p.forEach(x=>ids.add(x)));
-      return `<div class="oprow" id="op-${k}">
+      return `<div class="oprow" id="op-${k}" data-k="${k}">
         <div class="opinfo"><div class="ophead"><span class="opsym">${o.sym}</span><div><b>${o.he}</b><span class="open">${o.en}</span></div>${o.icon}</div>
           <p>${o.what}</p><p class="opcond"><strong>תנאי:</strong> ${o.cond}</p></div>
         <div class="opex"><div class="xpr small" dir="ltr">${o.expr}</div>
-          <div class="opflow"><div class="opins">${o.ins.map(([lab,rel,use],i)=>inTable(lab,rel,use,ids,i,true)).join('')}</div>
-          <div class="oparrow" aria-hidden="true">←</div>${o.mid?`<div class="opins opmid">${o.mid(rels).map(([lab,m],i)=>midTable(lab,m,ids,i,o.cutMid&&i===0?res:null,o.cutMid&&i===1)).join('')}</div><div class="oparrow" aria-hidden="true">←</div>`:''}
+          <div class="opflow"><div class="opins opsrc">${o.ins.map(([lab,rel,use],i)=>inTable(lab,rel,use,ids,i,true)).join('')}</div>
+          <div class="oparrow opsrc" aria-hidden="true">←</div><div class="opinpanel">${o.ins.map(x=>`<b dir="ltr">${esc(x[0])}</b>`).join(' , ')} — בחלונית הנתונים</div>${o.mid?`<div class="opins opmid">${o.mid(rels).map(([lab,m],i)=>midTable(lab,m,ids,i,o.cutMid&&i===0?res:null,o.cutMid&&i===1)).join('')}</div><div class="oparrow" aria-hidden="true">←</div>`:''}
           <div class="opout">${relTable(res,null,{label:'תוצאה'})}</div></div>
           <p class="oplook">${o.look}. ריחוף מעל שורה בתוצאה מסמן את שורות המקור שלה.</p></div></div>`;}).join('');
+    /* every operator reads its input from the data panel: the bank tables (or r and s) stay put, and the panel marks
+       the columns the operator uses and the rows that reach the result */
+    const bankD={customer:B.customer,branch:B.branch,deposit:B.deposit,borrow:B.borrow};
+    ol.querySelectorAll('.oprow').forEach(row=>{const o=ops[+row.dataset.k],rels=o.ins.map(x=>x[1]);
+      const bank=o.ins.every(x=>bankD[x[0]]===x[1]);
+      const data=bank?bankD:Object.fromEntries(o.ins.map(x=>[x[0],x[1]]));
+      const use={};o.ins.forEach(([lab,rel,u])=>use[lab]=u==='*'?rel.attrs:u);
+      row._op={data,res:o.f(rels),used:(n,a)=>!!(use[n]&&use[n].includes(a)),title:o.sym+' '+o.he};
+      const b=document.createElement('button');b.type='button';b.className='srcDataBtn';b.hidden=true;b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>SRC.open(row,b));row.querySelector('.opex').append(b);});
     ol.addEventListener('pointerover',e=>{const tr=e.target.closest('tr[data-p]');if(!tr)return;const row=tr.closest('.oprow');row.querySelectorAll('tr.hot').forEach(x=>x.classList.remove('hot'));const hs=tr.dataset.p.split(' ');hs.forEach(id=>{const t=row.querySelector(`.opins tr[data-id="${id}"]`);if(t)t.classList.add('hot');});row.querySelectorAll('tr[data-m]').forEach(m=>{if(m.dataset.m.split(' ').some(x=>hs.includes(x)))m.classList.add('hot');});});
     ol.addEventListener('pointerout',e=>{const tr=e.target.closest('tr[data-p]');if(tr)tr.closest('.oprow').querySelectorAll('tr.hot').forEach(x=>x.classList.remove('hot'));});
     ol.addEventListener('focusin',e=>{const tr=e.target.closest('tr[data-p]');if(tr)tr.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}));});
@@ -789,6 +801,8 @@ secs.forEach(s=>io.observe(s));
   function refresh(){figs.forEach(f=>{const s=f.querySelector('svg'),b=f.querySelector('.zoombtn');
     const fr=f.querySelector('.frame');const w=fr?+fr.dataset.w:(s?+s.getAttribute('width')||0:0);b.hidden=!(w>f.clientWidth-24)&&!f.classList.contains('zoomed');});}
   refresh();window.addEventListener('resize',refresh);
+  /* re-check whenever a figure's width settles, so the button never appears late and pushes the page down */
+  if(window.ResizeObserver){let w=new WeakMap();const ro=new ResizeObserver(es=>{if(es.some(e=>w.get(e.target)!==Math.round(e.contentRect.width))){es.forEach(e=>w.set(e.target,Math.round(e.contentRect.width)));refresh();}});figs.forEach(f=>ro.observe(f));}
   document.addEventListener('click',()=>setTimeout(refresh,0));
 })();
 
