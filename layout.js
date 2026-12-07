@@ -352,12 +352,12 @@ function init(){
   box.querySelectorAll('table').forEach(function(t){var r=REF[db][tname(t)];if(!r)return;t.style.tableLayout='fixed';t.style.width=r.w+'px';var ths=t.querySelectorAll('thead th, tr:first-child th');if(ths.length!==r.c.length)return;ths.forEach(function(th,i){th.style.width=r.c[i]+'px'})})}
  new MutationObserver(function(){if(fit.t)return;fit.t=requestAnimationFrame(function(){fit.t=0;fit();if(cur)colorize(cur,info(cur))})}).observe(slot,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  /* ---- the panel appears only beside the sections that use it, from the top of the screen ---- */
- secs.length=0;cards.forEach(function(c){var s=c.closest('section');if(s&&secs.indexOf(s)<0)secs.push(s)});secs.forEach(function(s){s.classList.add('dsec')});
+ secs.length=0;cards.forEach(function(c){var s=c.closest('section');if(s&&secs.indexOf(s)<0)secs.push(s)});secs.forEach(function(s){s.classList.add('dsec','dzone')});
  function place(){if(innerWidth<760){dock.classList.remove('off');return}
   var dr=dock.offsetLeft+dock.offsetWidth;document.documentElement.style.setProperty('--dockr',(dr+10)+'px');
   var wr=(document.querySelector('main .wrap')||document.body).getBoundingClientRect();secs.forEach(function(s){s.style.setProperty('--dsw',Math.max(320,wr.right-(dr+28))+'px')});
   var top=1e9,bot=-1e9;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight*(document.documentElement.classList.contains('dock-vis')?1:.6))return;top=Math.min(top,r.top);bot=Math.max(bot,r.bottom)});
-  var on=bot>-1e9;dock.classList.toggle('off',!on);document.documentElement.classList.toggle('dock-vis',on);
+  var on=bot>-1e9||document.documentElement.classList.contains('zone');dock.classList.toggle('off',!on);dock.classList.toggle('idle',bot===-1e9&&on);document.documentElement.classList.toggle('dock-vis',on);
   if(on){dock.style.top='8px';dock.style.bottom='8px';document.documentElement.classList.add('dock-top')}}
  addEventListener('scroll',function(){if(!place.t)place.t=requestAnimationFrame(function(){place.t=0;place()})},{passive:true});
  addEventListener('resize',function(){ZC={};REF={};place();fit()});
@@ -402,10 +402,12 @@ function init(){
  if(document.querySelector('.dock')||typeof SRC==='undefined'||document.body.classList.contains('exw'))return;
  var exs=[].slice.call(document.querySelectorAll(innerWidth>=760?'.ex, .oprow':'.ex')).filter(function(e){return e.querySelector('.srcBtn,.srcDataBtn')});
  if(!exs.length)return;
- var H=document.documentElement;H.classList.add('has-srcdock');
+ var H=document.documentElement;H.classList.add('has-srcdock');exs.forEach(function(e){e.classList.add('dzone')});
  var cur=null,panel=null;
  function pick(){var y=innerHeight*0.35,best=null,bd=1e9,vis=H.classList.contains('srcdock-vis');exs.forEach(function(c){var r=c.getBoundingClientRect();if(!r.height||r.bottom<(vis?-200:60)||r.top>innerHeight*(vis?1.15:.6))return;var d=r.top<=y&&r.bottom>=y?0:Math.min(Math.abs(r.top-y),Math.abs(r.bottom-y));if(d<bd){bd=d;best=c}});
   panel=panel||document.querySelector('.srcpanel');
+  var idle=false;if(!best&&H.classList.contains('zone')&&cur){best=cur;idle=true}
+  if(panel)panel.classList.toggle('idle',idle);
   if(!best){if(panel)panel.classList.add('off');H.classList.remove('srcdock-vis');return}
   if(best!==cur){cur=best;var b=best.querySelector('.srcBtn,.srcDataBtn');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()}
   panel=document.querySelector('.srcpanel');if(panel){panel.classList.remove('off');panel.hidden=false;H.classList.add('srcdock-vis');fit()}}
@@ -425,8 +427,14 @@ function init(){
 (function(){
 var H=document.documentElement,manual=false,t=0,started=false;
 function wide(){return innerWidth>900}
+/* the zone runs from the first example that uses the data panel to the last one: inside it the menu stays folded
+   and the panel stays open, even across the text between examples, so nothing opens and closes while you read */
+function zone(){var z=document.querySelectorAll('.dzone');if(!z.length)return false;
+ var a=z[0].getBoundingClientRect().top,b=z[z.length-1].getBoundingClientRect().bottom,on=H.classList.contains('zone');
+ var inz=on?(a<innerHeight*.8&&b>innerHeight*.2):(a<innerHeight*.6&&b>innerHeight*.4);
+ if(inz!==on)H.classList.toggle('zone',inz);return inz}
 function want(){
- if(H.classList.contains('dock-vis')||H.classList.contains('srcdock-vis'))return true;
+ if(zone())return true;
  if(document.body&&document.body.classList.contains('exw')){var h=document.querySelector('main .hero, main section:first-of-type');if(!h)return true;return h.getBoundingClientRect().bottom<innerHeight*.45}
  return false}
 var last=0;

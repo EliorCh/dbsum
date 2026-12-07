@@ -525,7 +525,7 @@ html.has-srcdock .srcrel th.use{background:#ede9fe!important;box-shadow:inset 0 
 /* the menu and the data panel trade places with a short slide (see autoMenu in layout.js) */
 html.automenu main{transition:padding-left .45s cubic-bezier(.4,0,.2,1)}
 @media (min-width:760px){
- html.has-dock:not(.dock-vis) main,html.has-srcdock:not(.srcdock-vis) main{padding-left:clamp(16px,4vw,56px)!important}
+ html.has-dock:not(.zone) main,html.has-srcdock:not(.zone) main{padding-left:clamp(16px,4vw,56px)!important}
  html.has-dock .dock{transition:opacity .35s ease .12s,transform .35s ease .12s}
  html.has-dock .dock.off{transform:translateX(-40px)}
  html.has-srcdock .srcpanel{transition:opacity .35s ease .12s,transform .35s ease .12s!important}
@@ -560,3 +560,6 @@ html.mta-menu-collapsed .mta-expand.pulse{animation:mtaPulse 1.3s ease 2}
 
 html.automenu .mta-menu{transition:transform .45s cubic-bezier(.4,0,.2,1)!important}
 html.automenu.mta-has-menu body{transition:padding-right .45s cubic-bezier(.4,0,.2,1)!important}
+
+/* between examples the panel waits, dimmed, instead of closing */
+html.has-srcdock .srcpanel.idle:not(.off),html.has-dock .dock.idle:not(.off){opacity:.4}
