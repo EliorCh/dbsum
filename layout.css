@@ -524,7 +524,6 @@ html.has-srcdock .srcrel th.use{background:#ede9fe!important;box-shadow:inset 0 
 
 /* the menu and the data panel trade places with a short slide (see autoMenu in layout.js) */
 html.automenu main{transition:padding-left .3s ease}
-html.automenu body .wrap>section{transition:max-width .3s ease}
 @media (min-width:760px){
  html.has-dock:not(.dock-vis) main,html.has-srcdock:not(.srcdock-vis) main{padding-left:clamp(16px,4vw,56px)!important}
  html.has-dock .dock{transition:opacity .3s ease,transform .3s ease}
@@ -534,3 +533,19 @@ html.automenu body .wrap>section{transition:max-width .3s ease}
 }
 /* beside the data panel the examples go one under the other, so the panel follows every one of them */
 html.has-dock .sumgrid.sg2{grid-template-columns:minmax(0,1fr)}
+
+/* the text keeps one width whether the menu or the data panel is beside it: switching only slides it sideways,
+   nothing reflows, so the place you were reading stays under your eyes */
+@media (min-width:901px){
+ html.automenu.automenu.automenu.automenu:is(.has-dock,.has-srcdock) body .wrap>section:not(.hero):not(.zz):not(.zz){width:min(900px,calc(100vw - clamp(280px,32vw,480px) - 80px),calc(100vw - var(--mta-side-w,300px) - 110px))!important;max-width:none!important;margin-inline:auto!important;box-sizing:border-box}
+}
+/* one menu at a time: the side menu at the top of the page, the chapter bar once it has folded away */
+html.automenu .pmap{transition:opacity .3s ease,transform .3s ease}
+@media (min-width:901px){
+ html.automenu:not(.mta-menu-collapsed) .pmap{opacity:0;transform:translateY(-100%);pointer-events:none}
+}
+/* where did the menu go? the button that brings it back glows for a moment */
+@keyframes mtaPulse{0%{box-shadow:0 0 0 0 rgba(36,87,197,.55),0 2px 10px rgba(0,0,0,.2);transform:scale(1)}
+ 25%{transform:scale(1.12)}50%{box-shadow:0 0 0 12px rgba(36,87,197,0),0 2px 10px rgba(0,0,0,.2);transform:scale(1)}
+ 75%{box-shadow:0 0 0 0 rgba(36,87,197,.45),0 2px 10px rgba(0,0,0,.2);transform:scale(1.06)}100%{box-shadow:0 0 0 12px rgba(36,87,197,0),0 2px 10px rgba(0,0,0,.2);transform:scale(1)}}
+html.mta-menu-collapsed .mta-expand.pulse{animation:mtaPulse 1.3s ease 2}
