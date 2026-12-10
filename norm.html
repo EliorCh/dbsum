@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>תיכון ונרמול — מדריך פתרון</title>
+<title>פירוק: משמר מידע ומשמר תלויות · מערכות בסיסי נתונים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&display=swap" rel="stylesheet">
@@ -12,24 +12,49 @@
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
 <link rel="stylesheet" href="layout.css?v=66a1ea73">
 <script src="layout.js?v=58f49809"></script>
+<style id="learn-template">:root{--defc:var(--rel)}
+.box.def{border-inline-start-color:var(--rel)}
+.box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--att)}
+.box.summary h4::before{content:"📌 "}
+.sumsec .sumwhole{margin-top:0}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head>
 <body class="pg-norm chapter">
 <div class="layout">
-<nav class="side" aria-label="תוכן"><div class="brand">מערכות בסיסי נתונים</div><ol class="pages chaptree"><li class="home"><a href="index.html">דף הבית — כל הפרקים</a></li><li class="chap"><details><summary><span class="cn">1</span><span class="ct">מודל ER</span></summary><div class="tree"><a class="leaf guide" href="er.html">המדריך</a><ol class="secs "><li><a href="er.html#sum">סיכום הפרק</a></li><li><a href="er.html#notation">סימונים ומושגים</a></li><li><a href="er.html#method">שיטת 7 הצעדים</a></li><li><a href="er.html#lec-er">דגשים מההרצאות</a></li><li><a href="er.html#traps">מלכודות נפוצות</a></li></ol><a class="leaf ex" href="er-ex.html">✎ תרגיל 1 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="er-ex.html#toys">פתרון: חנות צעצועים</a></li><li><a href="er-ex.html#family">פתרון: הורות ומגדר</a></li><li><a href="er-ex.html#weak">פתרון: ישות חלשה</a></li><li><a href="er-ex.html#clinic">פתרון: מרפאה</a></li><li><a href="er-ex.html#practice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">2</span><span class="ct">מודל היחסים</span></summary><div class="tree"><a class="leaf guide" href="relational.html">המדריך</a><ol class="secs "><li><a href="relational.html#sum">סיכום הפרק</a></li><li><a href="relational.html#rel-intro">מושגים ונתוני הבנק</a></li><li><a href="relational.html#er2rel">מ־ER לטבלאות</a></li><li><a href="relational.html#ops">תשעת האופרטורים</a></li><li><a href="relational.html#qmethod">שיטת כתיבת שאילתה</a></li><li><a href="relational.html#w-join">פתרון: שרשרת צירופים</a></li><li><a href="relational.html#w-rename">פתרון: כינוי</a></li><li><a href="relational.html#w-max">פתרון: הערך המרבי</a></li><li><a href="relational.html#w-div">פתרון: חילוק</a></li><li><a href="relational.html#drc">תחשיב יחסים</a></li><li><a href="relational.html#lec-ra">דגשים מההרצאות</a></li><li><a href="relational.html#ratraps">מלכודות באלגברה</a></li></ol><a class="leaf ex" href="relational-ex.html">✎ תרגיל 2 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="relational-ex.html#rapractice">תרגול עם רמזים</a></li><li><a href="relational-ex.html#ex2">תרגיל 2: רמזים</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">3</span><span class="ct">SQL</span></summary><div class="tree"><a class="leaf guide" href="sql.html">המדריך</a><ol class="secs "><li><a href="sql.html#sum">סיכום הפרק</a></li><li><a href="sql.html#sql-data">נתוני הבנק</a></li><li><a href="sql.html#sql-order">סדר הביצוע</a></li><li><a href="sql.html#sql-basic">שאילתות בסיסיות</a></li><li><a href="sql.html#sql-sets">פעולות קבוצה</a></li><li><a href="sql.html#sql-sub">תתי־שאילתות</a></li><li><a href="sql.html#sql-join">צירופים</a></li><li><a href="sql.html#sql-agg">הקבצה</a></li><li><a href="sql.html#sql-sort">מיון</a></li><li><a href="sql.html#sql-dml">עדכונים</a></li><li><a href="sql.html#sql-views">תצפיות</a></li><li><a href="sql.html#sql-ddl">טבלאות ואילוצים</a></li><li><a href="sql.html#ra2sql">מילון אלגברה ← SQL</a></li><li><a href="sql.html#lec-sql">דגשים מההרצאות</a></li><li><a href="sql.html#sql-traps">מלכודות ב־SQL</a></li><li><a href="sql.html#sql-play">ארגז חול</a></li></ol><a class="leaf ex" href="sql-ex.html">✎ תרגיל 3 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex.html#ex3">תרגיל 3: בדיקת הפתרון</a></li></ol><a class="leaf ex" href="sql-ex4.html">✎ תרגיל 4 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex4.html#ex4">תרגיל 4: SQL מעשי</a></li><li><a href="sql-ex4.html#sql-practice">תרגול עם בדיקה</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">4</span><span class="ct">תלויות פונקציונליות</span></summary><div class="tree"><a class="leaf guide" href="fd.html">המדריך</a><ol class="secs "><li><a href="fd.html#sum">סיכום הפרק</a></li><li><a href="fd.html#fd-def">ההגדרה</a></li><li><a href="fd.html#fd-lecture">הדוגמה של ההרצאה</a></li><li><a href="fd.html#armstrong">כללי ארמסטרונג</a></li><li><a href="fd.html#closure">סגור α⁺</a></li><li><a href="fd.html#keys">מפתח קביל</a></li><li><a href="fd.html#equiv">שקילות</a></li><li><a href="fd.html#canon">כיסוי קנוני</a></li><li><a href="fd.html#fdmethod">שיטת פתרון</a></li><li><a href="fd.html#lec-fd">דגשים מההרצאות</a></li><li><a href="fd.html#fdtraps">מלכודות</a></li><li><a href="fd.html#fdtool">מחשבון תלויות</a></li></ol><a class="leaf ex" href="fd-ex.html">✎ תרגיל 5 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="fd-ex.html#ex5">תרגיל 5</a></li><li><a href="fd-ex.html#fdpractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap cur"><details open><summary><span class="cn">5</span><span class="ct">תיכון ונרמול</span></summary><div class="tree"><a class="leaf guide here" href="norm.html">המדריך</a><ol class="local "><li><a href="#sum">סיכום הפרק</a></li><li><a href="#why">כפילות ואנומליות</a></li><li><a href="#lossless">פירוק משמר מידע</a></li><li><a href="#preserve">שימור תלויות</a></li><li><a href="#bcnf">BCNF</a></li><li><a href="#nf3">3NF ו־2NF</a></li><li><a href="#mvd">רב־ערכיות ו־4NF</a></li><li><a href="#nmethod">שיטת פתרון</a></li><li><a href="#ntraps">מלכודות</a></li><li><a href="#ntool">מחשבון פירוק</a></li></ol><a class="leaf ex" href="norm-ex.html">✎ תרגיל 6 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="norm-ex.html#ex6">תרגיל 6</a></li><li><a href="norm-ex.html#npractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">6</span><span class="ct">אינדקסים ו־hashing</span></summary><div class="tree"><a class="leaf guide" href="indexing.html">המדריך</a><ol class="secs "><li><a href="indexing.html#sum">סיכום הפרק</a></li><li><a href="indexing.html#storage">אחסון ובלוקים</a></li><li><a href="indexing.html#ordered">אינדקסים מסודרים</a></li><li><a href="indexing.html#bplus">עץ B+</a></li><li><a href="indexing.html#hashing">Hashing</a></li><li><a href="indexing.html#bitmap">Bitmap</a></li><li><a href="indexing.html#itraps">מלכודות</a></li></ol><a class="leaf ex" href="indexing-ex.html">✎ תרגיל 7 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="indexing-ex.html#ex7">תרגיל 7</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">7</span><span class="ct">בקרת בו־זמניות</span></summary><div class="tree"><a class="leaf guide" href="cc.html">המדריך</a><ol class="secs "><li><a href="cc.html#sum">סיכום הפרק</a></li><li><a href="cc.html#txn">טרנזקציה</a></li><li><a href="cc.html#schedules">תזמונים</a></li><li><a href="cc.html#conflict">Conflict serializability</a></li><li><a href="cc.html#view">View serializability</a></li><li><a href="cc.html#locks">נעילות ו־2PL</a></li><li><a href="cc.html#ts">חותמות זמן</a></li><li><a href="cc.html#ccmethod">שיטת פתרון</a></li><li><a href="cc.html#cctraps">מלכודות</a></li><li><a href="cc.html#cctool">מנתח תזמונים</a></li></ol><a class="leaf ex" href="cc-ex.html">✎ תרגיל 8 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="cc-ex.html#ex8">תרגיל 8</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">+</span><span class="ct">מטלות תרגול נוספות</span></summary><div class="tree"><a class="leaf ex" href="practice.html">✎ כל המטלות</a><ol class="secs exsecs"><li><a href="practice.html#m1">מטלה 1 — מודל ER</a></li><li><a href="practice.html#m2">מטלה 2 — מודל היחסים</a></li><li><a href="practice.html#m3">מטלה 3 — SQL</a></li></ol></div></details></li></ol></nav>
+<nav class="side" aria-label="תוכן"><div class="brand">מערכות בסיסי נתונים</div><ol class="pages chaptree"><li class="home"><a href="index.html">דף הבית — כל הפרקים</a></li><li class="chap"><details><summary><span class="cn">1</span><span class="ct">מודל ER</span></summary><div class="tree"><a class="leaf guide" href="er.html">המדריך</a><ol class="secs "><li><a href="er.html#sum">סיכום הפרק</a></li><li><a href="nf.html#notation">סימונים ומושגים</a></li><li><a href="nf.html#method">שיטת 7 הצעדים</a></li><li><a href="nf.html#lec-er">דגשים מההרצאות</a></li><li><a href="nf.html#traps">מלכודות נפוצות</a></li></ol><a class="leaf ex" href="er-ex.html">✎ תרגיל 1 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="er-ex.html#toys">פתרון: חנות צעצועים</a></li><li><a href="er-ex.html#family">פתרון: הורות ומגדר</a></li><li><a href="er-ex.html#weak">פתרון: ישות חלשה</a></li><li><a href="er-ex.html#clinic">פתרון: מרפאה</a></li><li><a href="er-ex.html#practice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">2</span><span class="ct">מודל היחסים</span></summary><div class="tree"><a class="leaf guide" href="relational.html">המדריך</a><ol class="secs "><li><a href="relational.html#sum">סיכום הפרק</a></li><li><a href="nf.html#rel-intro">מושגים ונתוני הבנק</a></li><li><a href="nf.html#er2rel">מ־ER לטבלאות</a></li><li><a href="nf.html#ops">תשעת האופרטורים</a></li><li><a href="nf.html#qmethod">שיטת כתיבת שאילתה</a></li><li><a href="nf.html#w-join">פתרון: שרשרת צירופים</a></li><li><a href="nf.html#w-rename">פתרון: כינוי</a></li><li><a href="nf.html#w-max">פתרון: הערך המרבי</a></li><li><a href="nf.html#w-div">פתרון: חילוק</a></li><li><a href="nf.html#drc">תחשיב יחסים</a></li><li><a href="nf.html#lec-ra">דגשים מההרצאות</a></li><li><a href="nf.html#ratraps">מלכודות באלגברה</a></li></ol><a class="leaf ex" href="relational-ex.html">✎ תרגיל 2 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="relational-ex.html#rapractice">תרגול עם רמזים</a></li><li><a href="relational-ex.html#ex2">תרגיל 2: רמזים</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">3</span><span class="ct">SQL</span></summary><div class="tree"><a class="leaf guide" href="sql.html">המדריך</a><ol class="secs "><li><a href="sql.html#sum">סיכום הפרק</a></li><li><a href="nf.html#sql-data">נתוני הבנק</a></li><li><a href="nf.html#sql-order">סדר הביצוע</a></li><li><a href="nf.html#sql-basic">שאילתות בסיסיות</a></li><li><a href="nf.html#sql-sets">פעולות קבוצה</a></li><li><a href="nf.html#sql-sub">תתי־שאילתות</a></li><li><a href="nf.html#sql-join">צירופים</a></li><li><a href="nf.html#sql-agg">הקבצה</a></li><li><a href="nf.html#sql-sort">מיון</a></li><li><a href="nf.html#sql-dml">עדכונים</a></li><li><a href="nf.html#sql-views">תצפיות</a></li><li><a href="nf.html#sql-ddl">טבלאות ואילוצים</a></li><li><a href="nf.html#ra2sql">מילון אלגברה ← SQL</a></li><li><a href="nf.html#lec-sql">דגשים מההרצאות</a></li><li><a href="nf.html#sql-traps">מלכודות ב־SQL</a></li><li><a href="nf.html#sql-play">ארגז חול</a></li></ol><a class="leaf ex" href="sql-ex.html">✎ תרגיל 3 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex.html#ex3">תרגיל 3: בדיקת הפתרון</a></li></ol><a class="leaf ex" href="sql-ex4.html">✎ תרגיל 4 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex4.html#ex4">תרגיל 4: SQL מעשי</a></li><li><a href="sql-ex4.html#sql-practice">תרגול עם בדיקה</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">4</span><span class="ct">תלויות פונקציונליות</span></summary><div class="tree"><a class="leaf guide" href="fd.html">המדריך</a><ol class="secs "><li><a href="fd.html#sum">סיכום הפרק</a></li><li><a href="nf.html#fd-def">ההגדרה</a></li><li><a href="nf.html#fd-lecture">הדוגמה של ההרצאה</a></li><li><a href="nf.html#armstrong">כללי ארמסטרונג</a></li><li><a href="nf.html#closure">סגור α⁺</a></li><li><a href="nf.html#keys">מפתח קביל</a></li><li><a href="nf.html#equiv">שקילות</a></li><li><a href="nf.html#canon">כיסוי קנוני</a></li><li><a href="nf.html#fdmethod">שיטת פתרון</a></li><li><a href="nf.html#lec-fd">דגשים מההרצאות</a></li><li><a href="nf.html#fdtraps">מלכודות</a></li><li><a href="nf.html#fdtool">מחשבון תלויות</a></li></ol><a class="leaf ex" href="fd-ex.html">✎ תרגיל 5 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="fd-ex.html#ex5">תרגיל 5</a></li><li><a href="fd-ex.html#fdpractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap cur"><details open><summary><span class="cn">5</span><span class="ct">תיכון ונרמול</span></summary><div class="tree"><a class="leaf guide here" href="norm.html">המדריך</a><ol class="local "><li><a href="#sum">סיכום הפרק</a></li><li><a href="#why">כפילות ואנומליות</a></li><li><a href="#lossless">פירוק משמר מידע</a></li><li><a href="#preserve">שימור תלויות</a></li><li><a href="nf.html#bcnf">BCNF</a></li><li><a href="nf.html#nf3">3NF ו־2NF</a></li><li><a href="nf.html#mvd">רב־ערכיות ו־4NF</a></li><li><a href="nf.html#nmethod">שיטת פתרון</a></li><li><a href="nf.html#ntraps">מלכודות</a></li><li><a href="nf.html#ntool">מחשבון פירוק</a></li></ol><a class="leaf ex" href="norm-ex.html">✎ תרגיל 6 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="norm-ex.html#ex6">תרגיל 6</a></li><li><a href="norm-ex.html#npractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">6</span><span class="ct">אינדקסים ו־hashing</span></summary><div class="tree"><a class="leaf guide" href="indexing.html">המדריך</a><ol class="secs "><li><a href="indexing.html#sum">סיכום הפרק</a></li><li><a href="nf.html#storage">אחסון ובלוקים</a></li><li><a href="nf.html#ordered">אינדקסים מסודרים</a></li><li><a href="nf.html#bplus">עץ B+</a></li><li><a href="nf.html#hashing">Hashing</a></li><li><a href="nf.html#bitmap">Bitmap</a></li><li><a href="nf.html#itraps">מלכודות</a></li></ol><a class="leaf ex" href="indexing-ex.html">✎ תרגיל 7 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="indexing-ex.html#ex7">תרגיל 7</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">7</span><span class="ct">בקרת בו־זמניות</span></summary><div class="tree"><a class="leaf guide" href="cc.html">המדריך</a><ol class="secs "><li><a href="cc.html#sum">סיכום הפרק</a></li><li><a href="nf.html#txn">טרנזקציה</a></li><li><a href="nf.html#schedules">תזמונים</a></li><li><a href="nf.html#conflict">Conflict serializability</a></li><li><a href="nf.html#view">View serializability</a></li><li><a href="nf.html#locks">נעילות ו־2PL</a></li><li><a href="nf.html#ts">חותמות זמן</a></li><li><a href="nf.html#ccmethod">שיטת פתרון</a></li><li><a href="nf.html#cctraps">מלכודות</a></li><li><a href="nf.html#cctool">מנתח תזמונים</a></li></ol><a class="leaf ex" href="cc-ex.html">✎ תרגיל 8 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="cc-ex.html#ex8">תרגיל 8</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">+</span><span class="ct">מטלות תרגול נוספות</span></summary><div class="tree"><a class="leaf ex" href="practice.html">✎ כל המטלות</a><ol class="secs exsecs"><li><a href="practice.html#m1">מטלה 1 — מודל ER</a></li><li><a href="practice.html#m2">מטלה 2 — מודל היחסים</a></li><li><a href="practice.html#m3">מטלה 3 — SQL</a></li></ol></div></details></li></ol></nav>
+<script>(function(){var M={"bcnf": "nf", "nf3": "nf", "mvd": "nf", "nmethod": "nf", "ntraps": "nf", "ntool": "nf", "nCalc": "nf"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main>
-<header class="chap"><a class="chapnav prev" href="fd.html"><span>פרק קודם</span> תלויות פונקציונליות</a><div class="chapmid"><div class="chapnum">פרק 5 מתוך 7</div><div class="chaptitle">תיכון ונרמול</div><nav class="seg2" aria-label="מדריך או תרגיל"><a href="norm.html" aria-current="page"><b>המדריך</b> <small>הסבר, שיטה ודוגמאות</small></a><a href="norm-ex.html"><b>תרגיל 6</b> <small>השאלות והפתרונות</small></a></nav></div><a class="chapnav next" href="indexing.html"><span>פרק הבא</span> אינדקסים ו־hashing</a></header>
+<header class="chap"><a class="chapnav prev" href="fd.html"><span>פרק קודם</span> תלויות פונקציונליות</a><div class="chapmid"><div class="chapnum">פרק 5 · תיכון ונרמול · חלק 1 מתוך 2</div><div class="chaptitle">פירוק: משמר מידע ומשמר תלויות</div><nav class="seg2" aria-label="מדריך או תרגיל"><a href="norm.html" aria-current="page"><b>המדריך</b> <small>הסבר, שיטה ודוגמאות</small></a><a href="norm-ex.html"><b>תרגיל 6</b> <small>השאלות והפתרונות</small></a></nav></div><a class="chapnav next" href="indexing.html"><span>פרק הבא</span> אינדקסים ו־hashing</a></header>
 <div class="wrap">
 <section class="hero" id="top">
-  <h1>תיכון ונרמול</h1>
-  <p class="lede">איך בוחרים תבניות טובות? טבלה אחת גדולה חוסכת צירופים, אבל שומרת כל עובדה הרבה פעמים. פירוק לתבניות קטנות פותר את זה — בתנאי שהוא לא מאבד מידע ולא מאבד תלויות. בעמוד הזה: הקריטריונים, הצורות הנורמליות BCNF, 3NF ו־4NF, והאלגוריתמים לפירוק — כל אחד שלב אחרי שלב.</p>
-  <div class="box tip"><h4>מה צריך לדעת לעשות (תרגיל 6)</h4><p>להראות שפירוק משמר או לא משמר מידע, לבדוק שימור תלויות, לפרק ל־BCNF ול־3NF, לבדוק פירוק לכמה תבניות בשיטת הטבלה, ולעבוד עם תלויות רב־ערכיות ו־4NF. העמוד משתמש בסגור ובכיסוי קנוני מ<a href="fd.html">תלויות פונקציונליות</a>.</p></div>
+  <h1>פירוק: משמר מידע ומשמר תלויות</h1>
+  <p class="lede">טבלה אחת גדולה שומרת כל עובדה הרבה פעמים, וזה מוביל לסתירות. הפתרון הוא לפרק אותה, אבל לא כל פירוק טוב. בעמוד הזה: מתי פירוק לא מאבד מידע, ומתי הוא שומר על התלויות.</p>
 </section>
-
-<!-- SUMMARY -->
-<section id="sum" class="sumsec">
-<h2>סיכום הפרק בקצרה</h2>
-<p class="sumbig">טבלה אחת גדולה שומרת כל עובדה הרבה פעמים, וזה מוביל לסתירות ולאנומליות. הפתרון הוא לפרק אותה לטבלאות קטנות — אבל לא כל פירוק טוב. הפרק עוסק בשאלה: מתי פירוק לא מאבד מידע, מתי הוא שומר על התלויות, ומתי אין בו יותר כפילות (הצורות הנורמליות).</p><h3>שלוש תכונות של פירוק טוב</h3><div class="tbl"><table><tr><th>תכונה</th><th>מה היא אומרת</th><th>איך בודקים</th></tr><tr><td>משמר מידע</td><td>הצירוף של החלקים מחזיר בדיוק את היחס המקורי</td><td>לשני חלקים: <bdi dir="ltr">R1 ∩ R2 → R1</bdi> או <bdi dir="ltr">R1 ∩ R2 → R2.</bdi> ליותר — שיטת הטבלה (<bdi dir="ltr">chase</bdi>)</td></tr><tr><td>משמר תלויות</td><td>אפשר לבדוק כל תלות בתוך חלק אחד, בלי צירוף</td><td>כל תלות ב־<bdi dir="ltr">F</bdi> נובעת מהתלויות שבתוך החלקים</td></tr><tr><td>בלי כפילות</td><td>כל עובדה נשמרת פעם אחת</td><td>הצורה הנורמלית: <bdi dir="ltr">BCNF, 3NF, 4NF</bdi></td></tr></table></div><h3>הצורות הנורמליות</h3><div class="sumgrid"><div class="sumc"><b>BCNF</b><span>לכל תלות לא טריוויאלית <bdi dir="ltr">α → β</bdi> ב־<bdi dir="ltr">F</bdi>⁺, α היא מפתח־על. אלגוריתם הפירוק תמיד משמר מידע, אבל לא תמיד משמר תלויות.</span></div><div class="sumc"><b>3NF</b><span>כמו <bdi dir="ltr">BCNF</bdi>, אבל מותר גם שכל תכונה ב־β − α שייכת למפתח קביל. אלגוריתם הסינתזה (מ־<bdi dir="ltr">Fc</bdi>) משמר גם מידע וגם תלויות.</span></div><div class="sumc"><b>4NF</b><span>כמו <bdi dir="ltr">BCNF</bdi>, אבל לתלויות רב־ערכיות <code class="xp">α ↠ β</code>: α מפתח־על. מטפל בכפילות שתלויות פונקציונליות לא רואות.</span></div></div><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>תמיד אפשר להגיע ל־<bdi dir="ltr">3NF</bdi> בלי לאבד מידע ותלויות. ל־<bdi dir="ltr">BCNF</bdi> — לא תמיד בלי לאבד תלויות.</li><li>הבדיקה לכל שלב היא אותו כלי: סגור של קבוצת תכונות, מהפרק הקודם.</li><li>הדוגמה הקלאסית ל־<bdi dir="ltr">3NF</bdi> שאינה <bdi dir="ltr">BCNF</bdi>: (<bdi dir="ltr">street, city, zip</bdi>) עם <bdi dir="ltr">street, city → zip</bdi> ו־<bdi dir="ltr">zip → city.</bdi></li></ul><h3>מה יש בעמוד</h3><div class="tbl"><table><tr><th>חלק</th><th>מה תמצא שם</th></tr><tr><td><a href="#why">למה לפרק</a></td><td>כפילות ושלוש האנומליות על דוגמת הבנק</td></tr><tr><td><a href="#lossless">משמר מידע</a>, <a href="#preserve">שימור תלויות</a></td><td>המשפטים, ושיטת הטבלה</td></tr><tr><td><a href="#bcnf">BCNF</a>, <a href="#nf3">3NF</a>, <a href="#mvd">4NF</a></td><td>ההגדרות והאלגוריתמים, שלב אחרי שלב</td></tr><tr><td><a href="norm-ex.html">תרגיל 6</a></td><td>פירוקים — פתרונות מלאים</td></tr></table></div>
-</section>
+<div class="box rule def"><h4>הגדרות</h4><dl class="defs">
+<dt>אנומליה</dt><dd>בעיה שנובעת מכפילות: עדכון במקום אחד ולא באחר, או מידע שאי אפשר להכניס או שנעלם במחיקה.</dd>
+<dt>פירוק</dt><dd>חלוקה של תבנית לכמה תבניות, כך שכל תכונה מופיעה לפחות באחת מהן.</dd>
+<dt>פירוק משמר מידע</dt><dd>הצירוף של החלקים מחזיר בדיוק את היחס המקורי.</dd>
+<dt>פירוק משמר תלויות</dt><dd>אפשר לבדוק כל תלות בתוך חלק אחד, בלי צירוף.</dd>
+</dl><p style="margin:12px 0 0">פירוק לשני חלקים משמר מידע אם:</p><span class="fline mathl">R1 ∩ R2 → R1   or   R1 ∩ R2 → R2</span></div>
+<details class="ctx"><summary>📅 מהקורס: תרגיל 6 · הרצאה 30/11</summary><p>הדוגמה של Lending עד הסוף, בשלוש תבניות, היא מההרצאה של 30/11.</p><div class="box tip"><h4>מה צריך לדעת לעשות (תרגיל 6)</h4><p>להראות שפירוק משמר או לא משמר מידע, לבדוק שימור תלויות, לפרק ל־BCNF ול־3NF, לבדוק פירוק לכמה תבניות בשיטת הטבלה, ולעבוד עם תלויות רב־ערכיות ו־4NF. העמוד משתמש בסגור ובכיסוי קנוני מ<a href="fd.html">תלויות פונקציונליות</a>.</p></div></details>
 <!-- /SUMMARY -->
 <section id="why">
 <h2>למה לפרק: כפילות ואנומליות</h2>
@@ -73,7 +98,7 @@
 <p><b>״אם ורק אם״:</b> המרצה (30/11): ״תכתבו במחברות אם ורק אם״ — כל עוד האילוצים הם תלויות פונקציונליות בלבד, כמו בקורס. עם אילוצים מסוג אחר (למשל תלויות רב־ערכיות) הכיוון ההפוך כבר לא נכון, ונשאר רק ״אם״.</p></div>
 <div class="box tip"><h4>האינטואיציה: למה החיתוך צריך להיות מפתח</h4><p>אם החיתוך הוא מפתח של אחד החלקים, כל ערך של החיתוך מופיע בחלק הזה <b>פעם אחת בלבד</b>. לכן כל שורה מהחלק השני מתחברת לשורה אחת לכל היותר, ולא נוצרות שורות חדשות.</p><p>ב־Amt-scheme זה בדיוק מה שנשבר: הסכום 1500 מופיע פעמיים בכל צד, ולכן הצירוף מייצר 2 × 2 = 4 שורות, שתיים מהן מזויפות.</p></div>
 <p>דוגמה: <code class="xp">Lending</code> ל־<code class="xp">R1=(branch-name, assets, branch-city)</code> ו־<code class="xp">R2=(branch-name, loan-number, customer-name, amount)</code>. החיתוך הוא branch-name, ו־<code class="xp">branch-name → assets, branch-city</code>, כלומר החיתוך קובע את כל R1. משמר מידע.</p>
-<div class="box rule"><h4>מה אם amount היה קובע את הלקוח? (מההרצאה, 30/11)</h4><p>נניח — רק לצורך הדוגמה, זו הנחה לא סבירה — שמתקיימת התלות:</p>
+<div class="box rule"><h4>מה אם amount היה קובע את הלקוח?</h4><p>נניח — רק לצורך הדוגמה, זו הנחה לא סבירה — שמתקיימת התלות:</p>
 <p class="mathline"><code class="xp">amount → customer-name</code></p>
 <p><b>שלב 1: היחס שבשקף כבר אינו חוקי.</b> יש בו שתי הלוואות של 1500 עם לקוחות שונים (Avivi ו־Lerner). שתי שורות שמסכימות על amount ונבדלות ב־customer-name מפרות את התלות.</p>
 <p><b>שלב 2: מתקנים את היחס.</b> למשל משנים את הסכום של ההלוואה של Lerner ל־1700.</p>
@@ -82,7 +107,7 @@
 <p>כלומר amount קובע את כל Amt-scheme — הוא מפתח שלה. לפי המשפט הפירוק משמר מידע, ובאמת: כל ערך של amount מופיע ב־Amt-scheme פעם אחת, ואין יותר שורות מזויפות.</p>
 <p class="sxnote">המסקנה: המשפט מדבר על <b>יחסים חוקיים</b> בלבד. אותו פירוק יכול להיות משמר או לא — לפי האילוצים.</p></div>
 <div class="box warn"><h4>פירוק ליותר משתי תבניות</h4><p>המשפט מדבר על שתי תבניות. לפירוק ל־3 תבניות ומעלה משתמשים ב<strong>שיטת הטבלה</strong> (chase) — ראה שאלה 7 בתרגיל 6.</p><p>באלגוריתמי הפירוק עצמם (BCNF ו־3NF) משתמשים בפועל רק בפירוק לשתיים בכל צעד. פירוק ישיר ל־n תבניות ״דורש אלגוריתמיקה מורכבת״, ״ואנחנו לא נעשה את זה בקורס שלנו״.</p></div>
-<h3 id="lending3">Lending עד הסוף: שלוש תבניות (מההרצאה, 30/11)</h3>
+<h3 id="lending3">Lending עד הסוף: שלוש תבניות</h3>
 <p>התבנית והתלויות:</p>
 <p class="mathline"><code class="xp">Lending = (branch-name, assets, branch-city, loan-number, customer-name, amount)</code></p>
 <p class="mathline"><code class="xp">branch-name → assets, branch-city</code></p>
@@ -113,128 +138,14 @@
 <div class="box tip"><h4>קיצור דרך</h4><p>אם כל תלות ב־F נמצאת בשלמותה בתבנית אחת — הפירוק משמר תלויות. ההפך לא נכון: תלות שמתפצלת עדיין יכולה לנבוע מהצמצומים. במקרה כזה חייבים לחשב.</p></div>
 </section>
 
-<section id="bcnf">
-<h2>BCNF</h2>
-<div class="box rule"><h4>הגדרה</h4><p>R ב־BCNF ביחס ל־F אם לכל תלות <code class="xp">α→β</code> ב־<code class="xp">F⁺</code> (כש־<code class="xp">α, β ⊆ R</code>) מתקיים לפחות אחד:</p>
-<ul><li><code class="xp">α→β</code> טריוויאלית (<code class="xp">β ⊆ α</code>)</li><li>α מפתח־על של R</li></ul>
-<p>בסיס נתונים ב־BCNF אם כל התבניות בו ב־BCNF.</p></div>
-<div class="box rule"><h4>מאיפה ההגדרה באה: איזו תלות <b>לא</b> יוצרת כפילות?</h4>
-<p>שאלה בסגנון מבחן מההרצאה: ״תלויות פונקציונליות במקרה הכללי מכניסות כפילות מידע — הסבר ונמק״.</p>
-<p class="mathline"><code class="xp">R = (A, B, C, D) ,   F = { A → B }</code></p>
-<div class="tbl"><table dir="ltr"><tr><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>1</td><td>2</td><td>4</td><td>5</td></tr></table></div>
-<p>היחס חוקי. אבל בשורה השנייה הערך B=2 ידוע מראש: A=1 כבר הופיע עם B=2, והתלות מחייבת אותו ערך. הוא נשמר פעמיים — זו כפילות.</p>
-<p>מתי תלות <b>לא</b> יוצרת כפילות? רק בשני מקרים:</p>
-<ul><li><b>היא טריוויאלית</b> (β ⊆ α), למשל <bdi dir="ltr">ABC → C</bdi> — היא לא מגבילה שום ערך.</li><li><b>α מפתח־על</b> — אז כל ערך של α מופיע פעם אחת בלבד, ואין ״חזרה״ שתחייב ערך כפול.</li></ul>
-<p>ואלה בדיוק שני התנאים בהגדרה של BCNF. כלומר BCNF היא ״אין תלות שיוצרת כפילות״. המרצה: הצורות הנורמליות הן ״בסך הכל קטגוריה של כפילות מידע, לא שום דבר אחר״.</p>
-<p class="sxnote">BCNF היא תכונה של <b>תבנית</b>, ולא קשורה לשאלה אם הפירוק משמר מידע. פירוק נמצא ב־BCNF אם כל התבניות שלו ב־BCNF.</p></div>
-<p>במילים: כל דבר שקובע משהו הוא מפתח. ב־lending, <code class="xp">branch-name → assets</code> מפר BCNF — branch-name אינו מפתח של lending — וזו בדיוק הסיבה לכפילות.</p>
-<pre class="algo" dir="ltr">result = {R}
-while (result contains a scheme Ri not in BCNF)
-  let α→β ∈ F⁺ be nontrivial on Ri,
-      α not a superkey of Ri, and α ∩ β = ∅
-  result = (result − {Ri}) ∪ {(Ri − β), (α, β)}</pre>
-<p>כל צעד הוא פירוק לשניים שמשמר מידע: החיתוך הוא α, ו־<code class="xp">α→β</code> אומר ש־α מפתח של <code class="xp">(α, β)</code>.</p>
-<div class="box warn"><h4>שני דברים שכדאי לדעת</h4><p>1. פירוק ל־BCNF <strong>תמיד משמר מידע</strong>, אבל <strong>לא תמיד משמר תלויות</strong>.</p><p>2. כשבודקים תת־תבנית, צריך לבדוק תלויות ב־<code class="xp">F⁺</code> — לא רק ב־F. תלות שלא כתובה ב־F עדיין יכולה להפר BCNF בחלק.</p></div>
-</section>
 
-<section id="nf3">
-<h2>3NF</h2>
-<div class="box rule"><h4>הגדרה</h4><p>R ב־3NF ביחס ל־F אם לכל תלות <code class="xp">α→β</code> ב־<code class="xp">F⁺</code> מתקיים לפחות אחד:</p>
-<ul><li><code class="xp">α→β</code> טריוויאלית</li><li>α מפתח־על של R</li><li>כל תכונה ב־<code class="xp">β − α</code> שייכת למפתח קביל כלשהו של R (תכונה ״ראשונית״)</li></ul>
-<p>התנאי השלישי הוא ההקלה. לכן: כל תבנית ב־BCNF היא גם ב־3NF.</p></div>
-<p>היתרון: תמיד יש פירוק ל־3NF שמשמר <strong>גם</strong> מידע <strong>וגם</strong> תלויות. האלגוריתם בונה תבנית לכל תלות בכיסוי הקנוני:</p>
-<pre class="algo" dir="ltr">compute Fc
-result = ∅
-for each α→β in Fc   (largest first)
-  if no scheme in result contains αβ
-    result = result ∪ {(α, β)}
-if no scheme in result contains a candidate key of R
-  result = result ∪ {any candidate key of R}</pre>
-<div class="tbl"><table>
-<tr><th>צורה</th><th>תנאי</th><th>פירוק משמר מידע</th><th>משמר תלויות</th></tr>
-<tr><td><strong>1NF</strong> <span class="scopetag">לא נלמד</span></td><td>כל הערכים אטומיים — אין רשימות, קבוצות או תכונות מורכבות</td><td>—</td><td>—</td></tr>
-<tr><td><strong>2NF</strong> <span class="scopetag">לא נלמד</span></td><td>1NF, וכל תכונה לא־ראשונית תלויה תלות <strong>שלמה</strong> במפתח קביל — לא בחלק ממנו</td><td>—</td><td>—</td></tr>
-<tr><td><strong>3NF</strong></td><td>ההגדרה למעלה</td><td>תמיד</td><td>תמיד (באלגוריתם הסינתזה)</td></tr>
-<tr><td><strong>BCNF</strong></td><td>כל אגף שמאל לא־טריוויאלי הוא מפתח־על</td><td>תמיד</td><td>לא תמיד</td></tr>
-<tr><td><strong>4NF</strong> <span class="scopetag">מחוץ לתחום</span></td><td>כמו BCNF, גם עבור תלויות רב־ערכיות</td><td>תמיד</td><td>לא תמיד</td></tr>
-</table></div>
-<p class="sxnote">תלות שלמה: <code class="xp">α→β</code> שלמה אם הורדת כל תכונה מ־α שוברת אותה. תבנית שכל המפתחות הקבילים שלה בני תכונה אחת היא תמיד ב־2NF.</p>
-</section>
+<div class="box tip summary"><h4>סיכום החלק</h4><ul>
+<li>פירוק לשני חלקים משמר מידע אם החיתוך שלהם הוא מפתח של אחד החלקים.</li>
+<li>לפירוק ליותר משני חלקים משתמשים בשיטת הטבלה (<bdi dir="ltr">chase</bdi>).</li>
+<li>אם כל תלות ב-<bdi dir="ltr">F</bdi> נמצאת בשלמותה בחלק אחד, הפירוק משמר תלויות. אחרת צריך לבדוק עם סגור.</li>
+</ul></div>
 
-<section id="mvd">
-<h2>תלויות רב־ערכיות ו־4NF</h2>
-<div class="lec scope"><div class="lech"><span class="lect">היקף החומר</span>לא נלמד בהרצאה (נכון ל־30/11)</div><p>המרצה: BCNF היא הצורה החזקה ביותר בקורס, ו־3NF תילמד בשבוע הבא. 4NF ותלויות רב־ערכיות ״מחוץ לתחום״, וגם 1NF ו־2NF ״לא נלמד״. הפרק נשאר כאן למקרה שהנושא מופיע בתרגיל 6 — כדאי לבדוק בדף התרגיל.</p></div>
-<p>לפעמים אין שום תלות פונקציונלית, ובכל זאת יש כפילות. בדוגמה מהמצגת, ללקוח יכולות להיות כמה הלוואות וכמה כתובות, והן בלתי תלויות זו בזו:</p>
-<p class="mathline"><code class="xp">BC = (loan-number, customer-name, street, customer-city)</code></p>
-<p class="mathline"><code class="xp">customer-name →→ street, customer-city</code></p>
-<div class="rtrow"><div class="rtwrap"><div class="rtname">יחס חוקי</div><table class="rt" dir="ltr"><thead><tr><th>loan-number</th><th>customer-name</th><th>street</th><th>customer-city</th></tr></thead><tbody>
-<tr><td>13</td><td>Morag</td><td>Pinkas</td><td>Rishon</td></tr><tr><td>13</td><td>Morag</td><td>Bialick</td><td>Eilat</td></tr><tr><td>15</td><td>Tamir</td><td>Allenby</td><td>Haifa</td></tr><tr><td>28</td><td>Tamir</td><td>Allenby</td><td>Haifa</td></tr><tr><td>17</td><td>Even</td><td>Allenby</td><td>Haifa</td></tr></tbody></table></div>
-<div class="rtwrap"><div class="rtname">יחס לא חוקי</div><table class="rt" dir="ltr"><thead><tr><th>loan-number</th><th>customer-name</th><th>street</th><th>customer-city</th></tr></thead><tbody>
-<tr class="spur"><td>13</td><td>Morag</td><td>Pinkas</td><td>Rishon</td></tr><tr class="spur"><td>97</td><td>Morag</td><td>Bialick</td><td>Eilat</td></tr><tr><td>17</td><td>Even</td><td>Allenby</td><td>Haifa</td></tr></tbody></table><div class="rtcount">חסרות (97, Morag, Pinkas, Rishon) ו־(13, Morag, Bialick, Eilat)</div></div></div>
-<div class="box rule"><h4>הגדרה (הגרסה החלופית)</h4><p><code class="xp">α →→ β</code> מתקיימת על R אם לכל יחס חוקי r ולכל זוג שורות t1, t2 עם <code class="xp">t1[α] = t2[α]</code>, קיימת שורה t3 ב־r כך ש:</p>
-<p class="mathline"><code class="xp">t3[α] = t1[α],   t3[β] = t1[β],   t3[R − β] = t2[R − β]</code></p>
-<p>במילים: ערכי β וערכי ״כל השאר״ מתחלפים חופשי. כל צירוף של β עם שאר התכונות — של אותו α — חייב להופיע. <code class="xp">α →→ β</code> טריוויאלית אם <code class="xp">β ⊆ α</code> או <code class="xp">α ∪ β = R</code>.</p></div>
-<h3>כללי הסק לתלויות רב־ערכיות</h3>
-<p class="intro">כמו כללי ארמסטרונג לתלויות פונקציונליות, יש כללים להסקת תלויות רב־ערכיות. חמשת הכללים הראשונים, יחד עם כללי ארמסטרונג, נאותים ושלמים; שלושת האחרונים נגזרים מהם:</p>
-<div class="tbl"><table>
-<tr><th>כלל</th><th>אם</th><th>אז</th></tr>
-<tr><td>השלמה לקבוצה (complementation)</td><td><code class="xp">α →→ β</code></td><td><code class="xp">α →→ R − α − β</code></td></tr>
-<tr><td>השלמה (augmentation)</td><td><code class="xp">α →→ β</code>, <code class="xp">δ ⊆ γ ⊆ R</code></td><td><code class="xp">γα →→ δβ</code></td></tr>
-<tr><td>טרנזיטיביות</td><td><code class="xp">α →→ β</code>, <code class="xp">β →→ γ</code></td><td><code class="xp">α →→ γ − β</code></td></tr>
-<tr><td>שכפול (replication)</td><td><code class="xp">α → β</code></td><td><code class="xp">α →→ β</code></td></tr>
-<tr><td>התלכדות (coalescence)</td><td><code class="xp">α →→ β</code>, <code class="xp">γ ⊆ β</code>, ויש δ עם <code class="xp">δ ∩ β = ∅</code> ו־<code class="xp">δ → γ</code></td><td><code class="xp">α → γ</code></td></tr>
-<tr><td>איחוד</td><td><code class="xp">α →→ β</code>, <code class="xp">α →→ γ</code></td><td><code class="xp">α →→ βγ</code></td></tr>
-<tr><td>חיתוך</td><td><code class="xp">α →→ β</code>, <code class="xp">α →→ γ</code></td><td><code class="xp">α →→ β ∩ γ</code></td></tr>
-<tr><td>הפרש</td><td><code class="xp">α →→ β</code>, <code class="xp">α →→ γ</code></td><td><code class="xp">α →→ β − γ</code>, <code class="xp">α →→ γ − β</code></td></tr>
-</table></div>
-<div class="box rule"><h4>4NF ומשפט הפירוק של Fagin</h4><p>R ב־4NF ביחס ל־D (תלויות פונקציונליות ורב־ערכיות) אם לכל <code class="xp">α →→ β</code> ב־<code class="xp">D⁺</code>: היא טריוויאלית, או ש־α מפתח־על של R. כל תבנית ב־4NF היא גם ב־BCNF.</p>
-<p>פירוק R ל־R1, R2 משמר מידע <strong>אם ורק אם</strong> אחת מהתלויות האלה ב־<code class="xp">D⁺</code>:</p>
-<p class="mathline"><code class="xp">R1 ∩ R2 →→ R1</code></p><p class="mathline"><code class="xp">R1 ∩ R2 →→ R2</code></p></div>
-<pre class="algo" dir="ltr">result = {R}
-while (result contains a scheme Ri not in 4NF)
-  let α→→β be nontrivial on Ri, α→Ri ∉ F⁺, α ∩ β = ∅
-  result = (result − {Ri}) ∪ {(Ri − β), (α, β)}</pre>
-<p>ב־BC: <code class="xp">customer-name →→ street, customer-city</code> ו־customer-name אינו מפתח־על ← מפרקים ל־<code class="xp">(loan-number, customer-name)</code> ו־<code class="xp">(customer-name, street, customer-city)</code>.</p>
-</section>
-
-<section id="nmethod">
-<h2>שיטת פתרון</h2>
-<ol class="method">
-<li><h3>״הראה שהפירוק משמר מידע״</h3><p>שתי תבניות: חשב את הסגור של החיתוך, והראה שהוא מכיל את אחת התבניות. יותר משתיים: שיטת הטבלה.</p></li>
-<li><h3>״הראה שאינו משמר מידע״</h3><p>בנה יחס עם שתי שורות שמסכימות רק על החיתוך — ובדוק שהן מקיימות את F. הצירוף של ההטלות יחזיר שורות חדשות. אפשר גם להראות שבשיטת הטבלה אין שורה של a.</p></li>
-<li><h3>״האם משמר תלויות?״</h3><p>לכל תלות ב־F שלא נמצאת בשלמותה בתבנית אחת: חשב את הסגור של אגף השמאל לפי הצמצומים. תלות אחת שאובדת מספיקה כדי לענות ״לא״.</p></li>
-<li><h3>״פרק ל־BCNF״</h3><p>מצא מפתחות. מצא תלות מפרה. פרק ל־<code class="xp">(Ri − β)</code> ו־<code class="xp">(α, β)</code>. בדוק כל חלק — גם לפי תלויות שנובעות מ־F.</p></li>
-<li><h3>״פרק ל־3NF משמר מידע ותלויות״</h3><p>כיסוי קנוני ← תבנית לכל תלות ← תבנית מפתח אם חסרה.</p></li>
-</ol>
-</section>
-
-<section id="ntraps">
-<h2>מלכודות</h2>
-<p class="intro">הטעויות הנפוצות בפירוק ובנרמול:</p>
-<div class="tbl"><table>
-<tr><th>טעות</th><th>למה זה שגוי</th><th>התיקון</th></tr>
-<tr><td>״יותר שורות בצירוף = יותר מידע״</td><td>שורות מזויפות הן <strong>אובדן</strong> מידע — אי אפשר לדעת מה אמיתי</td><td>משמר מידע ⇔ הצירוף מחזיר בדיוק את r</td></tr>
-<tr><td>בדיקת BCNF של חלק לפי F בלבד</td><td>תלות ב־<code class="xp">F⁺</code> שלא כתובה ב־F יכולה להפר BCNF בחלק</td><td>חשב סגור של תת־קבוצות של החלק</td></tr>
-<tr><td>משפט הפירוק על 3 תבניות</td><td>המשפט מדבר על פירוק לשתיים</td><td>שיטת הטבלה, או פירוק שלב אחרי שלב</td></tr>
-<tr><td>דוגמה נגדית שלא מקיימת את F</td><td>יחס שמפר את F אינו ״יחס חוקי״ ולא מוכיח כלום</td><td>בדוק כל תלות על השורות שבחרת</td></tr>
-<tr><td>3NF בלי תבנית מפתח</td><td>בלי מפתח הפירוק עלול לא לשמר מידע</td><td>הצעד האחרון באלגוריתם</td></tr>
-</table></div>
-</section>
-
-<section id="ntool">
-<h2>מחשבון פירוק</h2>
-<p>הזן תבנית, תלויות, ואם רוצים — פירוק לבדיקה (תבניות מופרדות ב־;). המחשבון בודק שימור מידע בשיטת הטבלה ושימור תלויות, ומחשב פירוק ל־BCNF ול־3NF.</p>
-<div class="calc" id="nCalc">
-<div class="calcin"><label>R = <input name="R" dir="ltr" value="ABCDE" spellcheck="false"></label>
-<label>F = <input name="F" dir="ltr" value="A→BC, CD→E, B→D, E→A" spellcheck="false" class="wide"></label>
-<label>פירוק <input name="D" dir="ltr" value="ABC; ADE" spellcheck="false" class="wide"></label>
-<button class="btn calcBtn" type="button">חשב</button></div>
-<div class="calcex"><span class="muted">דוגמאות:</span> <button type="button" class="chip" data-ex="ex6">6.1</button> <button type="button" class="chip" data-ex="q2">6.2</button> <button type="button" class="chip" data-ex="q7">6.7</button> <button type="button" class="chip" data-ex="lend">Lending</button></div>
-<div class="calcout"></div></div>
-<p class="sxnote">בדוגמת Lending: B=branch-name, A=assets, C=branch-city, L=loan-number, N=customer-name, M=amount.</p>
-</section>
-
-<div class="pager"><a class="prev" href="fd-ex.html"><span>הקודם</span>תרגיל 5 — תלויות פונקציונליות</a><a class="next" href="norm-ex.html"><span>הבא</span>תרגיל 6 — תיכון ונרמול</a></div>
+<div class="pager"><a class="prev" href="canon.html"><span>הקודם</span>4.3 · כיסוי קנוני, שיטה ומלכודות</a><a class="next" href="nf.html"><span>הבא</span>5.2 · BCNF, 3NF ו-4NF</a></div>
 </div>
 </main>
 </div>

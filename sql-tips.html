@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מאלגברה ל-SQL, דגשים ומלכודות · מערכות בסיסי נתונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css?v=b6b322c9">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link rel="stylesheet" href="layout.css?v=66a1ea73">
+<script src="layout.js?v=58f49809"></script>
+<style id="learn-template">:root{--defc:var(--rel)}
+.box.def{border-inline-start-color:var(--rel)}
+.box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--att)}
+.box.summary h4::before{content:"📌 "}
+.sumsec .sumwhole{margin-top:0}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="pg-sql chapter">
+<div class="layout">
+<nav class="side" aria-label="תוכן"><div class="brand">מערכות בסיסי נתונים</div><ol class="pages chaptree"><li class="home"><a href="index.html">דף הבית — כל הפרקים</a></li><li class="chap"><details><summary><span class="cn">1</span><span class="ct">מודל ER</span></summary><div class="tree"><a class="leaf guide" href="er.html">המדריך</a><ol class="secs "><li><a href="er.html#sum">סיכום הפרק</a></li><li><a href="nf.html#notation">סימונים ומושגים</a></li><li><a href="nf.html#method">שיטת 7 הצעדים</a></li><li><a href="nf.html#lec-er">דגשים מההרצאות</a></li><li><a href="nf.html#traps">מלכודות נפוצות</a></li></ol><a class="leaf ex" href="er-ex.html">✎ תרגיל 1 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="er-ex.html#toys">פתרון: חנות צעצועים</a></li><li><a href="er-ex.html#family">פתרון: הורות ומגדר</a></li><li><a href="er-ex.html#weak">פתרון: ישות חלשה</a></li><li><a href="er-ex.html#clinic">פתרון: מרפאה</a></li><li><a href="er-ex.html#practice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">2</span><span class="ct">מודל היחסים</span></summary><div class="tree"><a class="leaf guide" href="relational.html">המדריך</a><ol class="secs "><li><a href="relational.html#sum">סיכום הפרק</a></li><li><a href="nf.html#rel-intro">מושגים ונתוני הבנק</a></li><li><a href="nf.html#er2rel">מ־ER לטבלאות</a></li><li><a href="nf.html#ops">תשעת האופרטורים</a></li><li><a href="nf.html#qmethod">שיטת כתיבת שאילתה</a></li><li><a href="nf.html#w-join">פתרון: שרשרת צירופים</a></li><li><a href="nf.html#w-rename">פתרון: כינוי</a></li><li><a href="nf.html#w-max">פתרון: הערך המרבי</a></li><li><a href="nf.html#w-div">פתרון: חילוק</a></li><li><a href="nf.html#drc">תחשיב יחסים</a></li><li><a href="nf.html#lec-ra">דגשים מההרצאות</a></li><li><a href="nf.html#ratraps">מלכודות באלגברה</a></li></ol><a class="leaf ex" href="relational-ex.html">✎ תרגיל 2 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="relational-ex.html#rapractice">תרגול עם רמזים</a></li><li><a href="relational-ex.html#ex2">תרגיל 2: רמזים</a></li></ol></div></details></li><li class="chap cur"><details open><summary><span class="cn">3</span><span class="ct">SQL</span></summary><div class="tree"><a class="leaf guide here" href="sql.html">המדריך</a><ol class="local "><li><a href="#sum">סיכום הפרק</a></li><li><a href="nf.html#sql-data">נתוני הבנק</a></li><li><a href="nf.html#sql-order">סדר הביצוע</a></li><li><a href="nf.html#sql-basic">שאילתות בסיסיות</a></li><li><a href="nf.html#sql-sets">פעולות קבוצה</a></li><li><a href="nf.html#sql-sub">תתי־שאילתות</a></li><li><a href="nf.html#sql-join">צירופים</a></li><li class="sub"><a href="nf.html#joinlab">natural, on, using</a></li><li><a href="sql-agg.html#sql-agg">הקבצה</a></li><li><a href="sql-agg.html#sql-sort">מיון</a></li><li><a href="sql-agg.html#sql-dml">עדכונים</a></li><li><a href="sql-agg.html#sql-views">תצפיות</a></li><li><a href="sql-agg.html#sql-ddl">טבלאות ואילוצים</a></li><li class="sub"><a href="sql-agg.html#ddl-fk">מפתח זר: 4 מקרים</a></li><li class="sub"><a href="sql-agg.html#ddl-cascade">on delete / update</a></li><li><a href="#ra2sql">מילון אלגברה ← SQL</a></li><li><a href="#lec-sql">דגשים מההרצאות</a></li><li><a href="#sql-traps">מלכודות ב־SQL</a></li><li><a href="#sql-play">ארגז חול</a></li></ol><a class="leaf ex" href="sql-ex.html">✎ תרגיל 3 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex.html#ex3">תרגיל 3: בדיקת הפתרון</a></li></ol><a class="leaf ex" href="sql-ex4.html">✎ תרגיל 4 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex4.html#ex4">תרגיל 4: SQL מעשי</a></li><li><a href="sql-ex4.html#sql-practice">תרגול עם בדיקה</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">4</span><span class="ct">תלויות פונקציונליות</span></summary><div class="tree"><a class="leaf guide" href="fd.html">המדריך</a><ol class="secs "><li><a href="fd.html#sum">סיכום הפרק</a></li><li><a href="nf.html#fd-def">ההגדרה</a></li><li><a href="nf.html#fd-lecture">הדוגמה של ההרצאה</a></li><li><a href="nf.html#armstrong">כללי ארמסטרונג</a></li><li><a href="nf.html#closure">סגור α⁺</a></li><li><a href="nf.html#keys">מפתח קביל</a></li><li><a href="nf.html#equiv">שקילות</a></li><li><a href="nf.html#canon">כיסוי קנוני</a></li><li><a href="nf.html#fdmethod">שיטת פתרון</a></li><li><a href="nf.html#lec-fd">דגשים מההרצאות</a></li><li><a href="nf.html#fdtraps">מלכודות</a></li><li><a href="nf.html#fdtool">מחשבון תלויות</a></li></ol><a class="leaf ex" href="fd-ex.html">✎ תרגיל 5 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="fd-ex.html#ex5">תרגיל 5</a></li><li><a href="fd-ex.html#fdpractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">5</span><span class="ct">תיכון ונרמול</span></summary><div class="tree"><a class="leaf guide" href="norm.html">המדריך</a><ol class="secs "><li><a href="norm.html#sum">סיכום הפרק</a></li><li><a href="nf.html#why">כפילות ואנומליות</a></li><li><a href="nf.html#lossless">פירוק משמר מידע</a></li><li><a href="nf.html#preserve">שימור תלויות</a></li><li><a href="nf.html#bcnf">BCNF</a></li><li><a href="nf.html#nf3">3NF ו־2NF</a></li><li><a href="nf.html#mvd">רב־ערכיות ו־4NF</a></li><li><a href="nf.html#nmethod">שיטת פתרון</a></li><li><a href="nf.html#ntraps">מלכודות</a></li><li><a href="nf.html#ntool">מחשבון פירוק</a></li></ol><a class="leaf ex" href="norm-ex.html">✎ תרגיל 6 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="norm-ex.html#ex6">תרגיל 6</a></li><li><a href="norm-ex.html#npractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">6</span><span class="ct">אינדקסים ו־hashing</span></summary><div class="tree"><a class="leaf guide" href="indexing.html">המדריך</a><ol class="secs "><li><a href="indexing.html#sum">סיכום הפרק</a></li><li><a href="nf.html#storage">אחסון ובלוקים</a></li><li><a href="nf.html#ordered">אינדקסים מסודרים</a></li><li><a href="nf.html#bplus">עץ B+</a></li><li><a href="nf.html#hashing">Hashing</a></li><li><a href="nf.html#bitmap">Bitmap</a></li><li><a href="nf.html#itraps">מלכודות</a></li></ol><a class="leaf ex" href="indexing-ex.html">✎ תרגיל 7 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="indexing-ex.html#ex7">תרגיל 7</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">7</span><span class="ct">בקרת בו־זמניות</span></summary><div class="tree"><a class="leaf guide" href="cc.html">המדריך</a><ol class="secs "><li><a href="cc.html#sum">סיכום הפרק</a></li><li><a href="nf.html#txn">טרנזקציה</a></li><li><a href="nf.html#schedules">תזמונים</a></li><li><a href="nf.html#conflict">Conflict serializability</a></li><li><a href="nf.html#view">View serializability</a></li><li><a href="nf.html#locks">נעילות ו־2PL</a></li><li><a href="nf.html#ts">חותמות זמן</a></li><li><a href="nf.html#ccmethod">שיטת פתרון</a></li><li><a href="nf.html#cctraps">מלכודות</a></li><li><a href="nf.html#cctool">מנתח תזמונים</a></li></ol><a class="leaf ex" href="cc-ex.html">✎ תרגיל 8 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="cc-ex.html#ex8">תרגיל 8</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">+</span><span class="ct">מטלות תרגול נוספות</span></summary><div class="tree"><a class="leaf ex" href="practice.html">✎ כל המטלות</a><ol class="secs exsecs"><li><a href="practice.html#m1">מטלה 1 — מודל ER</a></li><li><a href="practice.html#m2">מטלה 2 — מודל היחסים</a></li><li><a href="practice.html#m3">מטלה 3 — SQL</a></li></ol></div></details></li></ol></nav>
+<main>
+<header class="chap"><a class="chapnav prev" href="relational.html"><span>פרק קודם</span> מודל היחסים</a><div class="chapmid"><div class="chapnum">פרק 3 · <bdi dir="ltr">SQL</bdi> · חלק 3 מתוך 3</div><div class="chaptitle">מאלגברה ל-<bdi dir="ltr">SQL</bdi>, דגשים ומלכודות</div><nav class="seg2" aria-label="מדריך או תרגיל"><a href="sql.html" aria-current="page"><b>המדריך</b> <small>הסבר, שיטה ודוגמאות</small></a><a href="sql-ex.html"><b>תרגיל 3</b> <small>השאלות והפתרונות</small></a><a href="sql-ex4.html"><b>תרגיל 4</b> <small>השאלות והפתרונות</small></a></nav></div><a class="chapnav next" href="fd.html"><span>פרק הבא</span> תלויות פונקציונליות</a></header>
+<div class="wrap">
+<section class="hero" id="top">
+  <h1>מאלגברה ל-<bdi dir="ltr">SQL</bdi>, דגשים ומלכודות</h1>
+  <p class="lede">איך מתרגמים כל אופרטור של אלגברת היחסים ל-<bdi dir="ltr">SQL</bdi>, מה הודגש בהרצאות, הטעויות הנפוצות, וארגז חול להריץ בו שאילתות משלכם.</p>
+</section>
+<div class="box rule def"><h4>הגדרות</h4><dl class="defs">
+<dt>ארגז חול</dt><dd>מסוף <bdi dir="ltr">SQL</bdi> שרץ בדפדפן על נתוני הבנק, לבדיקה של שאילתות משלכם.</dd>
+</dl></div>
+
+<section id="ra2sql">
+<h2>מילון: אלגברת יחסים ← SQL</h2>
+<p class="intro">כל אופרטור של אלגברת היחסים, ואיך כותבים אותו ב־SQL. שימושי כשיש פתרון באלגברה (כמו בתרגיל 2) וצריך לכתוב אותו ב־SQL (כמו בתרגיל 3):</p>
+<div class="tbl"><table>
+<tr><th>אלגברה</th><th>SQL</th><th>הערה</th></tr>
+<tr><td><code class="xp">σ<sub>P</sub>(r)</code></td><td><code class="xp">select * from r where P</code></td><td></td></tr>
+<tr><td><code class="xp">π<sub>A,B</sub>(r)</code></td><td><code class="xp">select distinct A, B from r</code></td><td>בלי distinct — כפילויות</td></tr>
+<tr><td><code class="xp">r × s</code></td><td><code class="xp">from r, s</code></td><td></td></tr>
+<tr><td><code class="xp">r ⋈ s</code></td><td><code class="xp">from r natural join s</code></td><td>או <code class="xp">from r, s where r.A = s.A</code></td></tr>
+<tr><td><code class="xp">ρ<sub>x</sub>(r)</code></td><td><code class="xp">from r x</code></td><td>כינוי</td></tr>
+<tr><td><code class="xp">r ∪ s</code></td><td><code class="xp">… union …</code></td><td></td></tr>
+<tr><td><code class="xp">r ∩ s</code></td><td><code class="xp">… intersect …</code></td><td>או <code class="xp">in</code> / <code class="xp">exists</code></td></tr>
+<tr><td><code class="xp">r − s</code></td><td><code class="xp">… except …</code></td><td>במצגת minus; או <code class="xp">not in</code> / <code class="xp">not exists</code></td></tr>
+<tr><td><code class="xp">r ÷ s</code></td><td><code class="xp">not exists (s except …)</code></td><td>או <code class="xp">contains</code> בתחביר הקורס</td></tr>
+<tr><td>המרבי (ρ + × + −)</td><td><code class="xp">&gt;= all (…)</code> או <code class="xp">= (select max(…))</code></td><td>ב־SQL זה קצר בהרבה</td></tr>
+<tr><td>— (אין באלגברה הבסיסית)</td><td><code class="xp">group by</code>, <code class="xp">count</code>, <code class="xp">avg</code>, <code class="xp">order by</code>, outer join</td><td>יכולות ש־SQL מוסיפה</td></tr>
+</table></div>
+</section>
+
+<!-- LECTURES:lec-sql -->
+<section id="lec-sql">
+<h2>דגשים מההרצאות</h2>
+<p class="intro">מה שהמרצה הדגיש בהרצאות: טעויות שהוא רואה כל שנה בבחינות, המלצות לכתיבה, ומה בדיוק בחומר. לכל דגש — הסבר ודוגמה.</p>
+<div class="lecgrid">
+<div class="lec exam"><div class="lech"><span class="lect">חוזר כל שנה במבחן</span>עם <bdi dir="ltr">group by</bdi> — אילו עמודות מותר לכתוב ב־<bdi dir="ltr">select</bdi></div><p>״כל שנה, בכל מבחן, יש טעויות בזה.״ הכלל: עמודה שמופיעה ב־<bdi dir="ltr">select</bdi> <b>לא</b> בתוך פונקציית הקבצה — <code class="xp">count, sum, avg, min, max</code> — חייבת להופיע ב־<bdi dir="ltr">group by</bdi>. כל עמודה אחרת לא מוגדרת חד־משמעית לקבוצה.</p><p>שגוי — לסניף <bdi dir="ltr">Aviv</bdi> יש שני לקוחות, ולא ברור איזה מהם להציג:</p><pre class="sqlcode">select branch_name, customer_name, avg(balance)
+from deposit
+group by branch_name</pre><p>ב־<bdi dir="ltr">SQL</bdi> תקני זו שגיאה. <bdi dir="ltr">SQLite</bdi> לא נכשל — הוא מחזיר לקוח אקראי מהקבוצה (על נתוני הבנק: <bdi dir="ltr">Avivi</bdi> ל־<bdi dir="ltr">Aviv</bdi>), וזה גרוע יותר כי זה נראה נכון. הכלל תקף גם אם ״ידוע״ שבכל קבוצה יש שורה אחת.</p></div>
+<div class="lec exam"><div class="lech"><span class="lect">חוזר כל שנה במבחן</span><bdi dir="ltr">where</bdi> מול <bdi dir="ltr">having</bdi></div><p><bdi dir="ltr">where</bdi> פועל על שורות בודדות, לפני ההקבצה. <bdi dir="ltr">having</bdi> פועל על קבוצות, אחרי ההקבצה, ולכן כמעט תמיד יש בו פונקציית הקבצה. השאלה שמכריעה: ״האם אפשר לבדוק את התנאי על שורה אחת?״</p><div class="tbl"><table><tr><th>תנאי</th><th>איפה</th></tr><tr><td>היתרה גדולה מ־1000</td><td><bdi dir="ltr">where</bdi> — נבדק על כל חשבון</td></tr><tr><td>הסניף הוא <bdi dir="ltr">Aviv</bdi></td><td><bdi dir="ltr">where</bdi> — נבדק על כל שורה</td></tr><tr><td>סכום היתרות בסניף גדול מ־3000</td><td><bdi dir="ltr">having</bdi> — אין לו משמעות לשורה אחת</td></tr><tr><td>היתרה המינימלית בסניף מעל 500</td><td><code class="xp">having min(balance) &gt; 500</code>. עם <code class="xp">where balance &gt; 500</code> מקבלים שאלה אחרת: השורות הקטנות נזרקות והסניף נשאר</td></tr></table></div></div>
+<div class="lec exam"><div class="lech"><span class="lect">חוזר כל שנה במבחן</span>אי אפשר להרכיב פונקציות הקבצה</div><p><code class="xp">max(avg(balance))</code> לא עובד. כדי למצוא את הממוצע הגבוה ביותר — מחשבים את הממוצעים בתת־שאילתה (או בתצפית), ואז <bdi dir="ltr">max</bdi> עליה:</p><pre class="sqlcode">select max(avg_bal)
+from (select branch_name, avg(balance) as avg_bal
+      from deposit
+      group by branch_name)</pre><p>על נתוני הבנק: 1600 (<bdi dir="ltr">Tsafon</bdi>). כדי לקבל את <b>שם</b> הסניף צריך <code class="xp">having avg(balance) &gt;= all (…)</code> — ראה מלכודות ב־<bdi dir="ltr">SQL</bdi>.</p></div>
+<div class="lec tip"><div class="lech"><span class="lect">המלצה</span>מיון לפי ערך מחושב — לתת לו שם</div><p><bdi dir="ltr">order by</bdi> תמיד בסוף. כדי למיין לפי ממוצע או ספירה, נותנים לעמודה שם עם <bdi dir="ltr">as</bdi> וממיינים לפיו. לפי המרצה, כאן יש הרבה טעויות במבחנים.</p><pre class="sqlcode">select branch_name, avg(balance) as avg_bal
+from deposit
+group by branch_name
+order by avg_bal desc</pre></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>איך לחשוב על שאילתה</div><p>״אולי הדבר הכי חשוב בשיעור״: בונים את המכפלה הקרטזית של מה שב־<bdi dir="ltr">from</bdi>; על כל שורה שלה בודקים את <bdi dir="ltr">where</bdi> (אמת או שקר); מהשורות שעברו מטילים על <bdi dir="ltr">select</bdi>; ובסוף — רק אם כתוב <bdi dir="ltr">distinct</bdi> — זורקים כפילויות. אם הביטוי לא מתאים למבנה הזה, הוא כנראה שגוי. לכן גם אפשר להשתמש בכינוי ב־<bdi dir="ltr">select</bdi> לפני שהוגדר ב־<bdi dir="ltr">from</bdi>: <bdi dir="ltr">from</bdi> ״קורה״ קודם.</p><p>על תתי־שאילתות: עדיף לחשוב עליהן כעל ״קופסאות״ — מה הקופסה מחזירה לכל שורה — ולא כעל לולאות מקוננות. עם שלושה כינויים ולולאות, קל ללכת לאיבוד.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span><bdi dir="ltr">select distinct</bdi> היא פקודה, לא תכונה של עמודה</div><p><bdi dir="ltr">distinct</bdi> לא ״שייך״ לעמודה הראשונה; הוא מחליף את <bdi dir="ltr">select</bdi> בגרסה שזורקת שורות כפולות. ושתי הערות מהמרצה:</p><ul><li>לא לכתוב <bdi dir="ltr">distinct</bdi> בכל שאילתה ״ליתר ביטחון״ — צריך להבין מתי יכולות להיווצר כפילויות (בדרך כלל אחרי צירוף).</li><li>לא להשתמש ב־<bdi dir="ltr">group by</bdi> במקום <bdi dir="ltr">distinct</bdi>. <code class="xp">select branch_name from deposit group by branch_name</code> עובד, אבל ״זה הכי עקום שיכול להיות״. כותבים <code class="xp">select distinct branch_name from deposit</code>.</li></ul></div>
+<div class="lec exam"><div class="lech"><span class="lect">חוזר כל שנה במבחן</span><bdi dir="ltr">contains</bdi> — תמיד קבוצה מכילה קבוצה, בתוך <bdi dir="ltr">where</bdi></div><p><bdi dir="ltr">contains</bdi> משווה בין שתי תתי־שאילתות, ותמיד יושב בתוך <bdi dir="ltr">where</bdi> של שאילתה חיצונית:</p><pre class="sqlcode">select distinct S.customer_name
+from deposit S
+where (select T.branch_name
+       from deposit T
+       where T.customer_name = S.customer_name)
+      contains
+      (select branch_name
+       from branch
+       where branch_city = 'Jaffa')</pre><p>שתי טעויות שהמרצה רואה ״כל שנה״: שאילתת <bdi dir="ltr">contains</bdi> בלי שאילתה חיצונית סביבה, ובלבול בין <bdi dir="ltr">contains</bdi> ל־<bdi dir="ltr">in. in</bdi> בודק ש<b>ערך</b> שייך לקבוצה <bdi dir="ltr">(∈)</bdi>; <bdi dir="ltr">contains</bdi> בודק ש<b>קבוצה</b> מכילה קבוצה (⊇). (<bdi dir="ltr">contains</bdi> לא קיים ב־<bdi dir="ltr">SQLite</bdi>; בעמוד הזה משתמשים ב־<bdi dir="ltr">not exists</bdi> … <bdi dir="ltr">except</bdi>.)</p></div>
+<div class="lec tip"><div class="lech"><span class="lect">המלצה</span><bdi dir="ltr">like</bdi> רק עם תבנית</div><p><code class="xp">where customer_name like 'Tamir'</code> עובד, אבל ״איכס — אל תכתבו ככה״. <bdi dir="ltr">like</bdi> נועד לתבניות עם % (כל רצף) או _ (תו אחד). להשוואה מדויקת כותבים =.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span><bdi dir="ltr">count</bdi> מול <bdi dir="ltr">sum</bdi></div><p><bdi dir="ltr">count</bdi> סופר כמה ערכים יש; <bdi dir="ltr">sum</bdi> מחבר אותם. ״כמה חשבונות״ — <bdi dir="ltr">count</bdi>; ״כמה כסף״ — <bdi dir="ltr">sum</bdi>. ו־<code class="xp">count(distinct customer_name)</code> סופר לקוחות שונים, כשללקוח יכולים להיות כמה חשבונות.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>לכל לקוח — גם מי שאין לו</div><p>״לכל לקוח, מספר החשבונות שלו, <b>כולל</b> לקוחות בלי חשבונות (0)״: צירוף רגיל מעלים את מי שאין לו חשבון. צריך <bdi dir="ltr">left join</bdi>, ולספור עמודה מהצד הימני — <code class="xp">count(D.account_number)</code> — כי <code class="xp">count(*)</code> ייתן 1 לשורת ה־<bdi dir="ltr">null</bdi>.</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>תצפיות: מתי אפשר לעדכן</div><p>עדכון דרך תצפית אפשרי רק כשהיא מבוססת על טבלה אחת, כוללת את המפתח (ראשי או קביל) וכל עמודה שאסור לה להיות <bdi dir="ltr">null</bdi>. תצפית עם צירוף בדרך כלל לא ניתנת לעדכון, ותצפית עם הקבצה — אף פעם.</p></div>
+<div class="lec tip"><div class="lech"><span class="lect">המלצה</span><bdi dir="ltr">insert</bdi> — עם רשימת עמודות</div><p><bdi dir="ltr">insert</bdi> תמיד מוסיף ליחס אחד. המרצה ממליץ על הכתיב המלא, עם רשימת העמודות: <code class="xp">insert into person (id, name, address) values (…)</code>. בלי הרשימה צריך לזכור בדיוק את סדר העמודות בתבנית.</p></div>
+<div class="lec tip"><div class="lech"><span class="lect">המלצה</span>לכתוב שאילתה בכמה שורות</div><p>בבחינה: <bdi dir="ltr">select, from, where, group by</bdi> — כל אחד בשורה משלו, עם הזחה לתתי־שאילתות. ״אם אני בודק שאלה, אני לא רוצה לקרוא שורה אחת ארוכה — זה בלתי קריא.״</p></div>
+<div class="lec key"><div class="lech"><span class="lect">דגש</span>לדעת לקרוא <bdi dir="ltr">create table</bdi> (16/11)</div><p>״זה נורא בסיסי — צריך לדעת לקרוא.״ התרשים של בסיס הנתונים לא מראה הכול: טיפוסים, אילוצים, אינדקסים, ומה קורה במחיקה. ההסבר המלא על האילוצים — בפרק <a href="sql-agg.html#sql-ddl">הגדרת טבלאות ואילוצים</a>.</p></div>
+<div class="lec exam"><div class="lech"><span class="lect">חוזר כל שנה במבחן</span>ארבעת המקרים של מפתח זר (16/11)</div><p><bdi dir="ltr">insert</bdi> ו־<bdi dir="ltr">update</bdi> בטבלת הבן, <bdi dir="ltr">delete</bdi> ו־<bdi dir="ltr">update</bdi> בטבלת האב. ״אני לפעמים שואל את זה… אז תשימו לב״ (התמלול משובש, אבל נשמע שמדובר בשאלת מבחן). ושאלה שנשאלה בכיתה: <bdi dir="ltr">select</bdi> לא בודק את האילוץ. פירוט ודוגמאות — <a href="sql-agg.html#ddl-fk">כאן</a>.</p></div>
+<div class="lec scope"><div class="lech"><span class="lect">היקף החומר</span>המדריך (<bdi dir="ltr">Tutorial</bdi>) של <bdi dir="ltr">SQL</bdi> מחייב</div><p>המדריך שמקושר במצגות הוא חומר מחייב לבחינה, גם החלקים שלא הספיקו לעבור עליהם בשיעור. פקודות לניהול טרנזקציות יוזכרו רק בפרק בקרת בו־זמניות.</p></div>
+</div>
+</section>
+<!-- /LECTURES:lec-sql -->
+<section id="sql-traps">
+<h2>מלכודות ב־SQL</h2>
+<p class="intro">הטעויות שחוזרות בכתיבת SQL. בסוגריים — הדוגמה בעמוד שמראה את הטעות:</p>
+<div class="tbl"><table>
+<tr><th>טעות</th><th>מה קורה</th><th>התיקון</th></tr>
+<tr><td>שכחת <code class="xp">distinct</code></td><td>שורות כפולות בתוצאה (b1)</td><td><code class="xp">select distinct</code> כשהשאלה מבקשת רשימת ערכים</td></tr>
+<tr><td>כמה טבלאות ב־<code class="xp">from</code> בלי תנאי צירוף</td><td>מכפלה קרטזית — כל שורה עם כל שורה</td><td>תנאי שוויון ב־where לכל זוג טבלאות, או join</td></tr>
+<tr><td>תנאי על <code class="xp">count</code>/<code class="xp">avg</code> ב־<code class="xp">where</code></td><td>שגיאה: ההקבצה עוד לא קרתה (a7)</td><td><code class="xp">having</code></td></tr>
+<tr><td>עמודה ב־select שאינה ב־group by</td><td>ברוב המערכות שגיאה; ב־SQLite — ערך שרירותי מהקבוצה</td><td>הוסף אותה ל־group by, או הפעל עליה פונקציה</td></tr>
+<tr><td><code class="xp">max(avg(…))</code></td><td>אסור להרכיב פונקציות הקבצה</td><td><code class="xp">having avg(…) &gt;= all (…)</code> (a4)</td></tr>
+<tr><td><code class="xp">x = null</code></td><td>תמיד לא נכון — null לא שווה לכלום, גם לא ל־null</td><td><code class="xp">x is null</code></td></tr>
+<tr><td>״שאינו עובד ב־X״ עם <code class="xp">&lt;&gt;</code></td><td>מחזיר גם את מי שעובד ב־X ובעוד מקום</td><td><code class="xp">not in</code> / <code class="xp">except</code> (תרגיל 3, 2ו)</td></tr>
+<tr><td><code class="xp">count(*)</code> אחרי outer join</td><td>שורת ה־null נספרת כ־1</td><td><code class="xp">count(</code>עמודה מהצד שעלול להיות null<code class="xp">)</code> (תרגול 6)</td></tr>
+<tr><td>שני <code class="xp">update</code>־ים חופפים</td><td>שורה מתעדכנת פעמיים (u6)</td><td>הפעל קודם את התנאי שתוצאתו לא תיכנס לתנאי השני</td></tr>
+<tr><td>חילוק שלם</td><td><code class="xp">500/1700000 = 0</code> ב־SQLite</td><td><code class="xp">500 * 1.0 / 1700000</code> (b7)</td></tr>
+</table></div>
+</section>
+
+<section id="sql-play">
+<h2>ארגז חול</h2>
+<p>כתוב כל שאילתה שתרצה על אחד ממאגרי הנתונים. כל הרצה מתחילה מנתונים מקוריים, כך שאפשר גם למחוק ולעדכן בלי חשש.</p>
+<div class="play" id="playBox">
+  <div class="playtop"><label>מאגר: <select id="playDb"><option value="bank">הבנק (מורחב)</option><option value="work">עובדים וחברות (תרגיל 2–3)</option><option value="cars">אנשים, מכוניות ותאונות</option></select></label></div>
+  <div class="schema" id="playSchema"></div>
+  <textarea id="playSql" dir="ltr" spellcheck="false" rows="6">select branch_name, count(*), sum(balance)
+from deposit
+group by branch_name</textarea>
+  <div class="ldbtns"><button class="btn" id="playRun" type="button">הרץ</button><span class="kbd">Ctrl+Enter</span></div>
+  <div id="playOut" class="sqlout"></div>
+</div>
+</section>
+
+<p class="foot">מבוסס על המצגת ״SQL״ (פרק 3), על המדריך ״שאילתות SQL״ של פרופ׳ גדעון דרור, ועל פתרון תרגיל 3. כל התוצאות בעמוד חושבו ב־SQLite ונבדקו מול השקפים.</p>
+
+
+<div class="box tip summary"><h4>סיכום החלק</h4><ul>
+<li>כל אופרטור באלגברה יש לו מקבילה ב-<bdi dir="ltr">SQL</bdi>. חילוק נכתב עם <bdi dir="ltr">not exists</bdi> ו-<bdi dir="ltr">except</bdi>.</li>
+<li><bdi dir="ltr">contains</bdi> קיים רק בתחביר הקורס.</li>
+<li>בודקים כל שאילתה על הנתונים, ולא רק קוראים אותה.</li>
+</ul></div>
+<section id="sum" class="sumsec">
+<h2 id="sum-h">סיכום הפרק כולו</h2>
+<p class="sumbig"><bdi dir="ltr">SQL</bdi> היא השפה שבה מדברים עם בסיס נתונים אמיתי. היא הצהרתית: כותבים <b>מה</b> רוצים, והמערכת מחליטה איך לחשב. כל שאילתה בסיסית היא ביטוי של אלגברת יחסים: <bdi dir="ltr">select</bdi> היא π, <bdi dir="ltr">from</bdi> היא ×, ו־<bdi dir="ltr">where</bdi> היא σ. מעבר לאלגברה יש ל־<bdi dir="ltr">SQL</bdi> הקבצה, מיון, עדכון נתונים והגדרת טבלאות עם אילוצים.</p><h3>התבנית הבסיסית</h3><p class="mathline"><code class="xp">select A1, …, An  from r1, …, rm  where P</code></p><p>שקולה לביטוי:</p><p class="mathline"><code class="xp">π A1,…,An ( σ P ( r1 × … × rm ) )</code></p><h3>סדר הביצוע — לא סדר הכתיבה</h3><div class="tbl"><table><tr><th>שלב</th><th>מה קורה</th></tr><tr><td>1. from</td><td>המכפלה (או הצירוף) של הטבלאות</td></tr><tr><td>2. where</td><td>סינון שורות בודדות</td></tr><tr><td>3. group by</td><td>חלוקת השורות לקבוצות</td></tr><tr><td>4. having</td><td>סינון קבוצות</td></tr><tr><td><bdi dir="ltr">5. select</bdi> (ו־<bdi dir="ltr">distinct</bdi>)</td><td>בחירת העמודות, ואם כתוב — זריקת כפילויות</td></tr><tr><td>6. order by</td><td>מיון — תמיד בסוף</td></tr></table></div><h3>המבנים העיקריים</h3><div class="sumgrid sg2"><div class="sumc sumc2"><b>שאילתה בסיסית</b><div class="sci" data-db="bank" data-sql="select customer_name, balance
+from deposit
+where balance &gt; 1000"><div class="scc" dir="ltr"><code class="xp">select … from … where</code></div><div class="sce">אילו עמודות, מאילו טבלאות, ואילו שורות נשארות.</div></div><div class="sci" data-db="bank" data-sql="select distinct branch_name
+from deposit"><div class="scc" dir="ltr"><code class="xp">distinct</code></div><div class="sce">זורק שורות כפולות מהתוצאה. בלעדיו <bdi dir="ltr">SQL</bdi> שומרת כפילויות.</div></div><div class="sci" data-db="bank" data-sql="select customer_name, balance
+from deposit
+order by balance desc"><div class="scc" dir="ltr"><code class="xp">order by … desc</code></div><div class="sce">ממיין את התוצאה — תמיד השלב האחרון.</div></div><div class="sci" data-db="bank" data-sql="select customer_name, street
+from customer
+where street like &#x27;P%&#x27;"><div class="scc" dir="ltr"><code class="xp">like</code></div><div class="sce">התאמת מחרוזות: % הוא כל רצף תווים, _ תו אחד.</div></div></div><div class="sumc sumc2"><b>פעולות קבוצה</b><div class="sci" data-db="bank" data-sql="select customer_name from deposit where branch_name = &#x27;Aviv&#x27;
+union
+select customer_name from borrow where branch_name = &#x27;Aviv&#x27;"><div class="scc" dir="ltr"><code class="xp">union</code></div><div class="sce">איחוד: שורות שמופיעות בתוצאה של לפחות אחת משתי השאילתות.</div></div><div class="sci" data-db="bank" data-sql="select customer_name from deposit where branch_name = &#x27;Aviv&#x27;
+intersect
+select customer_name from borrow where branch_name = &#x27;Aviv&#x27;"><div class="scc" dir="ltr"><code class="xp">intersect</code></div><div class="sce">חיתוך: שורות שמופיעות בתוצאה של שתיהן.</div></div><div class="sci" data-db="bank" data-sql="select customer_name from deposit where branch_name = &#x27;Aviv&#x27;
+except
+select customer_name from borrow where branch_name = &#x27;Aviv&#x27;"><div class="scc" dir="ltr"><code class="xp">except</code></div><div class="sce">הפרש: שורות שמופיעות בראשונה ולא בשנייה (במצגת: <bdi dir="ltr">minus</bdi>).</div></div><div class="sci" data-db="bank" data-sql="select customer_name from deposit where branch_name = &#x27;Aviv&#x27;
+union all
+select customer_name from borrow where branch_name = &#x27;Aviv&#x27;"><div class="scc" dir="ltr"><code class="xp">union all</code></div><div class="sce">שלושתן מסלקות כפילויות בעצמן; <bdi dir="ltr">all</bdi> אחרי הפעולה שומר אותן.</div></div></div><div class="sumc sumc2"><b>תתי־שאילתות</b><div class="sci" data-db="bank" data-sql="select customer_name from customer
+where customer_name in (select customer_name from borrow)"><div class="scc" dir="ltr"><code class="xp">in</code> <code class="xp">not in</code></div><div class="sce">האם הערך נמצא ברשימה שתת־השאילתה מחזירה.</div></div><div class="sci" data-db="bank" data-sql="select customer_name from customer C
+where not exists (select * from borrow B
+                  where B.customer_name = C.customer_name)"><div class="scc" dir="ltr"><code class="xp">exists</code> <code class="xp">not exists</code></div><div class="sce">האם תת־השאילתה מחזירה שורה אחת לפחות.</div></div><div class="sci" data-db="bank" data-sql="select branch_name from branch
+where assets &gt; (select min(assets) from branch
+                where branch_city = &#x27;Jaffa&#x27;)"><div class="scc" dir="ltr"><code class="xp">> some</code> <code class="xp">> all</code></div><div class="sce">גדול מלפחות ערך אחד ברשימה / גדול מכולם.</div></div><div class="sci" data-db="bank" data-sql="select distinct S.customer_name from deposit S
+where not exists (
+  select branch_name from branch where branch_city = &#x27;Jaffa&#x27;
+  except
+  select T.branch_name from deposit T
+  where T.customer_name = S.customer_name)"><div class="scc" dir="ltr"><code class="xp">contains</code></div><div class="sce">קבוצה מכילה קבוצה. קיים רק בתחביר הקורס; ב־<bdi dir="ltr">SQLite</bdi> כותבים <bdi dir="ltr">not exists</bdi> (… <bdi dir="ltr">except</bdi> …).</div></div><div class="sci" data-db="bank" data-sql="select customer_name, balance from deposit D
+where balance &gt; (select avg(balance) from deposit D2
+                 where D2.branch_name = D.branch_name)"><div class="scc" dir="ltr"><b class="sch">מתואמת</b></div><div class="sce">תת־שאילתה שמשתמשת בעמודה של השורה החיצונית — ולכן מחושבת מחדש לכל שורה.</div></div></div><div class="sumc sumc2"><b>צירופים</b><div class="sci" data-db="bank" data-sql="select customer.customer_name, customer_city, balance
+from deposit join customer
+  on deposit.customer_name = customer.customer_name"><div class="scc" dir="ltr"><code class="xp">join … on</code></div><div class="sce">מחבר שורות משתי טבלאות שמקיימות את התנאי.</div></div><div class="sci" data-db="bank" data-sql="select customer_name, customer_city, balance
+from deposit join customer using (customer_name)"><div class="scc" dir="ltr"><code class="xp">join … using (c)</code></div><div class="sce">מחבר לפי עמודה בשם <bdi dir="ltr">c</bdi> שיש בשתי הטבלאות; היא מופיעה בתוצאה פעם אחת.</div></div><div class="sci" data-db="bank" data-sql="select customer_name, customer_city, balance
+from deposit natural join customer"><div class="scc" dir="ltr"><code class="xp">natural join</code></div><div class="sce">מחבר לפי כל העמודות שיש להן אותו שם בשתי הטבלאות.</div></div><div class="sci" data-db="bank" data-sql="select branch_name, account_number
+from branch left outer join deposit using (branch_name)"><div class="scc" dir="ltr"><code class="xp">left</code> <code class="xp">right</code> <code class="xp">full outer join</code></div><div class="sce">כמו <bdi dir="ltr">join</bdi>, אבל שומר גם שורות בלי התאמה, עם <bdi dir="ltr">null</bdi> בצד החסר.</div></div></div><div class="sumc sumc2"><b>הקבצה</b><div class="sci" data-db="bank" data-sql="select count(*), sum(balance), avg(balance), min(balance), max(balance)
+from deposit"><div class="scc" dir="ltr"><code class="xp">count</code> <code class="xp">sum</code> <code class="xp">avg</code> <code class="xp">min</code> <code class="xp">max</code></div><div class="sce">פונקציות הקבצה: מקבלות קבוצת שורות ומחזירות ערך אחד.</div></div><div class="sci" data-db="bank" data-sql="select branch_name, count(*), avg(balance)
+from deposit
+group by branch_name"><div class="scc" dir="ltr"><code class="xp">group by</code></div><div class="sce">מחלק את השורות לקבוצות לפי ערך העמודה; כל קבוצה הופכת לשורה אחת בתוצאה.</div></div><div class="sci" data-db="bank" data-sql="select branch_name, avg(balance)
+from deposit
+group by branch_name
+having avg(balance) &gt; 1200"><div class="scc" dir="ltr"><code class="xp">having</code></div><div class="sce">תנאי על קבוצה, אחרי <bdi dir="ltr">group by. where</bdi> הוא תנאי על שורה בודדת, לפני ההקבצה.</div></div></div><div class="sumc sumc2"><b>null</b><div class="sci" data-db="nulls" data-sql="select count(*) as eq_null from t where x = null"><div class="scc" dir="ltr"><code class="xp">null</code></div><div class="sce">ערך לא ידוע. כל השוואה אליו (=, <, >) אינה אמת — גם <bdi dir="ltr">null = null.</bdi></div></div><div class="sci" data-db="nulls" data-sql="select count(*) as is_null from t where x is null"><div class="scc" dir="ltr"><code class="xp">is null</code> <code class="xp">is not null</code></div><div class="sce">הדרך היחידה לבדוק אם ערך הוא <bdi dir="ltr">null</bdi>.</div></div><div class="sci" data-db="nulls" data-sql="select count(*), count(x), count(distinct x) from t"><div class="scc" dir="ltr"><code class="xp">count(*)</code> <code class="xp">count(c)</code></div><div class="sce">פונקציות ההקבצה מדלגות על <bdi dir="ltr">null</bdi>; רק <bdi dir="ltr">count</bdi>(*) סופר כל שורה.</div></div></div><div class="sumc sumc2"><b>עדכונים ותצפיות</b><div class="sci" data-db="bank" data-sql="insert into branch values (&#x27;Darom&#x27;, 500000, &#x27;Eilat&#x27;);
+select * from branch"><div class="scc" dir="ltr"><code class="xp">insert into</code></div><div class="sce">מוסיף שורות: ערכים מפורשים, או התוצאה של שאילתה.</div></div><div class="sci" data-db="bank" data-sql="delete from borrow where customer_name = &#x27;Tamir&#x27;;
+select * from borrow"><div class="scc" dir="ltr"><code class="xp">delete from … where</code></div><div class="sce">מוחק את השורות שמקיימות את התנאי. בלי <bdi dir="ltr">where</bdi> — את כולן.</div></div><div class="sci" data-db="bank" data-sql="update deposit set balance = balance * 1.05
+where branch_name = &#x27;Aviv&#x27;;
+select * from deposit"><div class="scc" dir="ltr"><code class="xp">update … set … where</code></div><div class="sce">משנה ערכים בשורות שמקיימות את התנאי.</div></div><div class="sci" data-db="bank" data-sql="create view aviv_customers as
+  select customer_name from deposit where branch_name = &#x27;Aviv&#x27;;
+select * from aviv_customers"><div class="scc" dir="ltr"><code class="xp">create view</code></div><div class="sce">שאילתה עם שם. בכל שימוש היא מחושבת מחדש מהטבלאות.</div></div></div><div class="sumc sumc2"><b>אילוצים</b><div class="sci" data-db="bank" data-sql="insert into customer values (&#x27;Morag&#x27;, &#x27;Herzl&#x27;, &#x27;Haifa&#x27;)"><div class="scc" dir="ltr"><code class="xp">primary key</code></div><div class="sce">מזהה שורה: ערך ייחודי, ולא <bdi dir="ltr">null</bdi>.</div></div><div class="sci" data-db="bank" data-sql="create table cards (card_no integer primary key, owner text unique);
+insert into cards values (1, &#x27;Morag&#x27;);
+insert into cards values (2, &#x27;Morag&#x27;)"><div class="scc" dir="ltr"><code class="xp">unique</code></div><div class="sce">ערך ייחודי — מפתח קביל נוסף.</div></div><div class="sci" data-db="bank" data-sql="create table account (no integer primary key, branch_name text not null);
+insert into account (no) values (1)"><div class="scc" dir="ltr"><code class="xp">not null</code></div><div class="sce">חובה לתת ערך.</div></div><div class="sci" data-db="bank" data-sql="create table account (no integer primary key,
+  branch_name text references branch(branch_name));
+insert into account values (1, &#x27;Darom&#x27;)"><div class="scc" dir="ltr"><code class="xp">foreign key … references</code></div><div class="sce">הערך חייב להופיע כמפתח בטבלה אחרת. המערכת דוחה כל פעולה שמפרה אילוץ.</div></div></div></div><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>עם <bdi dir="ltr">group by</bdi>, ב־<bdi dir="ltr">select</bdi> מותר לכתוב בלי פונקציית הקבצה רק עמודות שמופיעות ב־<bdi dir="ltr">group by</bdi>.</li><li><bdi dir="ltr">where</bdi> על שורות, <bdi dir="ltr">having</bdi> על קבוצות. השאלה: ״אפשר לבדוק את התנאי על שורה אחת?״</li><li><bdi dir="ltr">SQL</bdi> לא זורקת כפילויות לבד — <bdi dir="ltr">select distinct</bdi> כשצריך רשימת ערכים.</li><li>אי אפשר להרכיב פונקציות הקבצה: <bdi dir="ltr">max</bdi>(<bdi dir="ltr">avg</bdi>(…)) לא עובד.</li></ul></section>
+
+<div class="pager"><a class="prev" href="sql-agg.html"><span>הקודם</span>3.2 · הקבצה, עדכונים והגדרת טבלאות</a><a class="next" href="sum-queries.html"><span>הבא</span>📌 סיכום: מודלים ושאילתות</a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=d8481ef6"></script>
+<script src="sqldata.js?v=aa87ac7c"></script><script src="fkex.js?v=93a39934"></script><script src="sqlhow.js?v=2882e387"></script><script src="ex3alt.js?v=6b5a309a"></script><script src="sqlx.js?v=07b69925"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="joinlab.js?v=6655637d"></script><script src="ex4page.js?v=fdcec208"></script><script src="palette.js?v=68636c53"></script>
+</body>
+</html>
