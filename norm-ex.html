@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="guide.css?v=b6b322c9">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
-<link rel="stylesheet" href="layout.css?v=f1dc1546">
+<link rel="stylesheet" href="layout.css?v=92c80ff6">
 <script src="layout.js?v=58f49809"></script>
 </head>
 <body class="pg-norm chapter">
@@ -37,7 +37,7 @@
 </details>
 
 <h3 id="ex6q2">שאלה 2</h3>
-<div class="taskq"><p><strong>הראה כי הפירוק של R (עם אותה F) לתבניות <code class="xp">R1=(A,B,C)</code> ו־<code class="xp">R2=(C,D,E)</code> אינו משמר מידע.</strong> מספיק לתת דוגמה של יחס <code class="xp">r(R)</code> כך ש:</p>
+<div class="taskq"><p class="mathline"><code class="xp">R = (A,B,C,D,E)    F = {A→BC,  CD→E,  B→D,  E→A}</code></p><p><strong>הראה כי הפירוק של R (עם אותה F) לתבניות <code class="xp">R1=(A,B,C)</code> ו־<code class="xp">R2=(C,D,E)</code> אינו משמר מידע.</strong> מספיק לתת דוגמה של יחס <code class="xp">r(R)</code> כך ש:</p>
 <p class="mathline"><code class="xp">π<sub>A,B,C</sub>(r) ⋈ π<sub>C,D,E</sub>(r) ≠ r</code></p></div>
 <div class="ladder"><ol class="hints"><li>החיתוך הוא C. מה <code class="xp">C⁺</code>?</li><li>קח שתי שורות עם אותו C ושונות בכל שאר התכונות. בדוק שהן מקיימות כל תלות ב־F.</li></ol><div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button></div></div>
 <details class="sol"><summary>פתרון</summary>
@@ -47,15 +47,16 @@
 </details>
 
 <h3 id="ex6q3">שאלה 3</h3>
-<div class="taskq"><p><strong>הראה כי הפירוק של שאלה 1 — <code class="xp">R1=(A,B,C)</code>, <code class="xp">R2=(A,D,E)</code> — אינו משמר תלויות.</strong></p></div>
+<div class="taskq"><p class="mathline"><code class="xp">R = (A,B,C,D,E)    F = {A→BC,  CD→E,  B→D,  E→A}</code></p><p><strong>הראה כי הפירוק של שאלה 1 — <code class="xp">R1=(A,B,C)</code>, <code class="xp">R2=(A,D,E)</code> — אינו משמר תלויות.</strong></p></div>
 <details class="sol"><summary>פתרון</summary>
-<p>הצמצומים (כל התלויות ב־<code class="xp">F⁺</code> שכל תכונותיהן בתבנית):</p>
-<p class="mathline"><code class="xp">F1 = {A→BC,  BC→A,  …}</code></p>
-<p class="mathline"><code class="xp">F2 = {A→DE,  E→AD,  AD→E,  …}</code></p>
-<p>(״…״ — תלויות נוספות שנובעות מאלה ונשארות בתוך התבנית.)</p>
-<p>עכשיו בודקים כל תלות ב־F מול <code class="xp">F1 ∪ F2</code>:</p>
+<div class="box tip"><div class="bt">הרעיון בשתי שורות</div><p>כל תבנית שומרת רק את התלויות שאפשר לבדוק בתוכה, בלי לצרף טבלאות. התלויות האלה הן ההטלה (הצמצום) של F על התבנית.</p><p>הפירוק משמר תלויות אם מההטלות של כל התבניות יחד (<code class="xp">F1 ∪ F2</code>) עדיין אפשר להסיק כל תלות של F.</p></div>
+<p><b>שלב 1 — ההטלה על כל תבנית.</b> ההטלה <code class="xp">Fi</code> היא כל התלויות ב־<code class="xp">F⁺</code> שכל התכונות שלהן בתוך <code class="xp">Ri</code>. לא מספיק לקחת מ־F את התלויות שבמקרה ״נכנסות״ לתבנית: תלות יכולה להופיע בהטלה גם אם היא לא כתובה ב־F, כמו <code class="xp">BC→A</code> למטה.</p>
+<p>איך מוצאים אותן: לכל תת־קבוצה X של התבנית מחשבים את <code class="xp">X⁺</code> לפי F (כל F, לא רק מה שבתבנית). מה שנוסף ונמצא בתוך התבנית הוא תלות בהטלה:</p>
+<div id="restrQ3"></div>
+<p><b>שלב 2 — בודקים כל תלות של F מול <code class="xp">F1 ∪ F2</code>.</b> מחשבים את הסגור של אגף שמאל, אבל הפעם רק עם התלויות של ההטלות, ובודקים אם אגף ימין בפנים:</p>
 <div id="presQ3"></div>
-<p><code class="xp">B→D</code>: B נמצאת רק ב־R1 ו־D רק ב־R2. לפי <code class="xp">F1 ∪ F2</code>, הסגור של B הוא B בלבד — התלות אבדה. מספיקה תלות אחת כדי להראות שהפירוק אינו משמר תלויות (גם <code class="xp">CD→E</code> אבדה).</p>
+<p><code class="xp">B→D</code>: אין ב־<code class="xp">F1 ∪ F2</code> אף תלות שאגף השמאל שלה הוא B לבד (אגפי השמאל הם A, BC, E), אז הסגור של B נשאר B — התלות אבדה. <code class="xp">CD→E</code> אבדה מאותה סיבה: אף אגף שמאל אינו מוכל ב־CD.</p>
+<div class="box key"><div class="bt">למה זה הגיוני</div><p>B נמצאת רק ב־R1 ו־D רק ב־R2. אין טבלה שמכילה את שתיהן, ואין שרשרת של תלויות בתוך הטבלאות שמובילה מ־B ל־D. כדי לבדוק <code class="xp">B→D</code> אחרי הפירוק צריך לצרף את R1 ו־R2 בכל עדכון.</p><p>מספיקה תלות אחת שאבדה כדי לקבוע שהפירוק <b>אינו משמר תלויות</b>.</p></div>
 </details>
 
 <h3 id="ex6q4">שאלה 4</h3>
@@ -162,6 +163,6 @@
 </main>
 </div>
 <script src="guide.js?v=d8481ef6"></script>
-<script src="gstep.js?v=2d3baaee"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=308f777b"></script><script src="normpage.js?v=55c308f6"></script>
+<script src="gstep.js?v=2d3baaee"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=308f777b"></script><script src="normpage.js?v=b9e19038"></script>
 </body>
 </html>

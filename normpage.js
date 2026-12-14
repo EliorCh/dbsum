@@ -50,9 +50,21 @@ function joinFig(host,cols,rows,p1,p2,names){const a=proj(rows,cols,p1),b=proj(r
   host.innerHTML=`<div class="rtrow">${t(names[0],cols,rows)}</div><div class="rtrow">${t(names[1],p1,a)}${t(names[2],p2,b)}</div><div class="rtrow">${t(names[3],j.cols,j.rows,true)}</div>`;}
 {const h=document.getElementById('lossyJoin');if(h)joinFig(h,['branch-name','loan-number','customer-name','amount'],[['Hamerkaz',17,'Morag',1000],['Pinkas',23,'Tamir',2000],['Aviv',15,'Avivi',1500],['Hamerkaz',14,'Lerner',1500],['Tsafon',93,'Even',500]],['customer-name','amount'],['branch-name','loan-number','amount'],['borrow','amt','loan','amt ⋈ loan']);}
 {const h=document.getElementById('q2Join');if(h)joinFig(h,['A','B','C','D','E'],[['a1','b1','c1','d1','e1'],['a2','b2','c1','d2','e2']],['A','B','C'],['C','D','E'],['r','r1 = π_ABC(r)','r2 = π_CDE(r)','r1 ⋈ r2']);}
+/* projection of F on each scheme, derived subset by subset (ex6 Q3) */
+{const h=document.getElementById('restrQ3');if(h){
+  const how=X=>{const {steps}=FD.closure(X,F6);return steps.length?steps.map(st=>`<bdi dir="ltr">${st.fd.l}→${st.fd.r}</bdi> מוסיפה <bdi dir="ltr">${st.add}</bdi>`).join('<br>'):'אף תלות לא מוסיפה'};
+  const sets=s=>{const a=[...s],o=[];for(let k=1;k<a.length;k++){(function rec(i,cur){if(cur.length===k){o.push(cur.join(''));return}for(let j=i;j<a.length;j++)rec(j+1,cur.concat(a[j]))})(0,[])}return o};
+  const one=(Ri,name,keep)=>{const rows=sets(Ri).map(X=>{const c=FD.clo(X,F6),inR=FD.minus(FD.inter(c,Ri),X);const k=keep[X];
+     return {c:[`<bdi dir="ltr">${X}</bdi>`,how(X),`<bdi dir="ltr">${X}⁺ = ${c}</bdi>`,inR?`<bdi dir="ltr">${X}→${inR}</bdi><br><small dir="rtl">${k||'נובעת מהשורות שמעליה'}</small>`:'—'],cls:inR&&k?'':'dim'}});
+    return `<p><b>${name} = (${[...Ri].join(',')})</b></p>`+H.tbl(['X','איך מחשבים את X⁺ לפי F','X⁺','מה נכנס להטלה'],rows);};
+  h.innerHTML=one('ABC','R1',{A:'נכנסת',BC:'<b>נכנסת, ולא כתובה ב־<bdi dir="ltr">F</bdi></b>'})+m('F1 = { A→BC ,  BC→A }')
+   +`<p>${x('AB→C')} ו־${x('AC→B')} נובעות מ־${x('A→BC')} (מוסיפים תכונה לאגף שמאל), אז לא צריך לכתוב אותן.</p>`
+   +one('ADE','R2',{A:'נכנסת',E:'נכנסת'})+m('F2 = { A→DE ,  E→AD }')
+   +`<p>${x('AD→E')}, ${x('AE→D')} ו־${x('DE→A')} נובעות מ־${x('A→DE')} ומ־${x('E→AD')}.</p>`+m('F1 ∪ F2 = { A→BC ,  BC→A ,  A→DE ,  E→AD }');}}
 /* dependency preservation table (ex6 Q3) */
+
 {const h=document.getElementById('presQ3');if(h){const P=FD.preserves(F6,['ABC','ADE']);
-  h.innerHTML=H.tbl(['תלות ב־F','סגור אגף שמאל לפי F1 ∪ F2','נשמרת?'],P.map(p=>({c:[`${p.fd.l}→${p.fd.r}`,`${p.fd.l}⁺ = ${p.c}`,p.ok?'✓':'✗'],cls:p.ok?'':'gone'})));const G=[].concat(...['ABC','ADE'].map(p=>FD.restrict(F6,p)));h.insertAdjacentHTML('beforeend',det('החישוב המלא של כל סגור',`<p>ההטלות של F על התבניות:</p>${m('F1 ∪ F2 = { '+FD.fds(G)+' }')}`+P.map(p=>`<p>${x(p.fd.l+'→'+p.fd.r)}:</p>${T(p.fd.l,G)}`).join('')));}}
+  h.innerHTML=H.tbl(['תלות ב־F','סגור אגף שמאל לפי F1 ∪ F2','נשמרת?'],P.map(p=>({c:[`${p.fd.l}→${p.fd.r}`,`${p.fd.l}⁺ = ${p.c}`,p.ok?'✓':'✗'],cls:p.ok?'':'gone'})));const G=FD.parse('A->BC, BC->A, A->DE, E->AD');h.insertAdjacentHTML('beforeend',det('החישוב המלא של כל סגור',`<p>ההטלות של F על התבניות:</p>${m('F1 ∪ F2 = { '+FD.fds(G)+' }')}`+P.map(p=>`<p>${x(p.fd.l+'→'+p.fd.r)}:</p>${T(p.fd.l,G)}`).join('')));}}
 
 /* decomposition tool */
 {const C=document.getElementById('nCalc');if(C){const go=()=>{const R=FD.S(C.querySelector('[name=R]').value.replace(/[^A-Za-z]/g,'').toUpperCase()),F=FD.parse(C.querySelector('[name=F]').value.toUpperCase());

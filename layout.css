@@ -593,3 +593,6 @@ table.rt tr.fake td{background:#fdecec;color:#b42318}
  html.proto body .wrap>section:not(.hero)>ul:not(.zz):not(.zz),
  html.proto body .wrap>section:not(.hero)>ol:not(.zz):not(.zz){max-width:880px!important}
 }
+
+/* a lost dependency stays readable: marked, not struck out */
+#presQ3 tr.gone td{text-decoration:none!important;color:#b42318!important;background:#fdecec}
