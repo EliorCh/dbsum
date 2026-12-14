@@ -584,3 +584,12 @@ html.has-srcdock .srcpanel.idle:not(.off),html.has-dock .dock.idle:not(.off){opa
 /* a lossy join: the rows that were not in r */
 table.rt tr.fake td{background:#fdecec;color:#b42318}
 .bbrow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;direction:ltr}
+
+/* comfortable line length: running text stays within the 880px column every summary site uses, even where a section's children are let out to the full
+   width (tables, figures, code); the earlier "section > * : none" rule was swallowing it */
+@media (min-width:760px){
+ html.proto body .wrap>section:not(.hero)>p:not(.mathline):not(.zz):not(.zz),
+ html.proto body .wrap>section:not(.hero)>.intro:not(.zz):not(.zz),
+ html.proto body .wrap>section:not(.hero)>ul:not(.zz):not(.zz),
+ html.proto body .wrap>section:not(.hero)>ol:not(.zz):not(.zz){max-width:880px!important}
+}
