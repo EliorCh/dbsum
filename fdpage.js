@@ -33,6 +33,13 @@ function keysHow(R,F){R=FD.S(R);const ks=FD.keys(R,F);const rhs=FD.S(F.map(f=>f.
   ks.forEach(k=>{const subs=[...k].length>1?[...k].map(a=>FD.minus(k,a)):[];
     h+=`<p>בודקים את ${x(k)}:</p>${trace(k,F)}<p>הסגור הוא כל R — ${x(k)} מפתח־על.${subs.length?` מינימלי? מורידים כל תכונה בתורה:`:' יש בו תכונה אחת, ולכן הוא מינימלי.'}</p>`+
      (subs.length?`<ul class="ksub" dir="ltr">${subs.map(t=>`<li>${t}⁺ = ${FD.clo(t,F)} ≠ R</li>`).join('')}</ul><p>אף תת־קבוצה אינה מפתח־על — ${x(k)} מפתח קביל.</p>`:'');});
+  /* why there are no other keys: every subset, size by size (small schemes only) */
+  if(R.length<=6){const all=[];(function rec(i,cur){if(i===R.length){if(cur)all.push(cur);return}rec(i+1,cur+R[i]);rec(i+1,cur)})(0,'');
+  const bySize={};all.forEach(X=>{(bySize[X.length]=bySize[X.length]||[]).push(X)});
+  const rows=Object.keys(bySize).map(Number).sort((a,b)=>a-b).filter(n=>n<R.length).map(n=>{
+    const L=bySize[n],kk=L.filter(X=>ks.includes(X)),sup=L.filter(X=>!ks.includes(X)&&ks.some(k=>FD.sub(k,X))),no=L.filter(X=>!ks.includes(X)&&!ks.some(k=>FD.sub(k,X)));
+    return {c:[String(n),kk.length?`<b dir="ltr">${kk.join(', ')}</b>`:'—',sup.length?`<span dir="ltr">${sup.join(', ')}</span>`:'—',no.length?`<span dir="ltr">${no.map(X=>X+'⁺ = '+FD.clo(X,F)).join(' ,  ')}</span>`:'—']};});
+  h+=`<p><b>למה אין מפתחות נוספים?</b> עוברים על כל תת־קבוצה של R לפי גודל. קבוצה שמכילה מפתח שכבר נמצא היא מפתח־על, אבל לא מינימלית. לכל שאר הקבוצות מחשבים סגור:</p>`+H.tbl(['גודל','מפתח קביל','מכילה מפתח — לא מינימלית','לא מפתח (הסגור חסר תכונות)'],rows);}
   return {ks,html:h};}
 window.FDX={trace,keysHow};
 /* canonical cover stepper */

@@ -50,6 +50,7 @@ function joinFig(host,cols,rows,p1,p2,names){const a=proj(rows,cols,p1),b=proj(r
   host.innerHTML=`<div class="rtrow">${t(names[0],cols,rows)}</div><div class="rtrow">${t(names[1],p1,a)}${t(names[2],p2,b)}</div><div class="rtrow">${t(names[3],j.cols,j.rows,true)}</div>`;}
 {const h=document.getElementById('lossyJoin');if(h)joinFig(h,['branch-name','loan-number','customer-name','amount'],[['Hamerkaz',17,'Morag',1000],['Pinkas',23,'Tamir',2000],['Aviv',15,'Avivi',1500],['Hamerkaz',14,'Lerner',1500],['Tsafon',93,'Even',500]],['customer-name','amount'],['branch-name','loan-number','amount'],['borrow','amt','loan','amt ⋈ loan']);}
 {const h=document.getElementById('q2Join');if(h)joinFig(h,['A','B','C','D','E'],[['a1','b1','c1','d1','e1'],['a2','b2','c1','d2','e2']],['A','B','C'],['C','D','E'],['r','r1 = π_ABC(r)','r2 = π_CDE(r)','r1 ⋈ r2']);}
+{const h=document.getElementById('keys6');if(h)h.innerHTML=KH('ABCDE',F6);}
 /* projection of F on each scheme, derived subset by subset (ex6 Q3) */
 {const h=document.getElementById('restrQ3');if(h){
   const how=X=>{const {steps}=FD.closure(X,F6);return steps.length?steps.map(st=>`<bdi dir="ltr">${st.fd.l}→${st.fd.r}</bdi> מוסיפה <bdi dir="ltr">${st.add}</bdi>`).join('<br>'):'אף תלות לא מוסיפה'};
