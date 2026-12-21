@@ -596,3 +596,21 @@ table.rt tr.fake td{background:#fdecec;color:#b42318}
 
 /* a lost dependency stays readable: marked, not struck out */
 #presQ3 tr.gone td{text-decoration:none!important;color:#b42318!important;background:#fdecec}
+
+/* index cost figure (indexing.html): index on one side, the file's blocks on the other */
+.costfig{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;direction:ltr;justify-content:center}
+.cidx,.cblk{border:2px solid var(--line,#e7e5e0);border-radius:9px;padding:4px 6px 6px;background:var(--surface,#fff)}
+.cidx.none{min-width:120px;color:var(--mute,#78716c);text-align:center}
+.cfile{display:flex;gap:10px;flex-wrap:wrap}
+.cbh{font-size:12px;font-weight:700;color:var(--mute,#78716c);margin:0 0 4px;direction:rtl;text-align:center}
+.cblk.rd{border-color:#2457C5;box-shadow:0 0 0 3px rgba(36,87,197,.15)}
+.cblk.rd .cbh{color:#2457C5}
+.cblk.wr,.cidx.wr{border-color:#b45309;box-shadow:0 0 0 3px rgba(180,83,9,.15)}
+.cblk.wr .cbh,.cidx.wr .cbh{color:#b45309}
+.costfig table.rt td{font-size:12.5px;padding:2px 6px}
+.costfig tr.free td{color:var(--muted,#a8a29e);font-style:italic;text-align:center;direction:rtl}
+.costfig tr.new td{background:#fdf3e2;font-weight:700}
+.costfig tr.gone td{opacity:.35;text-decoration:line-through}
+.cnote{font-size:11px;color:var(--mute,#78716c);direction:rtl;text-align:center;margin-top:4px}
+.ccount{text-align:center;margin-top:8px;font-size:14px}
+.costfig tr.on td{background:#e8f0fe;font-weight:600}

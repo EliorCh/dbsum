@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="guide.css?v=b6b322c9">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
-<link rel="stylesheet" href="layout.css?v=92c80ff6">
+<link rel="stylesheet" href="layout.css?v=56f17a85">
 <script src="layout.js?v=58f49809"></script>
 </head>
 <body class="pg-norm chapter">
@@ -92,7 +92,7 @@
 <details class="sol"><summary>פתרון</summary>
 <p>חמש תבניות — משפט הפירוק לא מספיק. משתמשים בשיטת הטבלה (chase): מפעילים את התלויות על הטבלה עד שאין שינוי.</p>
 <div class="ex gstep" data-gen="n-chase7"><div class="q"><b>שיטת הטבלה</b>הפעלת התלויות אחת אחרי השנייה.</div></div>
-</details>
+<div class="box tip"><h4>ולמה לא בעץ פירוק?</h4><p>דרך נוספת להראות שפירוק לכמה תבניות משמר מידע: לבנות את עץ הפירוק מהעלים כלפי מעלה. מאחדים שתי תבניות <code class="xp">Ri , Rj</code> אם החיתוך שלהן קובע אחת מהן (<code class="xp">Ri ∩ Rj → Ri</code> או <code class="xp">→ Rj</code>), וממשיכים עד שמגיעים ל־R. אם זה מצליח — הפירוק משמר מידע.</p><p>זה לא תמיד מצליח, וכאן זה נתקע. למשל: מאחדים את <code class="xp">(A,D)</code> ו־<code class="xp">(A,B)</code> (החיתוך A, ו־<code class="xp">A⁺ = ACD</code> מכיל את AD), ומקבלים</p><p class="mathline"><code class="xp">(A,B,D) , (B,E) , (C,D,E) , (A,E)</code></p><p>כאן לאף זוג אין חיתוך שקובע אחד מהצדדים: החיתוכים הם A, B, D או E, ו־<code class="xp">A⁺ = ACD</code>, <code class="xp">B⁺ = BCD</code>, <code class="xp">D⁺ = D</code>, <code class="xp">E⁺ = E</code>. כל סדר אחר נתקע גם הוא (למשל ב־<code class="xp">(A,B) , (A,C,D,E) , (B,E)</code>). שיטת הטבלה למעלה כן מכריעה — והפירוק משמר מידע.</p></div></details>
 
 <h3 id="ex6q8">שאלה 8</h3>
 <div class="taskq"><p><strong>הוכח את כלל ההתלכדות (coalescence rule) מההגדרה:</strong> אם <code class="xp">α →→ β</code>, <code class="xp">γ ⊆ β</code>, וקיימת δ כך ש־<code class="xp">δ ∩ β = ∅</code> ו־<code class="xp">δ → γ</code>, אז <code class="xp">α → γ</code>.</p>
@@ -109,7 +109,7 @@
 <p>t1, t2 היו כלשהן עם אותו α, ולכן <code class="xp">α → γ</code>. ∎</p>
 </details>
 
-<h3 id="ex6q9">שאלה 9</h3>
+<h3 id="ex6q9">שאלה 9 <span class="scopetag">לא נלמד</span></h3><div class="lec scope"><div class="lech"><span class="lect">היקף</span>תלויות רב־ערכיות ו־4NF</div><p>המרצה (14/12): 4NF ותלויות רב־ערכיות לא נלמדים בקורס. השאלה והפתרון נשארים כאן לעיון.</p></div>
 <div class="taskq"><p>יהי <code class="xp">R=(A,B,C,D,E)</code>, ו־M מערכת התלויות הרב־ערכיות החלות על R:</p>
 <p class="mathline"><code class="xp">M = {A →→ BC,  B →→ CD,  E →→ AD}</code></p>
 <p>א. מצא תלויות רב־ערכיות לא־טריוויאליות ב־<code class="xp">M⁺</code> על ידי שימוש בכללי ההסק (נסה להדגים כל אחד מהכללים).</p>

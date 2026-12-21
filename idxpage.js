@@ -53,3 +53,47 @@ GEN['i-ehslide']=()=>ehGen(Object.values(HS),2,8,false,Object.fromEntries(Object
   B.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;if(c.dataset.g)g=c.dataset.g;if(c.dataset.i)inc=c.dataset.i;if(c.dataset.o)opn=c.dataset.o;draw();});draw();
   const bt=B.querySelector('.bmall');if(bt)bt.innerHTML=H.tbl(['ערך','מפת סיביות'],[...vals.gender.map(v=>[`gender = ${v}`,bm(1,v).join('')]),...vals.income.map(v=>[`income = ${v}`,bm(2,v).join('')])].map(r=>({c:r})));}}
 })();
+
+/* ============ lecture 14/12: what an index costs — dense, sparse, secondary ============ */
+(function(){const {x,m}=H;
+/* deposit, sorted by branch; 3 of 4 slots used in every block */
+const BL=[[['Aviv',217,'Avivi',750],['Darom',305,'Morag',300],['Darom',311,'Levy',820]],
+          [['Hamerkaz',101,'Morag',500],['Hamerkaz',110,'Lerner',600],['Hamerkaz',120,'Avivi',350]],
+          [['Pinkas',215,'Tamir',700],['Pinkas',222,'Levy',450],['Tsafon',102,'Even',400]],
+          [['Tsafon',201,'Levy',900],['Tsafon',230,'Tamir',260]]];
+const dense=()=>{const o=[];BL.forEach((b,i)=>b.forEach(r=>{if(!o.some(e=>e[0]===r[0]))o.push([r[0],i])}));return o};
+const sparse=()=>BL.map((b,i)=>[b[0][0],i]);
+const second=()=>{const o={};BL.forEach((b,i)=>b.forEach(r=>{(o[r[2]]=o[r[2]]||[]).push(i)}));return Object.keys(o).sort().map(k=>[k,[...new Set(o[k])]])};
+/* opt: idx kind, hi = index keys to mark, rd/wr = block numbers, on = row predicate, add = extra row {b,r}, gone = row predicate, idxwr */
+function fig(o){
+  const blk=(b,i)=>{const rows=b.map(r=>({r,cls:o.gone&&o.gone(r)?'gone':o.on&&o.on(r)?'on':''}));
+    if(o.add&&o.add.b===i)rows.push({r:o.add.r,cls:'new'});
+    while(rows.length<4)rows.push({r:null});
+    return `<div class="cblk${o.rd&&o.rd.includes(i)?' rd':''}${o.wr&&o.wr.includes(i)?' wr':''}"><div class="cbh">B${i+1}${o.rd&&o.rd.includes(i)?' · נקרא':''}${o.wr&&o.wr.includes(i)?' · נכתב':''}</div><table class="rt" dir="ltr"><tbody>${rows.map(z=>z.r?`<tr class="${z.cls}">${z.r.map(c=>`<td>${c}</td>`).join('')}</tr>`:'<tr class="free"><td colspan="4">פנוי</td></tr>').join('')}</tbody></table></div>`};
+  let ix='';
+  if(o.idx){let E=o.idx==='dense'?dense():o.idx==='sparse'?sparse():second();if(o.idxEdit)E=o.idxEdit(E);
+    const nm=o.idx==='dense'?'אינדקס צפוף (branch_name)':o.idx==='sparse'?'אינדקס דליל (branch_name)':'אינדקס משני (customer_name)';
+    ix=`<div class="cidx${o.idxwr?' wr':''}"><div class="cbh">${nm}${o.idxwr?' · נכתב':''}</div><table class="rt" dir="ltr"><tbody>${E.map(([k,p])=>`<tr class="${o.hi&&o.hi.includes(k)?'on':''}${o.newk&&o.newk===k?' new':''}"><td>${k}</td><td>→ ${Array.isArray(p)?p.map(q=>'B'+(q+1)).join(', '):'B'+(p+1)}</td></tr>`).join('')}</tbody></table>${o.idx==='second'?'<div class="cnote">כל שורה מצביעה ל״דלי״ של מצביעים</div>':''}</div>`;}
+  else ix=`<div class="cidx none"><div class="cbh">אין אינדקס</div></div>`;
+  return `<div class="costfig">${ix}<div class="cfile">${BL.map(blk).join('')}</div></div>`+
+    (o.count?`<div class="ccount">קריאות: <b>${o.count[0]}</b>   ·   כתיבות: <b>${o.count[1]}</b></div>`:'');}
+const S=(h,p,cap,o)=>({h,p,cap,fig:()=>fig(o)});
+GEN['i-cost']=()=>({steps:[
+ S('הקובץ: deposit, ממוין לפי סניף',`<p>הקובץ ממוין לפי <code class="xp">branch_name</code>. בכל בלוק יש מקום ל־4 רשומות, ו־3 תפוסות. כל שאלה בהמשך נמדדת במספר הבלוקים שקוראים וכותבים — לא בזמן החישוב.</p>`,'4 בלוקים',{}),
+ S('בלי אינדקס',`<p>השאילתה:</p>${m("where branch_name = 'Hamerkaz'")}<p>בלי אינדקס המערכת קוראת בלוק אחרי בלוק ובודקת כל רשומה. גם אחרי שמצאה רשומות של Hamerkaz היא לא יודעת שאין עוד אחריהן, אלא אם היא סומכת על המיון. בקובץ לא ממוין — חייבים לקרוא <b>את כל הקובץ</b>.</p><p>בקובץ של מיליוני בלוקים זה כבר לא שאילתה — זו סריקה של כל הדיסק.</p>`,'4 קריאות',{rd:[0,1,2,3],on:r=>r[0]==='Hamerkaz',count:[4,0]}),
+ S('אינדקס צפוף: חיפוש',`<p><b>צפוף</b> — רשומת אינדקס לכל ערך של מפתח החיפוש. האינדקס קטן ומוחזק בזיכרון. מוצאים בו את Hamerkaz בחיפוש בינארי, ועוברים ישר ל־B2.</p><p>קוראים רק את הבלוקים שבהם Hamerkaz. כאן: בלוק אחד.</p>`,'1 קריאה',{idx:'dense',hi:['Hamerkaz'],rd:[1],on:r=>r[0]==='Hamerkaz',count:[1,0]}),
+ S('אינדקס דליל: חיפוש ערך שלא באינדקס',`<p><b>דליל</b> — רשומת אינדקס אחת לכל בלוק: הערך הראשון בבלוק. Darom לא מופיע באינדקס.</p><p>מחפשים את הערך הגדול ביותר שקטן או שווה ל־Darom — זה Aviv, שמצביע ל־B1. קוראים את B1 משם. B2 מתחיל ב־Hamerkaz (זה כתוב באינדקס), ולכן אין צורך לקרוא אותו.</p><p>במקרה הגרוע אינדקס דליל עולה <b>בלוק אחד יותר</b> מצפוף.</p>`,'1 קריאה',{idx:'sparse',hi:['Aviv'],rd:[0],on:r=>r[0]==='Darom',count:[1,0]}),
+ S('שם שגוי: צפוף מול דליל',`<p>שאילתה עם שם שלא קיים, Merkaz:</p><p><b>צפוף:</b> Merkaz לא באינדקס — התשובה ״אין״ מגיעה בלי לגשת לקובץ בכלל. <b>0 קריאות.</b></p><p><b>דליל:</b> הגדול ביותר שקטן או שווה ל־Merkaz הוא Hamerkaz → B2. חייבים לקרוא את B2 כדי לגלות שאין שם Merkaz. <b>קריאה אחת מבוזבזת.</b></p>`,'צפוף 0 · דליל 1',{idx:'sparse',hi:['Hamerkaz'],rd:[1],count:[1,0]}),
+ S('הכנסה: ערך חדש באינדקס צפוף',`<p>מכניסים חשבון בסניף חדש, Galil. הרשומה נכנסת למקום הפנוי ב־B1 (אחרי Darom, לפי הסדר).</p><p>באינדקס <b>צפוף</b> יש עכשיו ערך חדש, ולכן צריך גם לקרוא, לעדכן ולכתוב את בלוק האינדקס. <b>שתי כתיבות במקום אחת.</b> אותו דבר כשמוחקים את הרשומה האחרונה של ערך, וכשמשנים את הסניף של חשבון.</p>`,'2 כתיבות',{idx:'dense',add:{b:0,r:['Galil',330,'Even',150]},wr:[0],idxwr:true,newk:'Galil',idxEdit:E=>{const o=E.slice();o.splice(2,0,['Galil',0]);return o},count:[2,2]}),
+ S('הכנסה: אותו ערך באינדקס דליל',`<p>אותה הכנסה, עם אינדקס <b>דליל</b>: Galil לא הראשון בבלוק, ולכן האינדקס לא משתנה. <b>כתיבה אחת.</b></p><p>אינדקס דליל צריך עדכון רק כשמשתנה הערך הראשון של בלוק — למשל הכנסה לפני Aviv, או מחיקת הרשומה הראשונה ב־B2. גם מחיקת כל רשומות Darom לא נוגעת בו.</p>`,'1 כתיבה',{idx:'sparse',add:{b:0,r:['Galil',330,'Even',150]},wr:[0],count:[1,1]}),
+ S('אינדקס משני: הקובץ לא ממוין לפיו',`<p>עכשיו מחפשים לפי <code class="xp">customer_name</code>, והקובץ ממוין לפי סניף. Levy יכול להופיע בכל מקום — לכן האינדקס חייב לכלול <b>את כל הערכים</b> (אי אפשר לדלל), וכל ערך מצביע ל״דלי״ עם כל המקומות שלו.</p>${m("where customer_name = 'Levy'")}<p>קוראים את הדלי, ואז את B1, B3 ו־B4. הקריאות לבלוקים האלה בלתי נמנעות — הרשומות באמת שם. בלי האינדקס היה צריך לקרוא את כל הקובץ עד הסוף, כי Levy יכול להופיע גם אחרי שמצאנו אותו.</p>`,'דלי + 3 בלוקים',{idx:'second',hi:['Levy'],rd:[0,2,3],on:r=>r[2]==='Levy',count:['1 + 3',0]}),
+]});
+
+/* B+ lookup: one block per level */
+GEN['i-lookup']=()=>{const t=BPT.run(3,['Aviv','Darom','Eilat','Merkazi','Pinkas','Tsafon'].map(k=>['+',k]));const T=t.clone();
+  const {path}=t.findLeaf('Merkazi');const steps=[];
+  steps.push({h:'העץ (n=3)',p:`<p>אינדקס B+ על שם הסניף. בכל צומת עד 2 ערכים ו־3 מצביעים. העלים מחזיקים את כל הערכים, וכל ערך בעלה מצביע לרשומות בקובץ.</p>`,cap:'גובה '+BPT.levels(T).length,fig:()=>BPT.svg(T,3,[],{cw:62})});
+  path.forEach((id,i)=>{const last=i===path.length-1;
+    steps.push({h:last?'עלה: מוצאים את Merkazi':`רמה ${i+1}: לאיזה בן ללכת?`,p:last?`<p>העלה ממוין — מוצאים בו את Merkazi, ולוקחים את המצביע לבלוק בקובץ. עוד קריאה אחת — והרשומות אצלנו.</p><p><b>סה״כ: ${path.length} קריאות בעץ + 1 בקובץ.</b> במקום לקרוא אינדקס ארוך, קוראים רק צומת אחד בכל רמה.</p>`:`<p>קוראים את הצומת (בלוק אחד). משווים את Merkazi לערכים שבו: לכל ערך K, משמאלו כל מה שקטן מ־K, ומימינו כל מה שגדול או שווה ל־K.</p>`,cap:`${i+1} קריאות`,fig:()=>BPT.svg(T,3,path.slice(0,i+1),{cw:62})});});
+  return {steps};};
+})();

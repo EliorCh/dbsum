@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="guide.css?v=b6b322c9">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
-<link rel="stylesheet" href="layout.css?v=92c80ff6">
+<link rel="stylesheet" href="layout.css?v=56f17a85">
 <script src="layout.js?v=58f49809"></script>
 <style id="learn-template">:root{--defc:var(--rel)}
 .box.def{border-inline-start-color:var(--rel)}
@@ -123,7 +123,31 @@ if no scheme in result contains a candidate key of R
 <div class="ex gstep" data-gen="n-3nf"><div class="q"><b>דוגמה מההרצאה — ״קצת ארוכה, אבל דווקא די מלמדת״</b>פרק ל־3NF בפירוק שמשמר מידע ותלויות: <code class="xp">R = (A, B, C, D, E, G, H)</code>, כשהכיסוי הקנוני הוא <code class="xp">F<sub>c</sub> = { A→BG, BC→E, E→CH, G→A }</code>.</div></div>
 <div class="box rule"><h4>למה האלגוריתם משמר תלויות</h4><p>כל תלות <code class="xp">α→β</code> ב־<code class="xp">F<sub>c</sub></code> נמצאת בשלמותה באחת התבניות: או שבנינו לה תבנית <code class="xp">αβ</code>, או שהיא כבר הייתה מוכלת בתבנית קיימת. לכן היא בצמצום של אותה תבנית, ו־<code class="xp">F<sub>c</sub></code> מוכלת באיחוד הצמצומים:</p><p class="mathline"><code class="xp">F<sub>c</sub> ⊆ F<sub>1</sub> ∪ … ∪ F<sub>n</sub></code></p><p class="mathline"><code class="xp">F⁺ = F<sub>c</sub>⁺ ⊆ (F<sub>1</sub> ∪ … ∪ F<sub>n</sub>)⁺ ⊆ F⁺</code></p>
 <p>הסגור של איחוד הצמצומים תמיד מוכל ב־<code class="xp">F⁺</code> — כל צמצום מורכב מתלויות של <code class="xp">F⁺</code>. משני הכיוונים יש שוויון, וזה בדיוק שימור תלויות. ״במבחן אני רוצה הוכחה יפה ונקייה — תוסיפו מילים פה ושם״.</p></div>
-<div class="lec scope"><div class="lech"><span class="lect">לא הוכח</span>מה עוד צריך להוכיח באלגוריתם</div><p>שלושה דברים: שימור תלויות (הוכח למעלה), שימור מידע, ושכל תבנית ב־3NF. שימור מידע <b>לא הוכח</b> — ״זה דורש טכניקה שלא למדנו… תצטרכו להאמין לי״. מה שכן נאמר: הוספת תבנית המפתח היא מה שמבטיח את שימור המידע. ההוכחה שכל תבנית ב־3NF — ״קצת יותר מורכבת״, והמרצה אמר שישלים אותה בשיעור הבא (נכון ל־7/12).</p></div>
+<h3 id="nf3proof">למה כל תבנית שהאלגוריתם מייצר היא ב־3NF</h3>
+<p>באלגוריתם עצמו אף פעם לא בודקים שהתבניות ב־3NF (בניגוד לאלגוריתם של BCNF, שם זה תנאי העצירה). לכן צריך הוכחה. יש שני סוגים של תבניות, ולכל אחד חלק בהוכחה.</p>
+<div class="box rule"><h4>חלק א: תבנית המפתח</h4><p>T היא מפתח קביל K של R, שהוספנו בסוף (אם אף תבנית לא הכילה מפתח). נניח שחלה על T תלות לא טריוויאלית <code class="xp">γ → X</code>, עם <code class="xp">X ∉ γ</code>. אז <code class="xp">γ ⊆ K − X</code>, ולכן <code class="xp">(K − X)⁺</code> מכיל את X, כלומר את כל K, כלומר את כל R. אז אפשר להוריד את X מ־K — בסתירה לכך ש־K מינימלי.</p>
+<p>דוגמה: AB מפתח קביל. אם הייתה <code class="xp">A → B</code>, אז <code class="xp">A⁺ ⊇ AB</code>, ולכן <code class="xp">A⁺ = R</code> — ו־B הייתה מיותרת במפתח.</p>
+<p>לכן כל תלות על T טריוויאלית: T אפילו ב־BCNF, ובוודאי ב־3NF.</p></div>
+<div class="box rule"><h4>חלק ב: תבנית <bdi dir="ltr">αβ</bdi>, שנבנתה מ־<bdi dir="ltr">α→β</bdi> ב־<bdi dir="ltr">Fc</bdi></h4>
+<p>בדרך השלילה: נניח ש־<code class="xp">T = αβ</code> לא ב־3NF. אז יש תלות <code class="xp">δ → X</code> ב־<bdi dir="ltr">F⁺</bdi> שחלה על T (בלי הגבלת הכלליות X תכונה אחת — מספיקה אחת), כך ש:</p>
+<p class="mathline"><code class="xp">X ∉ δ ,   T ⊄ δ⁺ ,   X ∉ K  (every candidate key K of T)</code></p>
+<p>כלומר: לא טריוויאלית, <bdi dir="ltr">δ</bdi> אינו מפתח־על של T, ו־X לא שייכת לאף מפתח קביל של T.</p>
+<ol>
+<li><b><bdi dir="ltr">α</bdi> הוא מפתח קביל של T.</b> <code class="xp">α → β</code> בכיסוי הקנוני, ולכן אין ב־<bdi dir="ltr">α</bdi> תכונות עודפות: <bdi dir="ltr">α</bdi> קובע את כל T, ואי אפשר להוריד ממנו כלום.</li>
+<li><b>X נמצאת ב־<bdi dir="ltr">β</bdi>, ו־<bdi dir="ltr">δ</bdi> לא מכילה אותה.</b> X לא שייכת לאף מפתח קביל, ובפרט לא ל־<bdi dir="ltr">α</bdi> — אז X ב־<bdi dir="ltr">β</bdi>. והתלות לא טריוויאלית, אז X לא ב־<bdi dir="ltr">δ</bdi>:<p class="mathline"><code class="xp">X ∈ β ,   δ ⊆ αβ − X</code></p></li>
+<li><b>בחישוב של <bdi dir="ltr">δ⁺</bdi> לעולם לא מקבלים את <bdi dir="ltr">α</bdi>.</b> אם <bdi dir="ltr">α</bdi> היה נכנס ל־<bdi dir="ltr">δ⁺</bdi>, אז <bdi dir="ltr">δ</bdi> היה קובע את <bdi dir="ltr">α</bdi>, ולכן את כל T — מפתח־על, בניגוד להנחה. לכן התלות <code class="xp">α → β</code> <b>אף פעם לא ״מופעלת״</b> בחישוב הסגור של <bdi dir="ltr">δ</bdi>.</li>
+<li><b>אז X עודפת ב־<bdi dir="ltr">β</bdi>.</b> נחליף ב־<bdi dir="ltr">Fc</bdi> את <code class="xp">α → β</code> ב־<code class="xp">α → β − X</code>. החישוב של <bdi dir="ltr">δ⁺</bdi> לא משתנה (התלות הזו ממילא לא הופעלה), ולכן עדיין <code class="xp">δ → X</code>. ואז גם <bdi dir="ltr">α</bdi> קובע את X: ממנו מקבלים את <code class="xp">β − X</code>, כלומר את כל <bdi dir="ltr">δ</bdi>, ומ־<bdi dir="ltr">δ</bdi> את X. כלומר X עודפת באגף הימני — בסתירה לכך ש־<bdi dir="ltr">Fc</bdi> כיסוי קנוני.</li>
+</ol>
+<p>במילים פשוטות: תלות ״רעה״ כזו הייתה מחייבת תכונה עודפת ב־<bdi dir="ltr">α</bdi> או ב־<bdi dir="ltr">β</bdi> — וזה לא מתיישב עם כך שהתלות באה מכיסוי קנוני.</p></div>
+<p>שימור תלויות הוכח למעלה. <b>שימור מידע לא הוכח</b> — ״זה דורש טכניקה שלא למדנו״. מה שכן נאמר: תבנית המפתח היא מה שמבטיח אותו.</p>
+<div class="lec exam"><div class="lech"><span class="lect">למבחן</span>״שאלתי את זה במבחנים כמה פעמים״</div><p>קחו את <b>אלגוריתם הפירוק ל־BCNF</b>, וכתבו בו 3NF במקום BCNF (התנאי ״כל עוד יש תבנית שאינה ב־…״). מה מקבלים?</p>
+<ul><li><b>הוא עוצר</b> — מאותה סיבה: כל פירוק מקטין תבנית, ותבנית בגודל 2 תמיד בסדר.</li>
+<li><b>הפירוק משמר מידע</b> — כל צעד עדיין מפרק לפי <code class="xp">α → β</code> ל־αβ ול־<code class="xp">R − β</code>, בדיוק כמו קודם.</li>
+<li><b>כל התבניות ב־3NF</b> — זה תנאי העצירה.</li>
+<li><b>שימור תלויות — לא מובטח.</b> אולי במזל, אבל לא במקרה הכללי. כדי לשמר תלויות צריך לבנות תבנית לכל תלות, כמו באלגוריתם הסינתזה.</li></ul>
+<p>שאלה קרובה: ״האם כל פירוק ל־3NF משמר מידע ותלויות?״ — <b>לא.</b> רק פירוק שמתקבל מאלגוריתם הסינתזה מובטח כזה.</p></div>
+<div class="box tip"><h4>הסינתזה יכולה לתת גם BCNF</h4><p>התוצאה תמיד ב־3NF, ולפעמים כל התבניות גם ב־BCNF. למשל <code class="xp">R = (A,B,C)</code>, <code class="xp">F = {A → BC}</code>: נבנית תבנית אחת ABC, והיא כבר מכילה את המפתח A. כל תלות שחלה עליה טריוויאלית או שאגף השמאל שלה מכיל את A — לכן היא ב־BCNF.</p></div>
+<div class="box key"><h4>BCNF ו־3NF הן תכונות של תבנית אחת</h4><p>הן עוסקות רק בכפילות מידע בתוך תבנית. אין להן קשר לשימור מידע או לשימור תלויות — אלה תכונות של <b>פירוק</b>. אלגוריתם מתאים יכול להשיג אותן יחד, אבל זה בזכות האלגוריתם, לא בזכות הצורה הנורמלית.</p></div>
 
 <div class="lec exam"><div class="lech"><span class="lect">למבחן</span>בדקו את הכיסוי הקנוני בסוף</div><p>״אני ממליץ לעשות את זה בבחינה״: אחרי חישוב כיסוי קנוני בכמה שלבים — אולי טעיתם בדרך. בדקו בסוף שהוא שקול ל־F: שכל תלות של F נובעת מ־<code class="xp">F<sub>c</sub></code>, ולהפך.</p></div>
 
@@ -133,7 +157,7 @@ if no scheme in result contains a candidate key of R
 <tr><td><strong>2NF</strong> <span class="scopetag">לא נלמד</span></td><td>1NF, וכל תכונה לא־ראשונית תלויה תלות <strong>שלמה</strong> במפתח קביל — לא בחלק ממנו</td><td>—</td><td>—</td></tr>
 <tr><td><strong>3NF</strong></td><td>ההגדרה למעלה</td><td>תמיד אפשר (האלגוריתם)</td><td>תמיד אפשר (האלגוריתם)</td></tr>
 <tr><td><strong>BCNF</strong></td><td>כל אגף שמאל לא־טריוויאלי הוא מפתח־על</td><td>תמיד אפשר (האלגוריתם)</td><td>לא תמיד</td></tr>
-<tr><td><strong>4NF</strong> <span class="scopetag">מחוץ לתחום</span></td><td>כמו BCNF, גם עבור תלויות רב־ערכיות</td><td>תמיד אפשר</td><td>לא תמיד</td></tr>
+<tr><td><strong>4NF</strong> <span class="scopetag">לא נלמד</span></td><td>כמו BCNF, גם עבור תלויות רב־ערכיות</td><td>תמיד אפשר</td><td>לא תמיד</td></tr>
 </table></div>
 <p class="sxnote">תלות שלמה: <code class="xp">α→β</code> שלמה אם הורדת כל תכונה מ־α שוברת אותה. תבנית שכל המפתחות הקבילים שלה בני תכונה אחת היא תמיד ב־2NF.</p>
 <div class="lec scope"><div class="lech"><span class="lect">היקף</span>מה לומדים ומה לא</div><p>בקורס לומדים רק BCNF ו־3NF. הצורות החלשות יותר (1NF, 2NF) — ״אין שום סיבה להסתפק בהן״: תמיד אפשר לקבל 3NF שמשמר מידע ותלויות, אז אין סיבה לקבל יותר כפילות מזה. הצורות החזקות (כמו 4NF) דורשות אילוץ שלמות נוסף (תלויות רב־ערכיות) — ״התועלת מצומצמת, ברוב הקורסים לא מלמדים את זה״. כל מה שנאמר כאן נכון בעולם של תלויות פונקציונליות בלבד.</p></div>
@@ -142,7 +166,7 @@ if no scheme in result contains a candidate key of R
 
 <section id="mvd">
 <h2>תלויות רב־ערכיות ו־4NF</h2>
-<div class="lec scope"><div class="lech"><span class="lect">היקף החומר</span>לא נלמד בהרצאה (נכון ל־7/12)</div><p>המרצה: בקורס לומדים רק BCNF ו־3NF (3NF נלמדה ב־7/12). 4NF ותלויות רב־ערכיות ״מחוץ לתחום״, וגם 1NF ו־2NF ״לא נלמד״. הפרק נשאר כאן למקרה שהנושא מופיע בתרגיל 6 — כדאי לבדוק בדף התרגיל.</p></div>
+<div class="lec scope"><div class="lech"><span class="lect">היקף החומר</span>לא נלמד בקורס</div><p>המרצה (14/12): 4NF ותלויות רב־ערכיות <b>לא נלמדים</b> — ״נושא קשה תיאורטית, והתרומה שלו לדעתי לא כזאת גדולה״; הזמן יוקדש לנושאים אחרים. גם 1NF ו־2NF לא נלמדו. החומר נשאר כאן רק כרקע — לשאלה 9 בתרגיל 6.</p></div>
 <p>לפעמים אין שום תלות פונקציונלית, ובכל זאת יש כפילות. בדוגמה מהמצגת, ללקוח יכולות להיות כמה הלוואות וכמה כתובות, והן בלתי תלויות זו בזו:</p>
 <p class="mathline"><code class="xp">BC = (loan-number, customer-name, street, customer-city)</code></p>
 <p class="mathline"><code class="xp">customer-name →→ street, customer-city</code></p>
