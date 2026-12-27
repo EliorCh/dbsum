@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>עץ B+ · מערכות בסיסי נתונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css?v=714c155c">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link rel="stylesheet" href="layout.css?v=12b1aaf6">
+<script src="layout.js?v=58f49809"></script>
+<style id="learn-template">:root{--defc:var(--rel)}
+.box.def{border-inline-start-color:var(--rel)}
+.box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--att)}
+.box.summary h4::before{content:"📌 "}
+.sumsec .sumwhole{margin-top:0}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="pg-indexing chapter">
+<div class="layout">
+<nav class="side" aria-label="תוכן"><div class="brand">מערכות בסיסי נתונים</div><ol class="pages chaptree"><li class="home"><a href="index.html">דף הבית — כל הפרקים</a></li><li class="chap"><details><summary><span class="cn">1</span><span class="ct">מודל ER</span></summary><div class="tree"><a class="leaf guide" href="er.html">המדריך</a><ol class="secs "><li><a href="er.html#sum">סיכום הפרק</a></li><li><a href="er.html#notation">סימונים ומושגים</a></li><li><a href="er.html#method">שיטת 7 הצעדים</a></li><li><a href="er.html#lec-er">דגשים מההרצאות</a></li><li><a href="er.html#traps">מלכודות נפוצות</a></li></ol><a class="leaf ex" href="er-ex.html">✎ תרגיל 1 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="er-ex.html#toys">פתרון: חנות צעצועים</a></li><li><a href="er-ex.html#family">פתרון: הורות ומגדר</a></li><li><a href="er-ex.html#weak">פתרון: ישות חלשה</a></li><li><a href="er-ex.html#clinic">פתרון: מרפאה</a></li><li><a href="er-ex.html#practice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">2</span><span class="ct">מודל היחסים</span></summary><div class="tree"><a class="leaf guide" href="relational.html">המדריך</a><ol class="secs "><li><a href="drc.html#sum">סיכום הפרק</a></li><li><a href="relational.html#rel-intro">מושגים ונתוני הבנק</a></li><li><a href="relational.html#er2rel">מ־ER לטבלאות</a></li><li><a href="algebra.html#ops">תשעת האופרטורים</a></li><li><a href="algebra.html#qmethod">שיטת כתיבת שאילתה</a></li><li><a href="ra-worked.html#w-join">פתרון: שרשרת צירופים</a></li><li><a href="ra-worked.html#w-rename">פתרון: כינוי</a></li><li><a href="ra-worked.html#w-max">פתרון: הערך המרבי</a></li><li><a href="ra-worked.html#w-div">פתרון: חילוק</a></li><li><a href="drc.html#drc">תחשיב יחסים</a></li><li><a href="drc.html#lec-ra">דגשים מההרצאות</a></li><li><a href="drc.html#ratraps">מלכודות באלגברה</a></li></ol><a class="leaf ex" href="relational-ex.html">✎ תרגיל 2 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="relational-ex.html#rapractice">תרגול עם רמזים</a></li><li><a href="relational-ex.html#ex2">תרגיל 2: רמזים</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">3</span><span class="ct">SQL</span></summary><div class="tree"><a class="leaf guide" href="sql.html">המדריך</a><ol class="secs "><li><a href="sql-tips.html#sum">סיכום הפרק</a></li><li><a href="sql.html#sql-data">נתוני הבנק</a></li><li><a href="sql.html#sql-order">סדר הביצוע</a></li><li><a href="sql.html#sql-basic">שאילתות בסיסיות</a></li><li><a href="sql.html#sql-sets">פעולות קבוצה</a></li><li><a href="sql.html#sql-sub">תתי־שאילתות</a></li><li><a href="sql.html#sql-join">צירופים</a></li><li><a href="sql-agg.html#sql-agg">הקבצה</a></li><li><a href="sql-agg.html#sql-sort">מיון</a></li><li><a href="sql-agg.html#sql-dml">עדכונים</a></li><li><a href="sql-agg.html#sql-views">תצפיות</a></li><li><a href="sql-agg.html#sql-ddl">טבלאות ואילוצים</a></li><li><a href="sql-tips.html#ra2sql">מילון אלגברה ← SQL</a></li><li><a href="sql-tips.html#lec-sql">דגשים מההרצאות</a></li><li><a href="sql-tips.html#sql-traps">מלכודות ב־SQL</a></li><li><a href="sql-tips.html#sql-play">ארגז חול</a></li></ol><a class="leaf ex" href="sql-ex.html">✎ תרגיל 3 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex.html#ex3">תרגיל 3: בדיקת הפתרון</a></li></ol><a class="leaf ex" href="sql-ex4.html">✎ תרגיל 4 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex4.html#ex4">תרגיל 4: SQL מעשי</a></li><li><a href="sql-ex4.html#sql-practice">תרגול עם בדיקה</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">4</span><span class="ct">תלויות פונקציונליות</span></summary><div class="tree"><a class="leaf guide" href="fd.html">המדריך</a><ol class="secs "><li><a href="canon.html#sum">סיכום הפרק</a></li><li><a href="fd.html#fd-def">ההגדרה</a></li><li><a href="fd.html#fd-lecture">הדוגמה של ההרצאה</a></li><li><a href="closure.html#armstrong">כללי ארמסטרונג</a></li><li><a href="closure.html#closure">סגור α⁺</a></li><li><a href="closure.html#keys">מפתח קביל</a></li><li><a href="closure.html#equiv">שקילות</a></li><li><a href="canon.html#canon">כיסוי קנוני</a></li><li><a href="canon.html#fdmethod">שיטת פתרון</a></li><li><a href="canon.html#lec-fd">דגשים מההרצאות</a></li><li><a href="canon.html#fdtraps">מלכודות</a></li><li><a href="canon.html#fdtool">מחשבון תלויות</a></li></ol><a class="leaf ex" href="fd-ex.html">✎ תרגיל 5 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="fd-ex.html#ex5">תרגיל 5</a></li><li><a href="fd-ex.html#fdpractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">5</span><span class="ct">תיכון ונרמול</span></summary><div class="tree"><a class="leaf guide" href="norm.html">המדריך</a><ol class="secs "><li><a href="nf.html#sum">סיכום הפרק</a></li><li><a href="norm.html#why">כפילות ואנומליות</a></li><li><a href="norm.html#lossless">פירוק משמר מידע</a></li><li><a href="norm.html#preserve">שימור תלויות</a></li><li><a href="nf.html#bcnf">BCNF</a></li><li><a href="nf.html#nf3">3NF ו־2NF</a></li><li><a href="nf.html#mvd">רב־ערכיות ו־4NF</a></li><li><a href="nf.html#nmethod">שיטת פתרון</a></li><li><a href="nf.html#ntraps">מלכודות</a></li><li><a href="nf.html#ntool">מחשבון פירוק</a></li></ol><a class="leaf ex" href="norm-ex.html">✎ תרגיל 6 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="norm-ex.html#ex6">תרגיל 6</a></li><li><a href="norm-ex.html#npractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap cur"><details open><summary><span class="cn">6</span><span class="ct">אינדקסים ו־hashing</span></summary><div class="tree"><a class="leaf guide here" href="indexing.html">המדריך</a><ol class="local "><li><a href="hashing.html#sum">סיכום הפרק</a></li><li><a href="indexing.html#storage">אחסון ובלוקים</a></li><li><a href="indexing.html#ordered">אינדקסים מסודרים</a></li><li><a href="#bplus">עץ B+</a></li><li class="sub"><a href="#bpplay">נסה בעצמך: B+</a></li><li class="sub"><a href="#nsize">חישוב n</a></li><li><a href="hashing.html#hashing">Hashing</a></li><li><a href="hashing.html#bitmap">Bitmap</a></li><li><a href="hashing.html#itraps">מלכודות</a></li></ol><a class="leaf ex" href="indexing-ex.html">✎ תרגיל 7 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="indexing-ex.html#ex7">תרגיל 7</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">7</span><span class="ct">בקרת בו־זמניות</span></summary><div class="tree"><a class="leaf guide" href="cc.html">המדריך</a><ol class="secs "><li><a href="cc.html#sum">סיכום הפרק</a></li><li><a href="cc.html#txn">טרנזקציה</a></li><li><a href="cc.html#schedules">תזמונים</a></li><li><a href="cc.html#conflict">Conflict serializability</a></li><li><a href="cc.html#view">View serializability</a></li><li><a href="cc.html#locks">נעילות ו־2PL</a></li><li><a href="cc.html#ts">חותמות זמן</a></li><li><a href="cc.html#ccmethod">שיטת פתרון</a></li><li><a href="cc.html#cctraps">מלכודות</a></li><li><a href="cc.html#cctool">מנתח תזמונים</a></li></ol><a class="leaf ex" href="cc-ex.html">✎ תרגיל 8 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="cc-ex.html#ex8">תרגיל 8</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">+</span><span class="ct">מטלות תרגול נוספות</span></summary><div class="tree"><a class="leaf ex" href="practice.html">✎ כל המטלות</a><ol class="secs exsecs"><li><a href="practice.html#m1">מטלה 1 — מודל ER</a></li><li><a href="practice.html#m2">מטלה 2 — מודל היחסים</a></li><li><a href="practice.html#m3">מטלה 3 — SQL</a></li></ol></div></details></li></ol></nav>
+<main>
+<header class="chap"><a class="chapnav prev" href="norm.html"><span>פרק קודם</span> תיכון ונרמול</a><div class="chapmid"><div class="chapnum">פרק 6 · אינדקסים ו־<bdi dir="ltr">hashing</bdi> · חלק 2 מתוך 3</div><div class="chaptitle">עץ <bdi dir="ltr">B+</bdi></div><nav class="seg2" aria-label="מדריך או תרגיל"><a href="indexing.html" aria-current="page"><b>המדריך</b> <small>הסבר, שיטה ודוגמאות</small></a><a href="indexing-ex.html"><b>תרגיל 7</b> <small>השאלות והפתרונות</small></a></nav></div><a class="chapnav next" href="cc.html"><span>פרק הבא</span> בקרת בו־זמניות</a></header>
+<div class="wrap">
+<section class="hero" id="top">
+  <h1>עץ <bdi dir="ltr">B+</bdi></h1>
+  <p class="lede">אינדקס על אינדקס: עץ מאוזן שמגיע לכל ערך ב־3–4 קריאות גם בקובץ ענק. בעמוד הזה: המבנה, חיפוש, הכנסה ומחיקה צעד אחר צעד, ואיך בוחרים את גודל הצומת.</p>
+</section>
+<div class="box rule def"><h4>הגדרות</h4><dl class="defs">
+<dt><bdi dir="ltr">B+</bdi></dt><dd>עץ מאוזן שכל העלים שלו באותה רמה. חיפוש עולה מספר בלוקים שווה למספר הרמות, ומתאים גם לטווח.</dd>
+<dt><bdi dir="ltr">n</bdi></dt><dd>מספר המצביעים המרבי בצומת. מספר הערכים המרבי הוא <code class="xp">n − 1</code>.</dd>
+<dt>פיצול</dt><dd>מה שקורה כשמכניסים לצומת מלא: הוא הופך לשניים, וערך אחד מגיע להורה.</dd>
+<dt>איחוד וחלוקה מחדש</dt><dd>שתי הדרכים לתקן צומת שנשארו בו מעט מדי מצביעים אחרי מחיקה.</dd>
+</dl><p style="margin:12px 0 0"><bdi dir="ltr">n</bdi> כך שצומת ייכנס בבלוק אחד:</p><span class="fline mathl">n · P + (n − 1) · K ≤ B</span></div>
+
+<section id="bplus">
+<h2>המבנה, והחיפוש</h2>
+<p>אינדקס סדרתי מאט ככל שהקובץ גדל. עץ B+ נשאר מאוזן — כל המסלולים מהשורש לעלה באותו אורך — ולכן חיפוש עולה מספר בלוקים שווה לגובה העץ.</p>
+<div class="box rule"><h4>מבנה צומת</h4><p class="mathline"><code class="xp">P1  K1  P2  K2  …  P(n−1)  K(n−1)  Pn</code></p>
+<p>n מצביעים ו־n−1 ערכים, ממוינים: <code class="xp">K1 &lt; K2 &lt; … &lt; K(n−1)</code>. בצומת פנימי, המצביע <code class="xp">Pj</code> מוביל לתת־עץ שבו הערכים בין <code class="xp">K(j−1)</code> (כולל) ל־<code class="xp">Kj</code> (לא כולל). בעלה, המצביעים מובילים לרשומות, ו־<code class="xp">Pn</code> מצביע לעלה הבא.</p></div>
+<div class="tbl"><table>
+<tr><th>כלל</th><th>n=4</th><th>n=6</th></tr>
+<tr><td>שורש שאינו עלה: לפחות 2 בנים</td><td>2–4 מצביעים</td><td>2–6 מצביעים</td></tr>
+<tr><td>צומת פנימי: בין <code class="xp">⌈n/2⌉</code> ל־n מצביעים</td><td>2–4 מצביעים (1–3 ערכים)</td><td>3–6 מצביעים (2–5 ערכים)</td></tr>
+<tr><td>עלה: בין <code class="xp">⌈(n−1)/2⌉</code> ל־n−1 ערכים</td><td>2–3 ערכים</td><td>3–5 ערכים</td></tr>
+<tr><td>כל העלים באותה רמה, ומקושרים לפי סדר</td><td colspan="2">חיפוש טווח: מוצאים את העלה הראשון והולכים ימינה</td></tr>
+</table></div>
+<div class="tbl"><table>
+<tr><th>פעולה</th><th>מה קורה</th></tr>
+<tr><td><strong>הכנסה לעלה עם מקום</strong></td><td>נכנס במקום הממוין. סוף.</td></tr>
+<tr><td><strong>הכנסה לעלה מלא</strong></td><td>n ערכים: <code class="xp">⌈n/2⌉</code> הראשונים נשארים, השאר לעלה חדש. <strong>הערך הראשון של העלה החדש מועתק</strong> להורה (ונשאר בעלה).</td></tr>
+<tr><td><strong>פיצול צומת פנימי</strong></td><td>n+1 מצביעים: <code class="xp">⌈(n+1)/2⌉</code> הראשונים נשארים. הערך שביניהם <strong>עולה</strong> להורה (ולא נשאר בצומת). אם אין הורה — שורש חדש, והעץ גדל ברמה.</td></tr>
+<tr><td><strong>מחיקה</strong></td><td>אם נשארו מעט מדי ערכים: מנסים לאחד עם שכן (coalesce) — אם יחד הם נכנסים בצומת אחד. אחרת — חלוקה מחדש (redistribution): לוקחים ערך מהשכן ומעדכנים את ערך ההפרדה בהורה. איחוד מוחק ערך מההורה, ויכול להתגלגל למעלה. שורש עם בן אחד — נמחק, והעץ מתנמך.</td></tr>
+</table></div>
+<p class="sxnote">בשכן: הבדיקה כאן מתחילה בשכן השמאלי (אם יש), כמו באלגוריתם של Silberschatz. בחירה בשכן הימני היא גם חוקית, ועשויה לתת עץ אחר.</p>
+<p>צמתים פנימיים (כולל השורש) רק מנתבים: הם אומרים לאיזה תת־עץ ללכת. העלים ממלאים את התפקיד של האינדקס הצפוף — מהם יוצאים המצביעים לקובץ. בניגוד לעצים במבני נתונים, הנתונים עצמם לא יושבים בעלים — הם בקובץ בדיסק, והעלה מחזיק רק מצביע.</p>
+<h3 id="bplookup">חיפוש בעץ: בלוק אחד בכל רמה</h3>
+<div class="ex gstep" data-gen="i-lookup"><div class="q"><b>דוגמה</b>חיפוש Merkazi בעץ B+ עם n=3 על שמות הסניפים.</div></div>
+<p>מספר הקריאות שווה למספר הרמות בעץ, ועוד קריאה לקובץ. לכן השאלה הבאה היא איך לבחור n כך שיהיו מעט רמות — <a href="#nchoose">ראו למטה</a>.</p>
+</section>
+
+<section id="bpbuild">
+<h2>בנייה ומחיקה, צעד אחר צעד</h2>
+<p>עץ עם n=3. מכניסים שבע רשומות לפי הסדר A, E, M, D, N, P, T, ואחר כך מוחקים את N ואת E. בדרך קורים כל המקרים: פיצול עלה, פיצול צומת פנימי, שורש חדש, מחיקה פשוטה, איחוד, ועץ שמתנמך.</p>
+<div class="ex gstep" data-gen="i-blec"><div class="q"><b>דוגמה</b>הכנסה של A, E, M, D, N, P, T לעץ ריק עם n=3, ואז מחיקה של N ושל E.</div></div>
+<div class="box rule"><h4>מה כותבים בצומת פנימי?</h4><p>ליד כל מצביע (חוץ מהראשון) כותבים את <b>הערך הקטן ביותר בתת־העץ שהוא מצביע אליו</b>. הערך הזה תמיד יושב בעלה, גם אם העלה נמצא כמה רמות למטה.</p>
+<p>לכן פיצול של עלה ופיצול של צומת פנימי נראים שונה: בעלה הערך <b>מועתק</b> למעלה, כי הוא צריך להישאר ליד המצביע לרשומה. בצומת פנימי הוא <b>עולה</b>, כי ברמה שלו כבר אין לו מה להפריד.</p></div>
+</section>
+
+<section id="bpdel">
+<h2>אחרי מחיקה: לאחד או לקחת מהשכן?</h2>
+<p>אם אחרי מחיקה הצומת עדיין מעל המינימום — סיימנו. אם לא, חסר לו בדיוק מצביע אחד, ותמיד אפשר לתקן באחת משתי דרכים:</p>
+<div class="tbl"><table>
+<tr><th>מצב השכן</th><th>מה עושים</th><th>מה קורה להורה</th></tr>
+<tr><td>השכן בדיוק במינימום</td><td><b>איחוד</b> (coalesce): שני הצמתים נכנסים בצומת אחד</td><td>מאבד מצביע וערך. אם הוא ירד מתחת למינימום — ממשיכים אצלו</td></tr>
+<tr><td>השכן מעל המינימום</td><td><b>חלוקה מחדש</b> (redistribution): השכן נותן מצביע אחד</td><td>רק ערך ההפרדה מתעדכן. סיימנו</td></tr>
+</table></div>
+<p>למה תמיד לפחות אחת מהן אפשרית? בעלה המינימום הוא <code class="xp">m = ⌈(n − 1)/2⌉</code> ערכים, ונשארו בו <code class="xp">m − 1</code>. אם השכן במינימום, יחד יש:</p>
+<p class="mathline"><code class="xp">(m − 1) + m = 2m − 1 ≤ n − 1</code></p>
+<p>וזה נכנס בעלה אחד. אם השכן מעל המינימום, אחרי שהוא נותן ערך אחד הוא עדיין חוקי. החישוב בצומת פנימי זהה, עם <code class="xp">m = ⌈n/2⌉</code> מצביעים:</p>
+<p class="mathline"><code class="xp">(m − 1) + m = 2m − 1 ≤ n</code></p>
+<p>התהליך נעצר כשמגיעים לצומת חוקי, או כשהשורש נשאר עם בן אחד — ואז הוא נמחק והעץ מתנמך ברמה.</p>
+<div class="box tip"><h4>למה לפצל אם יש מקום אצל השכן?</h4><p>בהכנסת D לעלה <bdi dir="ltr">[A E]</bdi> היה אפשר להעביר את E לעלה הימני, שבו היה רק M, ולא לפצל. האלגוריתם שלמדנו לא עושה את זה.</p><p>יש אלגוריתמים שכן מעבירים לשכנים. הם נותנים עץ צפוף יותר, ולפעמים חוסכים רמה. המחיר: עדכונים מורכבים יותר, כי צריך לתקן גם ערכי הפרדה בצמתים שמעל. בתרגילים ובמבחן עובדים לפי האלגוריתם הפשוט: אין מקום — מפצלים.</p></div>
+</section>
+
+<section id="bprange">
+<h2>למה העלים מקושרים? חיפוש טווח</h2>
+<div class="ex gstep" data-gen="i-brange"><div class="q"><b>דוגמה</b>כל הסניפים בין Darom ל־Merkazi, בעץ עם n=3.</div></div>
+<p>לאן מצביעים המצביעים שבעלים:</p>
+<ul><li><b>אינדקס ראשי:</b> לבלוק הראשון בקובץ שבו מופיע הערך. הקובץ ממוין, ולכן קריאת הטווח היא קריאה רציפה — המקרה הטוב ביותר.</li>
+<li><b>אינדקס משני:</b> לדלי של מצביעים, אחד לכל רשומה עם הערך. הבלוקים בקובץ מפוזרים, אבל עדיין קוראים רק את מה שצריך.</li></ul>
+<h3>סדר ההכנסה משנה את העץ</h3>
+<p>שמות הסניפים, n=3. הכנסה בסדר עולה נותנת עץ בגובה 2. במצגת מופיע עץ בגובה 3 עם אותם ערכים — גם הוא חוקי. אותם ערכים יכולים לתת עצים שונים, לפי סדר ההכנסה.</p>
+<div class="ex gstep" data-gen="i-bslide"><div class="q"><b>דוגמה</b>הכנסה של Aviv, Darom, Eilat, Merkazi, Pinkas, Tsafon לעץ ריק עם n=3.</div></div>
+
+</section>
+
+<section id="bpplay">
+<h2>נסה בעצמך</h2>
+<p>הזן ערכים להכנסה (מספר) ולמחיקה (מספר עם מינוס לפניו), ועבור על הפעולות אחת אחת.</p>
+<div class="bpbox" id="bpPlay">
+<div class="bpin"><label>n = <select><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><input dir="ltr" value="2 3 5 7 11 17 19 23 31 9 10 8 -23 -19" spellcheck="false" aria-label="פעולות"><button class="btn runBtn" type="button">בנה</button></div>
+<div class="bpfig"></div><div class="bpmsg"></div>
+<div class="bpnav"><button class="btn ghost prevBtn" type="button">הקודם</button><span class="prog"></span><button class="btn nextBtn" type="button">הפעולה הבאה</button><button class="btn ghost allBtn" type="button">לסוף</button></div></div>
+
+</section>
+
+<section id="nchoose">
+<h2>איך בוחרים את n?</h2>
+<p>המטרה: לקרוא כמה שפחות <b>בלוקים</b> בכל חיפוש. נסמן ב־N את מספר ערכי מפתח החיפוש באינדקס. מספר הרמות הוא בערך בין שני המספרים האלה — הראשון כשכל הצמתים מלאים, והשני כשכולם מלאים רק למחצה:</p>
+<p class="mathline"><code class="xp">⌈ log<sub>n</sub> N ⌉ ≤ levels ≤ ⌈ log<sub>⌈n/2⌉</sub> N ⌉</code></p>
+<p>N נקבע לפי הנתונים. על n אפשר להחליט, וככל שהוא גדול יותר — יש פחות רמות. למשל עבור <code class="xp">N = 1,000,000</code>:</p>
+<div class="tbl"><table>
+<tr><th>n</th><th>כל הצמתים מלאים</th><th>מלאים למחצה</th></tr>
+<tr><td>3</td><td><bdi dir="ltr">⌈12.6⌉ = 13</bdi> רמות</td><td><bdi dir="ltr">⌈19.9⌉ = 20</bdi> רמות</td></tr>
+<tr><td>10</td><td><bdi dir="ltr">6</bdi> רמות</td><td><bdi dir="ltr">⌈8.6⌉ = 9</bdi> רמות</td></tr>
+<tr><td>205</td><td><bdi dir="ltr">⌈2.6⌉ = 3</bdi> רמות</td><td><bdi dir="ltr">⌈2.98⌉ = 3</bdi> רמות</td></tr>
+</table></div>
+<p>אז למה לא לבחור n ענק? עוברים על האפשרויות:</p>
+<div class="tbl"><table>
+<tr><th>הצעה</th><th>מה הבעיה</th></tr>
+<tr><td>n קטן מאוד</td><td>הרבה רמות, וכל רמה היא קריאה מהדיסק</td></tr>
+<tr><td><bdi dir="ltr">n = N</bdi></td><td>רמה אחת בלבד, אבל הצומת הזה תופס אלפי בלוקים. חזרנו לקרוא אינדקס רגיל מתחילתו</td></tr>
+<tr><td>n שתלוי ב־N, למשל <bdi dir="ltr">log N</bdi> או <bdi dir="ltr">√N</bdi></td><td>הקובץ גדל, N גדל, ואז n משתנה — וצריך לבנות את <b>כל העץ מחדש</b>. מאבדים את היתרון של העץ: עדכון שנוגע רק במסלול אחד</td></tr>
+<tr><td><b>n קבוע, הגדול ביותר שנכנס בבלוק אחד</b></td><td><b>הבחירה הנכונה.</b> כל צומת עולה קריאה אחת, ומספר הרמות הכי קטן שאפשר במחיר הזה</td></tr>
+</table></div>
+<h3 id="nsize">כמה מצביעים בצומת? חישוב n</h3>
+<p>המטרה: שכל צומת ייכנס בדף אחד. צומת מכיל n מצביעים ו־n−1 מפתחות:</p>
+<p class="mathline"><code class="xp">n · (pointer size) + (n − 1) · (key size) ≤ block size</code></p>
+<p>הדוגמה מהמצגת: מפתח 16 בתים, מצביע 4, דף 4096 — <code class="xp">4n + 16(n−1) ≤ 4096</code>, כלומר <code class="xp">n ≤ 205.6</code>, ו־<code class="xp">n = 205</code>.</p>
+<div class="calc" id="nCalc7"><div class="calcin"><label>מפתח (בתים) <input name="k" type="number" value="16" dir="ltr" class="narrow"></label><label>מצביע <input name="p" type="number" value="4" dir="ltr" class="narrow"></label><label>בלוק <input name="b" type="number" value="4096" dir="ltr" class="narrow"></label></div><div class="calcout"></div></div>
+<h4>כמה ערכים אפשר לאנדקס עם n=205?</h4>
+<p>בכל רמה פנימית מתפצלים ל־205, ובכל עלה יש עד 204 ערכים:</p>
+<div class="tbl"><table>
+<tr><th>רמות</th><th>מספר הערכים המרבי</th></tr>
+<tr><td>1</td><td><bdi dir="ltr">204</bdi></td></tr>
+<tr><td>2</td><td><bdi dir="ltr">205 · 204 = 41,820</bdi></td></tr>
+<tr><td>3</td><td><bdi dir="ltr">205² · 204 = 8,573,100</bdi></td></tr>
+<tr><td>4</td><td><bdi dir="ltr">205³ · 204 = 1,757,485,500</bdi></td></tr>
+</table></div>
+<p>לכן גם לקבצים ענקיים נדיר לראות עץ B+ עם יותר מ־4–5 רמות. ככל ששדה החיפוש קצר יותר, n גדול יותר והאינדקס יעיל יותר.</p>
+<div class="box tip"><h4>בלוקים מול זמן</h4><p>הבחירה הזו ממזערת את מספר הבלוקים, וזה לא בדיוק אותו דבר כמו זמן. קריאה של שניים או שלושה בלוקים <b>רצופים</b> אורכת כמעט כמו קריאה של אחד, ולכן אם מודדים זמן אמיתי ייתכן שעדיף צומת שתופס כמה בלוקים רצופים.</p></div>
+</section>
+
+<div class="pager"><a class="prev" href="indexing.html"><span>הקודם</span>6.1 · אחסון ואינדקסים מסודרים</a><a class="next" href="hashing.html"><span>הבא</span>6.3 · <bdi dir="ltr">hashing</bdi> ומפת סיביות</a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=d8481ef6"></script>
+<script src="gstep.js?v=c455cb0c"></script><script src="bpt.js?v=2b0d0f75"></script><script src="ehash.js?v=3d52d3be"></script><script src="idxpage.js?v=761aa868"></script>
+</body>
+</html>

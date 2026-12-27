@@ -253,7 +253,7 @@ table.rt td.empty{text-align:center;color:var(--muted);font-style:italic}
 .opcard p{margin:.2em 0;font-size:.93rem}
 .ophead{display:flex;align-items:center;gap:10px}
 .ophead>div{flex:1;display:flex;flex-direction:column;line-height:1.2}
-.open{font-size:.8rem;color:var(--muted);direction:ltr;text-align:right}
+.open:not(.mta-menu-item){font-size:.8rem;color:var(--muted);direction:ltr;text-align:right}
 .opsym{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:2rem;width:46px;height:46px;border-radius:10px;background:var(--ent-bg);color:var(--ent);display:grid;place-items:center;flex:none}
 .opcond{color:var(--muted)}
 .opnote{font-size:.82rem!important;color:var(--muted)}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hashing ומפת סיביות · מערכות בסיסי נתונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css?v=714c155c">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="db" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link rel="stylesheet" href="layout.css?v=12b1aaf6">
+<script src="layout.js?v=58f49809"></script>
+<style id="learn-template">:root{--defc:var(--rel)}
+.box.def{border-inline-start-color:var(--rel)}
+.box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--att)}
+.box.summary h4::before{content:"📌 "}
+.sumsec .sumwhole{margin-top:0}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="pg-indexing chapter">
+<div class="layout">
+<nav class="side" aria-label="תוכן"><div class="brand">מערכות בסיסי נתונים</div><ol class="pages chaptree"><li class="home"><a href="index.html">דף הבית — כל הפרקים</a></li><li class="chap"><details><summary><span class="cn">1</span><span class="ct">מודל ER</span></summary><div class="tree"><a class="leaf guide" href="er.html">המדריך</a><ol class="secs "><li><a href="er.html#sum">סיכום הפרק</a></li><li><a href="er.html#notation">סימונים ומושגים</a></li><li><a href="er.html#method">שיטת 7 הצעדים</a></li><li><a href="er.html#lec-er">דגשים מההרצאות</a></li><li><a href="er.html#traps">מלכודות נפוצות</a></li></ol><a class="leaf ex" href="er-ex.html">✎ תרגיל 1 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="er-ex.html#toys">פתרון: חנות צעצועים</a></li><li><a href="er-ex.html#family">פתרון: הורות ומגדר</a></li><li><a href="er-ex.html#weak">פתרון: ישות חלשה</a></li><li><a href="er-ex.html#clinic">פתרון: מרפאה</a></li><li><a href="er-ex.html#practice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">2</span><span class="ct">מודל היחסים</span></summary><div class="tree"><a class="leaf guide" href="relational.html">המדריך</a><ol class="secs "><li><a href="drc.html#sum">סיכום הפרק</a></li><li><a href="relational.html#rel-intro">מושגים ונתוני הבנק</a></li><li><a href="relational.html#er2rel">מ־ER לטבלאות</a></li><li><a href="algebra.html#ops">תשעת האופרטורים</a></li><li><a href="algebra.html#qmethod">שיטת כתיבת שאילתה</a></li><li><a href="ra-worked.html#w-join">פתרון: שרשרת צירופים</a></li><li><a href="ra-worked.html#w-rename">פתרון: כינוי</a></li><li><a href="ra-worked.html#w-max">פתרון: הערך המרבי</a></li><li><a href="ra-worked.html#w-div">פתרון: חילוק</a></li><li><a href="drc.html#drc">תחשיב יחסים</a></li><li><a href="drc.html#lec-ra">דגשים מההרצאות</a></li><li><a href="drc.html#ratraps">מלכודות באלגברה</a></li></ol><a class="leaf ex" href="relational-ex.html">✎ תרגיל 2 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="relational-ex.html#rapractice">תרגול עם רמזים</a></li><li><a href="relational-ex.html#ex2">תרגיל 2: רמזים</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">3</span><span class="ct">SQL</span></summary><div class="tree"><a class="leaf guide" href="sql.html">המדריך</a><ol class="secs "><li><a href="sql-tips.html#sum">סיכום הפרק</a></li><li><a href="sql.html#sql-data">נתוני הבנק</a></li><li><a href="sql.html#sql-order">סדר הביצוע</a></li><li><a href="sql.html#sql-basic">שאילתות בסיסיות</a></li><li><a href="sql.html#sql-sets">פעולות קבוצה</a></li><li><a href="sql.html#sql-sub">תתי־שאילתות</a></li><li><a href="sql.html#sql-join">צירופים</a></li><li><a href="sql-agg.html#sql-agg">הקבצה</a></li><li><a href="sql-agg.html#sql-sort">מיון</a></li><li><a href="sql-agg.html#sql-dml">עדכונים</a></li><li><a href="sql-agg.html#sql-views">תצפיות</a></li><li><a href="sql-agg.html#sql-ddl">טבלאות ואילוצים</a></li><li><a href="sql-tips.html#ra2sql">מילון אלגברה ← SQL</a></li><li><a href="sql-tips.html#lec-sql">דגשים מההרצאות</a></li><li><a href="sql-tips.html#sql-traps">מלכודות ב־SQL</a></li><li><a href="sql-tips.html#sql-play">ארגז חול</a></li></ol><a class="leaf ex" href="sql-ex.html">✎ תרגיל 3 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex.html#ex3">תרגיל 3: בדיקת הפתרון</a></li></ol><a class="leaf ex" href="sql-ex4.html">✎ תרגיל 4 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="sql-ex4.html#ex4">תרגיל 4: SQL מעשי</a></li><li><a href="sql-ex4.html#sql-practice">תרגול עם בדיקה</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">4</span><span class="ct">תלויות פונקציונליות</span></summary><div class="tree"><a class="leaf guide" href="fd.html">המדריך</a><ol class="secs "><li><a href="canon.html#sum">סיכום הפרק</a></li><li><a href="fd.html#fd-def">ההגדרה</a></li><li><a href="fd.html#fd-lecture">הדוגמה של ההרצאה</a></li><li><a href="closure.html#armstrong">כללי ארמסטרונג</a></li><li><a href="closure.html#closure">סגור α⁺</a></li><li><a href="closure.html#keys">מפתח קביל</a></li><li><a href="closure.html#equiv">שקילות</a></li><li><a href="canon.html#canon">כיסוי קנוני</a></li><li><a href="canon.html#fdmethod">שיטת פתרון</a></li><li><a href="canon.html#lec-fd">דגשים מההרצאות</a></li><li><a href="canon.html#fdtraps">מלכודות</a></li><li><a href="canon.html#fdtool">מחשבון תלויות</a></li></ol><a class="leaf ex" href="fd-ex.html">✎ תרגיל 5 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="fd-ex.html#ex5">תרגיל 5</a></li><li><a href="fd-ex.html#fdpractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">5</span><span class="ct">תיכון ונרמול</span></summary><div class="tree"><a class="leaf guide" href="norm.html">המדריך</a><ol class="secs "><li><a href="nf.html#sum">סיכום הפרק</a></li><li><a href="norm.html#why">כפילות ואנומליות</a></li><li><a href="norm.html#lossless">פירוק משמר מידע</a></li><li><a href="norm.html#preserve">שימור תלויות</a></li><li><a href="nf.html#bcnf">BCNF</a></li><li><a href="nf.html#nf3">3NF ו־2NF</a></li><li><a href="nf.html#mvd">רב־ערכיות ו־4NF</a></li><li><a href="nf.html#nmethod">שיטת פתרון</a></li><li><a href="nf.html#ntraps">מלכודות</a></li><li><a href="nf.html#ntool">מחשבון פירוק</a></li></ol><a class="leaf ex" href="norm-ex.html">✎ תרגיל 6 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="norm-ex.html#ex6">תרגיל 6</a></li><li><a href="norm-ex.html#npractice">תרגול עצמי</a></li></ol></div></details></li><li class="chap cur"><details open><summary><span class="cn">6</span><span class="ct">אינדקסים ו־hashing</span></summary><div class="tree"><a class="leaf guide here" href="indexing.html">המדריך</a><ol class="local "><li><a href="#sum">סיכום הפרק</a></li><li><a href="indexing.html#storage">אחסון ובלוקים</a></li><li><a href="indexing.html#ordered">אינדקסים מסודרים</a></li><li><a href="bplus.html#bplus">עץ B+</a></li><li class="sub"><a href="bplus.html#bpplay">נסה בעצמך: B+</a></li><li class="sub"><a href="bplus.html#nsize">חישוב n</a></li><li><a href="#hashing">Hashing</a></li><li><a href="#bitmap">Bitmap</a></li><li><a href="#itraps">מלכודות</a></li></ol><a class="leaf ex" href="indexing-ex.html">✎ תרגיל 7 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="indexing-ex.html#ex7">תרגיל 7</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">7</span><span class="ct">בקרת בו־זמניות</span></summary><div class="tree"><a class="leaf guide" href="cc.html">המדריך</a><ol class="secs "><li><a href="cc.html#sum">סיכום הפרק</a></li><li><a href="cc.html#txn">טרנזקציה</a></li><li><a href="cc.html#schedules">תזמונים</a></li><li><a href="cc.html#conflict">Conflict serializability</a></li><li><a href="cc.html#view">View serializability</a></li><li><a href="cc.html#locks">נעילות ו־2PL</a></li><li><a href="cc.html#ts">חותמות זמן</a></li><li><a href="cc.html#ccmethod">שיטת פתרון</a></li><li><a href="cc.html#cctraps">מלכודות</a></li><li><a href="cc.html#cctool">מנתח תזמונים</a></li></ol><a class="leaf ex" href="cc-ex.html">✎ תרגיל 8 — שאלות ופתרונות</a><ol class="secs exsecs"><li><a href="cc-ex.html#ex8">תרגיל 8</a></li></ol></div></details></li><li class="chap"><details><summary><span class="cn">+</span><span class="ct">מטלות תרגול נוספות</span></summary><div class="tree"><a class="leaf ex" href="practice.html">✎ כל המטלות</a><ol class="secs exsecs"><li><a href="practice.html#m1">מטלה 1 — מודל ER</a></li><li><a href="practice.html#m2">מטלה 2 — מודל היחסים</a></li><li><a href="practice.html#m3">מטלה 3 — SQL</a></li></ol></div></details></li></ol></nav>
+<main>
+<header class="chap"><a class="chapnav prev" href="norm.html"><span>פרק קודם</span> תיכון ונרמול</a><div class="chapmid"><div class="chapnum">פרק 6 · אינדקסים ו־<bdi dir="ltr">hashing</bdi> · חלק 3 מתוך 3</div><div class="chaptitle"><bdi dir="ltr">hashing</bdi> ומפת סיביות</div><nav class="seg2" aria-label="מדריך או תרגיל"><a href="indexing.html" aria-current="page"><b>המדריך</b> <small>הסבר, שיטה ודוגמאות</small></a><a href="indexing-ex.html"><b>תרגיל 7</b> <small>השאלות והפתרונות</small></a></nav></div><a class="chapnav next" href="cc.html"><span>פרק הבא</span> בקרת בו־זמניות</a></header>
+<div class="wrap">
+<section class="hero" id="top">
+  <h1><bdi dir="ltr">Hashing</bdi> ומפת סיביות</h1>
+  <p class="lede">שני סוגי אינדקס שלא מבוססים על סדר: פונקציה שמחשבת ישר את המקום של כל ערך, ומפות ביטים לשאילתות עם כמה תנאים. בסוף העמוד: מלכודות וסיכום הפרק.</p>
+</section>
+<div class="box rule def"><h4>הגדרות</h4><dl class="defs">
+<dt><bdi dir="ltr">Hashing</bdi></dt><dd>פונקציה שמחשבת ישירות את הדלי של כל ערך. בדרך כלל גישה אחת.</dd>
+<dt>דלי</dt><dd>רשימה מקושרת של בלוקים. בלוק נוסף בדלי נקרא בלוק גלישה.</dd>
+<dt><bdi dir="ltr">Extendable hashing</bdi></dt><dd>טבלת כתובות עם עומק גלובלי. רק הדלי שהתמלא מתפצל, והטבלה מוכפלת רק כשצריך.</dd>
+<dt>מפת סיביות</dt><dd>לכל ערך של העמודה — וקטור ביטים, ביט לכל רשומה.</dd>
+</dl></div>
+
+<section id="hashing">
+<h2>הרעיון, ו־hashing סטטי</h2>
+<p>פונקציית hash מחשבת ישירות את כתובת הבלוק (הדלי) מתוך ערך השדה. אין עץ ואין חיפוש — בדרך כלל גישה אחת.</p>
+<div class="tbl"><table>
+<tr><th></th><th>hashing סטטי</th><th>hashing דינמי (בר־הרחבה)</th></tr>
+<tr><td>מספר דליים</td><td>קבוע</td><td>גדל ומתכווץ עם הקובץ</td></tr>
+<tr><td>כשהקובץ גדל</td><td>דליי גלישה (overflow), הביצועים יורדים</td><td>מפצלים רק את הדלי שהתמלא</td></tr>
+<tr><td>חיפוש טווח</td><td colspan="2">לא מתאים — ערכים קרובים מתפזרים לדליים שונים. לטווחים: עץ B+</td></tr>
+</table></div>
+<div class="box rule def"><h4>דלי (bucket)</h4><p>יחידת אחסון שיכולה לגדול: רשימה מקושרת של בלוקים. כשבלוק מתמלא, הוא מצביע לבלוק הבא. לכן המינימום שקוראים מדלי הוא בלוק אחד.</p></div>
+<h3 id="hstatic">דוגמה: 5 דליים</h3>
+<div class="ex gstep" data-gen="i-hstat"><div class="q"><b>דוגמה</b>אינדקס hash על branch_name עם 5 דליים: בנייה, חיפוש, ומה קורה כשהקובץ גדל.</div></div>
+<p>תקורת הגישה: קריאה אחת, של הדלי — כל עוד אין גלישות. פונקציה כזו מתאימה רק להדגמה; במערכת אמיתית משתמשים בפונקציות שמפזרות את הערכים באופן אחיד.</p>
+</section>
+
+<section id="ehash">
+<h2>hashing דינמי: extendable hashing</h2>
+<p>הרעיון: הפונקציה מחזירה מספר בינארי ארוך (למשל 32 ביטים), ומשתמשים רק בכמה הביטים הראשונים שלו. כשצריך עוד דליים — מסתכלים על ביט נוסף. הפונקציה עצמה לא משתנה אף פעם.</p>
+<p>בין הפונקציה לדליים יש <b>טבלת כתובות</b>: לכל צירוף של ביטים היא אומרת באיזה דלי לחפש.</p>
+<div class="box rule"><h4>המבנה</h4><ul>
+<li><strong>עומק גלובלי i</strong>: טבלת הכתובות (bucket address table) מכילה <code class="xp">2<sup>i</sup></code> כניסות, לפי i ביטים של ה־hash.</li>
+<li><strong>עומק מקומי <code class="xp">i<sub>j</sub></code></strong> לכל דלי: כמה ביטים באמת מבדילים אותו. <code class="xp">2<sup>i − i<sub>j</sub></sup></code> כניסות מצביעות אליו.</li></ul></div>
+<div class="tbl"><table><tr><th>מכניסים לדלי מלא, ו־</th><th>מה עושים</th></tr>
+<tr><td>העומק המקומי <strong>קטן</strong> מהגלובלי</td><td>מפצלים רק את הדלי: עומק מקומי +1, מחלקים את הערכים לפי הביט החדש, ומעדכנים חצי מהכניסות שהצביעו אליו</td></tr>
+<tr><td>העומק המקומי <strong>שווה</strong> לגלובלי</td><td>קודם מכפילים את הטבלה (i+1, כל כניסה מוכפלת) — ואז מפצלים כמו בשורה הקודמת</td></tr></table></div>
+<p>אחרי פיצול מנסים שוב להכניס. אם כל הערכים עברו לאותו צד — מפצלים שוב.</p>
+<p>הדוגמה מהמצגת: הביטים נלקחים <strong>משמאל</strong> (prefix), דלי מכיל 2 רשומות, ו־8 הביטים הראשונים של ה־hash הם:</p>
+<div class="tbl"><table><tr><th>סניף</th><th>8 הביטים הראשונים</th></tr>
+<tr><td>Aviv</td><td><code class="xp">0010 1101</code></td></tr><tr><td>Darom</td><td><code class="xp">1010 0011</code></td></tr><tr><td>Eilat</td><td><code class="xp">1000 0111</code></td></tr><tr><td>Merkazi</td><td><code class="xp">1111 0001</code></td></tr><tr><td>Pinkas</td><td><code class="xp">1011 0101</code></td></tr><tr><td>Tsafon</td><td><code class="xp">0101 1000</code></td></tr><tr><td>Carmel</td><td><code class="xp">1101 0101</code></td></tr></table></div>
+<div class="ex gstep" data-gen="i-ehslide"><div class="q"><b>דוגמה</b>הכנסת שבעת הסניפים לפי הסדר.</div></div>
+<p>בסוף העומק הגלובלי הוא <code class="xp">i = 3</code>, ובטבלה <code class="xp">2³ = 8</code> כניסות. כמה כניסות מצביעות לכל דלי:</p>
+<div class="tbl"><table>
+<tr><th>דלי</th><th>עומק מקומי</th><th><bdi dir="ltr">2<sup>i − i<sub>j</sub></sup></bdi></th><th>הכניסות</th></tr>
+<tr><td>Aviv, Tsafon</td><td>1</td><td><bdi dir="ltr">2² = 4</bdi></td><td><bdi dir="ltr">000, 001, 010, 011</bdi></td></tr>
+<tr><td>Eilat</td><td>3</td><td><bdi dir="ltr">2⁰ = 1</bdi></td><td><bdi dir="ltr">100</bdi></td></tr>
+<tr><td>Darom, Pinkas</td><td>3</td><td><bdi dir="ltr">2⁰ = 1</bdi></td><td><bdi dir="ltr">101</bdi></td></tr>
+<tr><td>Merkazi, Carmel</td><td>2</td><td><bdi dir="ltr">2¹ = 2</bdi></td><td><bdi dir="ltr">110, 111</bdi></td></tr>
+</table></div>
+<p>בדיקה: <bdi dir="ltr">4 + 1 + 1 + 2 = 8</bdi>, כמספר הכניסות. לדלי הראשון מגיע כל ערך שמתחיל ב־0. הוא נוצר בפיצול הראשון ומאז לא התמלא, ולכן לא נגענו בו — גם כשהטבלה הוכפלה פעמיים.</p>
+<h4>מחיקה</h4>
+<p>מחיקה היא אותו תהליך הפוך. שני דליים שנבדלים רק בביט האחרון שלהם, ויחד נכנסים בדלי אחד — מתאחדים, והעומק המקומי קטן ב־1. אם אחרי זה אין אף דלי שהעומק המקומי שלו שווה לגלובלי, הטבלה מתכווצת לחצי.</p>
+<p>למשל, אם מוחקים כאן את Eilat: הדלי 100 ריק ומתאחד עם הדלי 101. העומק המקומי החדש הוא 2, אין יותר דלי עם עומק 3, והטבלה חוזרת ל־4 כניסות.</p>
+<h3 id="ehcost">כמה עולה חיפוש?</h3>
+<p>שתי קריאות, גם אם הקובץ ענק:</p>
+<ol><li>הבלוק של טבלת הכתובות שבו נמצאת הכניסה המתאימה. גם אם הטבלה גדולה, יודעים בדיוק לאיזה מקום בה לקפוץ, ולכן קוראים ממנה בלוק אחד.</li><li>הדלי עצמו.</li></ol>
+<p>אחריהן קוראים את הרשומות בקובץ. בעץ B+ מספר הקריאות גדל (לאט) עם הקובץ; כאן הוא קבוע.</p>
+<h3 id="ehprob">מה הסיכוי שפיצול לא יעזור?</h3>
+<p>דלי מכיל K ערכים, ומגיע עוד אחד. מפצלים לפי הביט הבא. הפיצול נכשל אם <b>כל</b> <code class="xp">K + 1</code> הערכים מקבלים אותו ביט — כולם 0 או כולם 1 — ואז צריך להכפיל ולפצל שוב. אם הביטים מתפזרים באופן אחיד:</p>
+<p class="mathline"><code class="xp">2 · (1/2)<sup>K+1</sup> = (1/2)<sup>K</sup></code></p>
+<div class="tbl"><table>
+<tr><th>K</th><th>ההסתברות</th></tr>
+<tr><td>2 (כמו בדוגמה)</td><td><bdi dir="ltr">1/4</bdi></td></tr>
+<tr><td>10</td><td><bdi dir="ltr">1/1024 ≈ 0.001</bdi></td></tr>
+<tr><td>100 (דלי אמיתי, בגודל בלוק)</td><td><bdi dir="ltr">≈ 10<sup>−30</sup></bdi></td></tr>
+</table></div>
+<p>בדלי אמיתי יש מאות ערכים, ולכן בפועל זה לא קורה. בתרגילים, עם דליים קטנים, זה דווקא קורה — ואז פשוט מפצלים שוב.</p>
+<h3 id="ehq">בדיקת הבנה</h3>
+<div class="taskq"><p><strong>במבנה extendable hashing יש 8 דליים. מה הגודל הקטן ביותר והגדול ביותר האפשרי של טבלת הכתובות?</strong></p></div>
+<details class="how"><summary>פתרון</summary>
+<p><b>המינימום.</b> לכל דלי צריכה להצביע לפחות כניסה אחת, ולכן יש לפחות 8 כניסות. זה אפשרי כשכל הדליים בעומק 3:</p><p class="mathline"><code class="xp">2³ = 8</code></p>
+<p><b>המקסימום.</b> מתחילים מדלי אחד, וכל פיצול מוסיף דלי אחד. ל־8 דליים היו 7 פיצולים. העומק הגלובלי גדל לכל היותר ב־1 בכל פיצול — וזה קורה כשכל פעם מתפצל דווקא הדלי העמוק ביותר:</p><p class="mathline"><code class="xp">i = 7 ,   2⁷ = 128</code></p>
+<p>העומקים המקומיים במקרה הזה: <bdi dir="ltr">1, 2, 3, 4, 5, 6, 7, 7</bdi>. בדיקה — סכום הכניסות שמצביעות לדליים:</p><p class="mathline"><code class="xp">64 + 32 + 16 + 8 + 4 + 2 + 1 + 1 = 128</code></p></details>
+</section>
+
+<section id="hvsb">
+<h2>אז למה לא תמיד hash?</h2>
+<div class="tbl"><table>
+<tr><th>שאילתה</th><th>hash</th><th>עץ B+</th></tr>
+<tr><td>ערך בודד: <code class="xp">branch_name = 'Eilat'</code></td><td><b>טוב יותר</b> — מספר קבוע של קריאות</td><td>קריאה בכל רמה: 3–4</td></tr>
+<tr><td>טווח: <code class="xp">branch_name between 'Darom' and 'Merkazi'</code></td><td><b>לא עוזר.</b> ערכים קרובים מתפזרים לדליים שונים, ואין דרך לדעת לאילו</td><td><b>מצוין</b> — יורדים פעם אחת וממשיכים לאורך העלים</td></tr>
+<tr><td>אי־שוויון: <code class="xp">grade &lt; 60</code></td><td>לא עוזר</td><td>מצוין</td></tr>
+<tr><td>שמירה על הסדר</td><td>אין</td><td>העלים ממוינים</td></tr>
+</table></div>
+<p>שאילתות טווח נפוצות מאוד: ציונים בין 50 ל־59, העשירון התחתון, תאריכים. לכן ברוב המקרים בוחרים בעץ B+, אף שבחיפוש של ערך בודד hash מהיר יותר.</p>
+</section>
+
+<section id="bitmap">
+<h2>אינדקס מפת סיביות (bitmap index)</h2>
+<p>כל האינדקסים עד כאן עונים על תנאי על <b>תכונה אחת</b>. מפת סיביות מיועדת לשאילתות עם תנאים על <b>כמה תכונות יחד</b>.</p>
+<div class="box rule"><h4>המבנה</h4><p>לכל ערך v של העמודה יש וקטור ביטים באורך מספר הרשומות. הביט של רשומה הוא 1 אם יש לה את הערך v, ואחרת 0.</p></div>
+<div class="ex gstep" data-gen="i-bm"><div class="q"><b>דוגמה</b>7 רשומות עם מגדר ורמת הכנסה: בניית המפות, ושאילתות עם AND, OR ו־NOT.</div></div>
+<h3>מתי זה מתאים</h3>
+<ul><li>עמודות עם <b>מעט ערכים שונים</b>: מגדר, מצב משפחתי, צבע.</li>
+<li>עמודות שאפשר לחלק לקבוצות. הכנסה, למשל, לפי עשירונים או לפי תחומים קבועים: <bdi dir="ltr">0–9999</bdi>, <bdi dir="ltr">10000–19999</bdi>, <bdi dir="ltr">20000–50000</bdi>, ומעל <bdi dir="ltr">50000</bdi>.</li>
+<li>מחסני נתונים (data warehouse) ומערכות אנליטיות, שבהם יש הרבה שאילתות עם כמה תנאים.</li></ul>
+<div class="box warn"><h4>מתי לא</h4><p>לשאילתה על <b>תכונה בודדת</b> התועלת קטנה: חצי מהרשומות הן נשים, וממילא צריך לקרוא כמעט את כל הבלוקים. ועל עמודה עם הרבה ערכים, כמו ID, תהיה מפה נפרדת לכל רשומה — והאינדקס יהיה עצום.</p></div>
+<h3 id="bmplay">נסה בעצמך</h3>
+<div class="bmdemo" id="bitmapDemo"><div class="bmpick fdpick"></div><div class="rtrow"><div class="bmrecs"></div><div class="bmops"></div></div><div class="bmall"></div></div>
+<h3 id="bmfast">למה זה קטן ומהיר</h3>
+<p><b>גודל.</b> ברשומה של 100 בתים יש 800 ביטים. במפה אחת היא תופסת ביט אחד:</p>
+<p class="mathline"><code class="xp">1 / (100 · 8) = 1/800</code></p>
+<p>אם לעמודה יש 8 ערכים שונים, צריך 8 מפות:</p>
+<p class="mathline"><code class="xp">8 / 800 = 1%</code></p>
+<p><b>פעולות לוגיות.</b> המעבד מבצע AND על מילה שלמה, 32 או 64 ביטים, בפקודה אחת. על מיליון ביטים, במעבד של 32 ביט:</p>
+<p class="mathline"><code class="xp">1,000,000 / 32 = 31,250</code></p>
+<p><b>ספירת אחדות.</b> מכינים מראש טבלה של 256 כניסות: לכל בית אפשרי — כמה אחדות יש בו. עוברים על המפה בית אחר בית, ומחברים. לדוגמה:</p>
+<p class="mathline"><code class="xp">0110 1100 = 108 ,   table[108] = 4</code></p>
+<p>מיליון ביטים הם 125,000 בתים, ולכן 125,000 חיבורים במקום מיליון בדיקות.</p>
+</section>
+
+<section id="itraps">
+<h2>מלכודות</h2>
+<p class="intro">הטעויות הנפוצות בעצי B+ וב־hashing:</p>
+<div class="tbl"><table>
+<tr><th>טעות</th><th>למה זה שגוי</th><th>התיקון</th></tr>
+<tr><td>בפיצול צומת פנימי, הערך נשאר גם בצומת</td><td>רק בעלה הערך מועתק. בצומת פנימי הוא <strong>עולה</strong> ונעלם מהרמה</td><td>n+1 מצביעים: ⌈(n+1)/2⌉ נשארים, ערך אחד עולה</td></tr>
+<tr><td>n = מספר הערכים בצומת</td><td>n הוא מספר <strong>המצביעים</strong>; ערכים n−1</td><td>עלה מלא עם n=4 מכיל 3 ערכים</td></tr>
+<tr><td>בחישוב n: גודל כל הרשומה</td><td>בצומת יש רק מפתח החיפוש ומצביעים</td><td>רק גודל העמודה המאונדקסת</td></tr>
+<tr><td>מחיקה מעלה תמיד מוחקת את הערך מההורה</td><td>ערך הפרדה בהורה יכול להישאר גם כשהוא כבר לא בעלה — החיפוש עדיין נכון</td><td>משנים את ההורה רק באיחוד או בחלוקה מחדש</td></tr>
+<tr><td>extendable hashing: מכפילים טבלה בכל פיצול</td><td>הכפלה רק כשהעומק המקומי שווה לגלובלי</td><td>השווה את שני העומקים קודם</td></tr>
+<tr><td>בפיצול הצומת הפנימי סופרים ערכים</td><td>האילוץ בצומת פנימי הוא על <strong>מצביעים</strong></td><td>מחלקים את המצביעים, ואז בכל צומת יש ערך אחד פחות ממספר המצביעים</td></tr>
+<tr><td>בוחרים n לפי מספר הרשומות</td><td>הקובץ גדל, ואז צריך לבנות את כל העץ מחדש</td><td>n נקבע לפי גודל הבלוק, המפתח והמצביע בלבד</td></tr>
+<tr><td>hash לשאילתת <code class="xp">between</code></td><td>ערכים קרובים מתפזרים לדליים שונים</td><td>לטווח — עץ B+</td></tr>
+<tr><td>bitmap על עמודה עם הרבה ערכים</td><td>מפה לכל ערך</td><td>רק לעמודות עם מעט ערכים, או אחרי חלוקה לתחומים</td></tr>
+</table></div>
+</section>
+
+<section id="sum" class="sumsec">
+<h2 id="sum-h">סיכום הפרק</h2>
+<p class="sumbig">בסיס נתונים שומר את הטבלאות על הדיסק, וקריאה מהדיסק איטית פי עשרות אלפים מקריאה מהזיכרון. לכן מה שקובע את המהירות הוא מספר <b>הבלוקים</b> שקוראים. אינדקס הוא מבנה עזר שמאפשר להגיע לשורות המבוקשות בלי לסרוק את כל הקובץ — כמו אינדקס בסוף ספר.</p><h3>המבנים</h3><div class="sumgrid"><div class="sumc"><b>אינדקס ראשי ומשני</b><span>ראשי — הקובץ ממוין לפי מפתח החיפוש שלו. משני — כל אינדקס אחר.</span></div><div class="sumc"><b>צפוף ודליל</b><span>צפוף — רשומת אינדקס לכל ערך. דליל — רק לחלק מהערכים, ואפשרי רק באינדקס ראשי.</span></div><div class="sumc"><b>עץ <bdi dir="ltr">B</bdi>+</b><span>עץ מאוזן: כל העלים באותה רמה, ולכן חיפוש עולה מספר בלוקים שווה לגובה. מתאים גם לחיפוש טווח.</span></div><div class="sumc"><b><bdi dir="ltr">hashing</bdi> סטטי</b><span>פונקציית <bdi dir="ltr">hash</bdi> מחשבת ישירות את הדלי — בדרך כלל גישה אחת. מספר הדליים קבוע, ולכן נוצרים דליי גלישה.</span></div><div class="sumc"><b>extendable hashing</b><span>טבלת כתובות עם עומק גלובלי <bdi dir="ltr">i</bdi>. רק הדלי שהתמלא מתפצל, והטבלה מוכפלת רק כשצריך.</span></div><div class="sumc"><b>אינדקס מפת סיביות</b><span>לכל ערך — מערך ביטים בגודל מספר הרשומות. מתאים לעמודות עם מעט ערכים שונים.</span></div></div><h3>הכללים של עץ <bdi dir="ltr">B</bdi>+</h3><div class="tbl"><table><tr><th>צומת</th><th>כמה</th></tr><tr><td>כל צומת</td><td><bdi dir="ltr">n</bdi> מצביעים ו־<code class="xp">n−1</code> ערכים לכל היותר</td></tr><tr><td>צומת פנימי (לא שורש)</td><td>בין <code class="xp">⌈n/2⌉</code> ל־<bdi dir="ltr">n</bdi> מצביעים</td></tr><tr><td>עלה</td><td>בין <code class="xp">⌈(n−1)/2⌉</code> ל־<code class="xp">n−1</code> ערכים</td></tr><tr><td>שורש שאינו עלה</td><td>לפחות 2 בנים</td></tr></table></div><p>את <bdi dir="ltr">n</bdi> מחשבים כך שצומת ייכנס בבלוק אחד:</p><p class="mathline"><code class="xp">n · P + (n − 1) · K ≤ B</code></p><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>בפיצול עלה הערך הראשון של העלה החדש <b>מועתק</b> להורה. בפיצול צומת פנימי הערך האמצעי <b>עולה</b> להורה ולא נשאר.</li><li>אחרי מחיקה: השכן במינימום — מאחדים. מעל המינימום — לוקחים ממנו מצביע אחד.</li><li><bdi dir="ltr">n</bdi> הוא קבוע: הגדול ביותר שצומת איתו נכנס בבלוק. כך יוצאות 3–4 רמות גם לקובץ ענק.</li><li>חיפוש ב־<bdi dir="ltr">extendable hashing</bdi>: שתי קריאות (טבלה ודלי), בלי תלות בגודל הקובץ.</li><li>מפת סיביות: כמה תנאים יחד, על עמודות עם מעט ערכים. <bdi dir="ltr">AND</bdi>, <bdi dir="ltr">OR</bdi> ו־<bdi dir="ltr">NOT</bdi> ביט מול ביט.</li><li><bdi dir="ltr">hashing</bdi> לא מתאים לחיפוש טווח — לשם כך עץ <bdi dir="ltr">B</bdi>+.</li><li>ב־<bdi dir="ltr">extendable hashing</bdi>: עומק מקומי קטן מהגלובלי — מפצלים רק את הדלי. שווה — קודם מכפילים את הטבלה.</li></ul></section>
+
+<div class="pager"><a class="prev" href="bplus.html"><span>הקודם</span>6.2 · עץ <bdi dir="ltr">B+</bdi></a><a class="next" href="cc.html"><span>הבא</span>7 · בקרת בו־זמניות</a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=d8481ef6"></script>
+<script src="gstep.js?v=c455cb0c"></script><script src="bpt.js?v=2b0d0f75"></script><script src="ehash.js?v=3d52d3be"></script><script src="idxpage.js?v=761aa868"></script>
+</body>
+</html>

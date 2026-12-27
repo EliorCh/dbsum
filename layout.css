@@ -614,3 +614,15 @@ table.rt tr.fake td{background:#fdecec;color:#b42318}
 .cnote{font-size:11px;color:var(--mute,#78716c);direction:rtl;text-align:center;margin-top:4px}
 .ccount{text-align:center;margin-top:8px;font-size:14px}
 .costfig tr.on td{background:#e8f0fe;font-weight:600}
+
+/* static hashing buckets, overflow chain, bitmap figure (hashing.html) */
+.hbks{display:flex;flex-direction:column;gap:6px;direction:ltr;max-width:340px;margin:0 auto}
+.hbk,.hchain{display:flex;align-items:center;gap:10px;border:2px solid var(--line,#e7e5e0);border-radius:8px;padding:4px 10px;background:var(--surface,#fff);min-height:34px}
+.hbk.on{border-color:#2457C5;box-shadow:0 0 0 3px rgba(36,87,197,.15)}
+.hbi{font-weight:800;color:#2457C5;min-width:16px}
+.hbv{display:flex;gap:12px;flex-wrap:wrap}
+.hbk i{color:var(--mute,#78716c);font-size:13px}
+.hchain{border:0;background:none;justify-content:center;flex-wrap:wrap}
+.hchain>span:not(.hbi){border:2px solid var(--line,#e7e5e0);border-radius:8px;padding:6px 12px;background:var(--surface,#fff)}
+.bmfig{display:flex;flex-direction:column;gap:12px;align-items:center}
+.bmfig td{text-align:center}

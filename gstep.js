@@ -4,7 +4,7 @@
 window.GEN=window.GEN||{};
 window.initGsteps=function(root){(root||document).querySelectorAll('.ex.gstep:not(.ready)').forEach(ex=>{const g=GEN[ex.dataset.gen];if(!g)return;
   let spec;try{spec=g();}catch(e){console.error(ex.dataset.gen,e);return;}ex.classList.add('ready');
-  ex.insertAdjacentHTML('beforeend',`<div class="exgrid"><div class="exfig"><figure class="fig livefig algfig"><div class="algpanel"></div><figcaption class="livecap"></figcaption></figure>
+  ex.insertAdjacentHTML('beforeend',`<div class="exgrid"><div class="exfig"><figure class="fig livefig algfig"><div class="algpanel"></div><figcaption class="livecap" dir="auto"></figcaption></figure>
   <div class="stepbar"><button class="btn ghost prevBtn" type="button">הקודם</button><span class="prog"></span><button class="btn nextBtn" type="button">השלב הבא</button><button class="btn ghost allBtn" type="button">לסוף</button></div></div>
   <div class="steps">${spec.steps.map(s=>`<div class="step"><div class="sh">${s.h}</div>${s.p||''}</div>`).join('')}</div></div>`);
   const steps=[...ex.querySelectorAll('.step')],panel=ex.querySelector('.algpanel'),cap=ex.querySelector('.livecap'),box=ex.querySelector('.steps');
