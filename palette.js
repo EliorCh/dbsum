@@ -21,7 +21,7 @@ const SQLG=[
  ['פעולות קבוצה',[
   ['איחוד','select A from R\nunion\nselect A from S','אותו מספר עמודות בשני הצדדים. מסלק כפילויות.','∪'],
   ['חיתוך','select A from R\nintersect\nselect A from S','',"∩"],
-  ['הפרש','select A from R\nexcept\nselect A from S','במצגת: minus.','−'],
+  ['הפרש','select A from R\nexcept\nselect A from S','בתחביר הקורס: minus.','−'],
   ['איחוד עם כפילויות','select A from R\nunion all\nselect A from S','','' ] ]],
  ['תתי־שאילתות',[
   ['שייכות','where A in (select A from S where תנאי)','',''],
@@ -41,7 +41,7 @@ const SQLG=[
  ['עדכונים',[
   ['הוספת שורה',"insert into R\nvalues (1, 'x', 100)",'הסדר כמו בהגדרת הטבלה.',''],
   ['הוספה מתוצאה',"insert into R\n  select A, B, 0\n  from S\n  where תנאי",'',''],
-  ['מחיקה','delete from R\nwhere תנאי','במצגת: delete R. בלי where — כל השורות.',''],
+  ['מחיקה','delete from R\nwhere תנאי','בתחביר הקורס: delete R. בלי where — כל השורות.',''],
   ['עדכון','update R\nset B = B * 1.05\nwhere תנאי','',''],
   ['עדכון לפי יחס אחר','update R\nset B = B + 5\nwhere A in (select A from S where תנאי)','',''] ]],
  ['תצפיות והגדרות',[
