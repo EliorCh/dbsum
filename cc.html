@@ -116,7 +116,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>בלעדית</strong> <code class="xp">X-lock</code></td><td>קריאה וכתיבה</td><td>שום נעילה אחרת</td></tr></table></div>
 <p>לפני כל גישה מבקשים נעילה מתאימה. אם היא לא תואמת לנעילה קיימת — ממתינים עד שהיא תשוחרר. נעילה לבד לא מספיקה: אם הנעילות משתחררות מוקדם מדי, ו־T2 מציגה סכום של A ו־B באמצע העברה.</p>
 <h3 id="twopl">נעילה דו־פאזית (2PL)</h3>
-<div class="kbox theory"><div class="kbox-h"><span>הפרוטוקול</span></div><div class="kbox-b"><ul><li><strong>פאזת גדילה</strong>: הטרנזקציה רשאית לבקש נעילות, ואינה משחררת אף אחת.</li><li><strong>פאזת הצטמקות</strong>: הטרנזקציה משחררת נעילות, ואינה מבקשת חדשות.</li></ul>
+<div class="kbox formula"><div class="kbox-h"><span>הפרוטוקול</span></div><div class="kbox-b"><ul><li><strong>פאזת גדילה</strong>: הטרנזקציה רשאית לבקש נעילות, ואינה משחררת אף אחת.</li><li><strong>פאזת הצטמקות</strong>: הטרנזקציה משחררת נעילות, ואינה מבקשת חדשות.</li></ul>
 <p>במילים: <strong>אחרי השחרור הראשון — אין יותר בקשות נעילה.</strong> הרגע של הנעילה האחרונה נקרא <strong>נקודת הנעילה</strong> (lock point).</p></div></div>
 <p>כל תזמון חוקי תחת 2PL הוא conflict serializable, והסדר הסדרתי השקול הוא לפי נקודות הנעילה. אבל 2PL <strong>אינו</strong> מונע deadlock: T0 מחזיקה A ומחכה ל־B, ו־T1 מחזיקה B ומחכה ל־A.</p>
 <h3>פרוטוקול עץ</h3>
@@ -169,9 +169,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </ol>
 </section>
 <section id="cctraps">
-<h2>מלכודות</h2>
-<p class="intro">הטעויות הנפוצות בתרגילי בו־זמניות:</p>
-<div class="tbl"><table>
+<h2>מלכודות</h2><div class="kbox warn"><div class="kbox-h"><span>הטעויות הנפוצות בתרגילי בו־זמניות</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>טעות</th><th>למה זה שגוי</th><th>התיקון</th></tr>
 <tr><td>קשת בין שתי קריאות</td><td>קריאות לא מתנגשות — אפשר להחליף אותן</td><td>קשת רק כשלפחות אחת כתיבה</td></tr>
 <tr><td>קשת רק בין פעולות סמוכות</td><td>הקשת היא לכל זוג מתנגש, גם רחוק</td><td>לכל פריט, כל זוג בסדר הופעה</td></tr>
@@ -179,7 +177,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>״2PL מונע deadlock״</td><td>2PL מבטיח serializability, לא מונע deadlock</td><td>deadlock נמנע בפרוטוקול עץ ובחותמות זמן</td></tr>
 <tr><td>בחוק תומאס, מתעלמים גם כש־<code class="xp">TS &lt; R-TS</code></td><td>טרנזקציה צעירה כבר קראה את הערך הישן — ההתעלמות לא תעזור</td><td>הבדיקה של R-TS קודמת, ושם עדיין מגלגלים</td></tr>
 <tr><td>view serializable ⇐ conflict serializable</td><td>הכיוון ההפוך הוא הנכון</td><td>conflict ← view, לא להפך (כתיבות עיוורות)</td></tr>
-</table></div>
+</table></div></div></div>
+
+
 </section>
 <section id="cctool">
 <h2>מנתח תזמונים</h2>
