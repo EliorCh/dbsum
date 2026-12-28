@@ -46,7 +46,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1>כללי ארמסטרונג, סגור ומפתח קביל</h1>
-<p class="lede">איך עונים בוודאות על השאלה "האם התלות הזו נובעת?"</p><p class="klead"><strong>כללי ארמסטרונג</strong> מאפשרים להסיק תלויות חדשות מתלויות קיימות. הדרך המהירה היא לחשב <strong>סגור</strong> <bdi dir="ltr">α⁺</bdi>: כל התכונות ש-α קובעת. בעזרת סגור מוצאים גם <strong>מפתח קביל</strong>, כלומר מפתח-על שאי אפשר להקטין, ובודקים אם שתי קבוצות תלויות <strong>שקולות</strong>.</p>
+<p class="lede">איך עונים בוודאות על השאלה "האם התלות הזו נובעת?"</p><p class="klead"><strong><span class="gt" data-tip="רפלקסיביות, הוספה וטרנזיטיביות. בעזרתם מסיקים את כל התלויות שנובעות מקבוצת תלויות נתונה." tabindex="0">כללי ארמסטרונג</span></strong> מאפשרים להסיק תלויות חדשות מתלויות קיימות. הדרך המהירה היא לחשב <strong><span class="gt" data-tip="הסגור של קבוצת תכונות הוא כל התכונות שהיא קובעת לפי התלויות." tabindex="0">סגור</span></strong> <bdi dir="ltr">α⁺</bdi>: כל התכונות ש-α קובעת. בעזרת סגור מוצאים גם <strong><span class="gt" data-tip="קבוצה מינימלית של תכונות שמזהה כל שורה: אם מורידים ממנה תכונה, היא כבר לא מזהה." tabindex="0">מפתח קביל</span></strong>, כלומר <span class="gt" data-tip="קבוצת תכונות שמזהה כל שורה. בשונה ממפתח קביל, מותר שיהיו בה תכונות מיותרות." tabindex="0">מפתח-על</span> שאי אפשר להקטין, ובודקים אם שתי קבוצות תלויות <strong>שקולות</strong>.</p>
 </section>
 <section id="armstrong">
 <h2>כללי ארמסטרונג והסגור F⁺</h2>
@@ -86,7 +86,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </section>
 <section id="closure">
 <h2>סגור של קבוצת תכונות α⁺</h2>
-<p>לחשב את כל <code class="xp">F⁺</code> זה אקספוננציאלי: כבר מרפלקסיביות לבדה, כל אחת מ־<code class="xp">2^|R|</code> תתי־הקבוצות של R היא אגף שמאל של תלות טריוויאלית. לעומת זאת α⁺ חסומה בגודל R. מה שכן צריך לדעת הוא להכריע אם תלות מסוימת שייכת ל־F⁺. במקום זה מחשבים את <strong>הסגור של קבוצת תכונות</strong>: כל התכונות ש־α קובעת.</p>
+<p>לחשב את כל <code class="xp">F⁺</code> זה אקספוננציאלי: כבר מרפלקסיביות לבדה, כל אחת מ־<code class="xp">2^|R|</code> תתי־הקבוצות של R היא אגף שמאל של <span class="gt" data-tip="תלות שמתקיימת תמיד, כי אגף ימין שלה מוכל באגף שמאל." tabindex="0">תלות טריוויאלית</span>. לעומת זאת α⁺ חסומה בגודל R. מה שכן צריך לדעת הוא להכריע אם תלות מסוימת שייכת ל־F⁺. במקום זה מחשבים את <strong>הסגור של קבוצת תכונות</strong>: כל התכונות ש־α קובעת.</p>
 <div class="kbox formula"><div class="kbox-h"><span>הגדרת הסגור, והאלגוריתם</span></div><div class="kbox-b"><p class="mathline"><code class="xp">α⁺ = { A ∈ R | α→A ∈ F⁺ }</code></p><div class="tbl"><table><tr><th>האלגוריתם</th><th>שימוש</th></tr>
 <tr><td><pre class="algo" dir="ltr">result = α
 repeat
@@ -146,7 +146,7 @@ for each attribute A in result
 <tr><td><code class="xp">E→AH</code> (מ־F2)</td><td>F1</td><td><code class="xp">E⁺ = ACDEH</code></td><td>✓</td></tr>
 <tr><td><code class="xp">A→C</code>, <code class="xp">AC→D</code> (מ־F1)</td><td>F2</td><td><code class="xp">A⁺ = ACD</code>, <code class="xp">AC⁺ = ACD</code></td><td>✓</td></tr>
 <tr><td><code class="xp">E→AD</code>, <code class="xp">E→H</code> (מ־F1)</td><td>F2</td><td><code class="xp">E⁺ = ACDEH</code></td><td>✓</td></tr>
-</table></div><p>כל תלות בכל צד נובעת מהצד השני — הקבוצות שקולות. F2 פשוטה יותר: זה בדיוק מה שהכיסוי הקנוני עושה.</p></div></div>
+</table></div><p>כל תלות בכל צד נובעת מהצד השני — הקבוצות שקולות. F2 פשוטה יותר: זה בדיוק מה <span class="gt" data-tip="גרסה מצומצמת של קבוצת התלויות: שקולה למקור, בלי תכונות עודפות ובלי תלויות כפולות." tabindex="0">שהכיסוי הקנוני</span> עושה.</p></div></div>
 <div class="kbox example"><div class="kbox-h"><span>טיפ: עוצרים את הסגור מוקדם</span></div><div class="kbox-b"><p>כשבודקים אם <bdi dir="ltr">α → β</bdi> נובעת, עוצרים את חישוב <bdi dir="ltr">α⁺</bdi> ברגע ש־β כולה בפנים. למשל בבדיקת <bdi dir="ltr">A → CD</bdi> לפי F1, אחרי <bdi dir="ltr">A → C</bdi> ו־<bdi dir="ltr">AC → D</bdi> כבר יש <bdi dir="ltr">ACD</bdi> — אין צורך להמשיך.</p><p>שקילות היא יחס שקילות: רפלקסיבית, סימטרית וטרנזיטיבית.</p></div></div>
 </section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
@@ -160,7 +160,7 @@ for each attribute A in result
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=7856cc54"></script><script src="gstep.js?v=c455cb0c"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=76251260"></script>
 </body>
 </html>

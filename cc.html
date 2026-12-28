@@ -46,7 +46,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1>בקרת בו-זמניות: תזמונים, נעילות וחותמות זמן</h1>
-<p class="lede">מה קורה כשכמה אנשים מעדכנים את אותם נתונים באותו רגע.</p><p class="klead"><strong>טרנזקציה</strong> היא כמה פעולות שמתבצעות כיחידה אחת. <strong>תזמון</strong> הוא הסדר שבו פעולות של כמה טרנזקציות מתערבבות. תזמון בטוח אם הוא שקול לתזמון <strong>סדרתי</strong>, כלומר בלי ערבוב. בודקים את זה ב<strong>גרף קדימויות</strong>, ומבטיחים את זה מראש ב<strong>נעילות</strong> או ב<strong>חותמות זמן</strong>.</p>
+<p class="lede">מה קורה כשכמה אנשים מעדכנים את אותם נתונים באותו רגע.</p><p class="klead"><strong><span class="gt" data-tip="קבוצת פעולות שמתבצעת כיחידה אחת: או שכולן מתבצעות, או שאף אחת." tabindex="0">טרנזקציה</span></strong> היא כמה פעולות שמתבצעות כיחידה אחת. <strong><span class="gt" data-tip="הסדר שבו מתבצעות הפעולות של כמה טרנזקציות. הסדר הפנימי של כל טרנזקציה נשמר." tabindex="0">תזמון</span></strong> הוא הסדר שבו פעולות של כמה טרנזקציות מתערבבות. תזמון בטוח אם הוא שקול לתזמון <strong>סדרתי</strong>, כלומר בלי ערבוב. בודקים את זה ב<strong><span class="gt" data-tip="גרף שהצמתים בו הם טרנזקציות. קשת מ-T1 ל-T2 אומרת שפעולה של T1 מתנגשת עם פעולה מאוחרת יותר של T2." tabindex="0">גרף קדימויות</span></strong>, ומבטיחים את זה מראש ב<strong>נעילות</strong> או ב<strong>חותמות זמן</strong>.</p>
 </section>
 <!-- /SUMMARY -->
 <section id="txn">
@@ -57,9 +57,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>Atomicity</strong></td><td>הכל או כלום: אם הטרנזקציה נכשלה באמצע, אף שינוי שלה לא נשאר</td></tr>
 <tr><td><strong>Consistency</strong></td><td>טרנזקציה שרצה לבד מעבירה בסיס נתונים תקין למצב תקין</td></tr>
 <tr><td><strong>Isolation</strong></td><td>כל טרנזקציה ״לא מרגישה״ באחרות — התוצאה כאילו רצו אחת אחרי השנייה. זה הנושא של העמוד</td></tr>
-<tr><td><strong>Durability</strong></td><td>אחרי commit, השינויים נשמרים גם אחרי נפילה</td></tr>
+<tr><td><strong>Durability</strong></td><td>אחרי <span class="gt" data-tip="סיום מוצלח של טרנזקציה. מכאן השינויים שלה נשמרים לתמיד." tabindex="0">commit</span>, השינויים נשמרים גם אחרי נפילה</td></tr>
 </table></div><p class="sxnote">מצבי טרנזקציה: active ← partially committed ← committed, או active ← failed ← aborted.</p></div></div>
-
 </section>
 <section id="schedules">
 <h2>תזמונים</h2>
@@ -74,9 +73,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>S1: T0 ואחריה T1 (סדרתי)</td><td><code class="xp">A = 855, B = 2145</code></td><td>✓</td></tr>
 <tr><td>S2: T1 ואחריה T0 (סדרתי)</td><td><code class="xp">A = 850, B = 2150</code></td><td>✓</td></tr>
 <tr><td>S3: משולב</td><td><code class="xp">A = 855, B = 2145</code></td><td>✓ — כמו S1</td></tr>
-<tr><td>S4: משולב</td><td><code class="xp">A = 950, B = 2150</code></td><td>✗ — הסכום 3100</td></tr></table></div><p>שני תזמונים סדרתיים יכולים לתת תוצאות שונות, ושניהם נכונים. מה שאסור הוא תוצאה ש<strong>אף</strong> תזמון סדרתי לא נותן. עבור על S4 וראה איפה הכסף נוצר:</p></div></div>
-
-
+<tr><td>S4: משולב</td><td><code class="xp">A = 950, B = 2150</code></td><td>✗ — הסכום 3100</td></tr></table></div><p>שני <span class="gt" data-tip="תזמון שבו כל טרנזקציה רצה עד הסוף לפני שהבאה מתחילה." tabindex="0">תזמונים סדרתיים</span> יכולים לתת תוצאות שונות, ושניהם נכונים. מה שאסור הוא תוצאה ש<strong>אף</strong> תזמון סדרתי לא נותן. עבור על S4 וראה איפה הכסף נוצר:</p></div></div>
 <div class="ex gstep" data-gen="c-s4"><div class="q"><b>S4</b>תזמון בו־זמני שאינו שקול לתזמון סדרתי.</div></div>
 <details class="sol"><summary>להשוואה: S3 — תזמון משולב תקין</summary><div class="ans">
 <div class="st">
@@ -92,9 +89,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox formula"><div class="kbox-h"><span>איך בונים את הגרף, ומה מסיקים ממנו</span></div><div class="kbox-b"><p>קודקוד לכל טרנזקציה. קשת <code class="xp">Ti → Tj</code> אם יש פריט Q כך ש:</p><div class="tbl"><table><tr><th>קודם</th><th>אחר כך</th></tr>
 <tr><td><code class="xp">Ti: write(Q)</code></td><td><code class="xp">Tj: read(Q)</code></td></tr>
 <tr><td><code class="xp">Ti: read(Q)</code></td><td><code class="xp">Tj: write(Q)</code></td></tr>
-<tr><td><code class="xp">Ti: write(Q)</code></td><td><code class="xp">Tj: write(Q)</code></td></tr></table></div><p><strong>יש מעגל מכוון ← לא conflict serializable.</strong> אין מעגל ← conflict serializable, וכל מיון טופולוגי של הגרף הוא תזמון סדרתי שקול. הבדיקה בזמן <code class="xp">O(n²)</code>.</p></div></div>
-
-
+<tr><td><code class="xp">Ti: write(Q)</code></td><td><code class="xp">Tj: write(Q)</code></td></tr></table></div><p><strong>יש מעגל מכוון ← לא conflict serializable.</strong> אין מעגל ← <span class="gt" data-tip="אפשר להפוך את התזמון לסדרתי בהחלפות של פעולות סמוכות שאינן מתנגשות." tabindex="0">conflict serializable</span>, וכל מיון טופולוגי של הגרף הוא תזמון סדרתי שקול. הבדיקה בזמן <code class="xp">O(n²)</code>.</p></div></div>
 </section>
 <section id="view">
 <h2>View serializability</h2>
@@ -102,8 +97,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <ol><li>אם ב־S הטרנזקציה Ti קוראת את הערך <strong>ההתחלתי</strong> של Q — גם ב־S′.</li>
 <li>אם ב־S הטרנזקציה Ti קוראת ערך של Q ש<strong>נכתב בידי Tj</strong> — גם ב־S′.</li>
 <li>אם ב־S הטרנזקציה Ti כותבת את הערך <strong>הסופי</strong> של Q — גם ב־S′.</li></ol>
-<p>תזמון הוא view serializable אם הוא שקול תצפית לתזמון סדרתי כלשהו.</p></div></div>
-<p>כל תזמון conflict serializable הוא גם view serializable — אבל לא להפך. ההבדל הוא ב<strong>כתיבות עיוורות</strong> (כתיבה בלי קריאה קודמת). הבדיקה של view serializability היא NP-complete — בפועל בודקים את כל הסדרים.</p>
+<p>תזמון הוא <span class="gt" data-tip="התזמון קורא את אותם ערכים ומסיים באותן כתיבות אחרונות כמו תזמון סדרתי כלשהו." tabindex="0">view serializable</span> אם הוא שקול תצפית לתזמון סדרתי כלשהו.</p></div></div>
+<p>כל תזמון conflict serializable הוא גם view serializable — אבל לא להפך. ההבדל הוא ב<strong><span class="gt" data-tip="כתיבה של פריט בלי שהטרנזקציה קראה אותו קודם." tabindex="0">כתיבות עיוורות</span></strong> (כתיבה בלי קריאה קודמת). הבדיקה של view serializability היא NP-complete — בפועל בודקים את כל הסדרים.</p>
 <p>לדוגמה: T2 ו־T3 כותבות את Q בלי לקרוא אותו.</p>
 <div class="ex gstep" data-gen="c-pg10"><div class="q"><b>דוגמה</b>T1 קוראת את Q, T2 כותבת, T1 כותבת, T3 כותבת.</div></div>
 <p>בגרף יש מעגל בין T1 ל־T2 — לא conflict serializable. אבל הוא שקול תצפית ל־T1, T2, T3: T1 קוראת את הערך ההתחלתי בשניהם, ו־T3 כותבת את הערך הסופי בשניהם. הכתיבות של T1 ו־T2 נדרסות בכל מקרה, ולכן הסדר שלהן לא משנה לאף אחד.</p>
@@ -114,15 +109,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox theory"><div class="kbox-h"><span>שני סוגי נעילה</span></div><div class="kbox-b"><div class="tbl"><table><tr><th>נעילה</th><th>מותר</th><th>תואמת ל־</th></tr>
 <tr><td><strong>משותפת</strong> <code class="xp">S-lock</code></td><td>קריאה בלבד</td><td>נעילות משותפות אחרות</td></tr>
 <tr><td><strong>בלעדית</strong> <code class="xp">X-lock</code></td><td>קריאה וכתיבה</td><td>שום נעילה אחרת</td></tr></table></div><p>לפני כל גישה מבקשים נעילה מתאימה. אם היא לא תואמת לנעילה קיימת — ממתינים עד שהיא תשוחרר. נעילה לבד לא מספיקה: אם הנעילות משתחררות מוקדם מדי, ו־T2 מציגה סכום של A ו־B באמצע העברה.</p></div></div>
-
 <h3 id="twopl">נעילה דו־פאזית (2PL)</h3>
 <div class="kbox formula"><div class="kbox-h"><span>הפרוטוקול</span></div><div class="kbox-b"><ul><li><strong>פאזת גדילה</strong>: הטרנזקציה רשאית לבקש נעילות, ואינה משחררת אף אחת.</li><li><strong>פאזת הצטמקות</strong>: הטרנזקציה משחררת נעילות, ואינה מבקשת חדשות.</li></ul>
 <p>במילים: <strong>אחרי השחרור הראשון — אין יותר בקשות נעילה.</strong> הרגע של הנעילה האחרונה נקרא <strong>נקודת הנעילה</strong> (lock point).</p></div></div>
-<p>כל תזמון חוקי תחת 2PL הוא conflict serializable, והסדר הסדרתי השקול הוא לפי נקודות הנעילה. אבל 2PL <strong>אינו</strong> מונע deadlock: T0 מחזיקה A ומחכה ל־B, ו־T1 מחזיקה B ומחכה ל־A.</p>
+<p>כל תזמון חוקי תחת <span class="gt" data-tip="נעילה בשתי פאזות: קודם רק נועלים, ואחרי השחרור הראשון אסור לנעול שוב." tabindex="0">2PL</span> הוא conflict serializable, והסדר הסדרתי השקול הוא לפי נקודות הנעילה. אבל 2PL <strong>אינו</strong> מונע deadlock: T0 מחזיקה A ומחכה ל־B, ו־T1 מחזיקה B ומחכה ל־A.</p>
 <h3>פרוטוקול עץ</h3>
-<div class="kbox formula"><div class="kbox-h"><span>כללי פרוטוקול העץ</span></div><div class="kbox-b"><p>מגדירים סדר חלקי על הפריטים (גרף אציקלי — כאן עץ), ומשתמשים רק ב־X-lock:</p><ul><li>הנעילה הראשונה — על פריט כלשהו.</li><li>אחר כך: נועלים פריט רק אם ההורה שלו נעול כרגע בידי אותה טרנזקציה.</li><li>מותר לשחרר בכל זמן, אבל אסור לנעול שוב פריט ששוחרר.</li></ul><p>כל התזמונים conflict serializable, <strong>ואין deadlock</strong>. בניגוד ל־2PL, מותר לשחרר מוקדם.</p></div></div>
-
-
+<div class="kbox formula"><div class="kbox-h"><span>כללי פרוטוקול העץ</span></div><div class="kbox-b"><p>מגדירים סדר חלקי על הפריטים (גרף אציקלי — כאן עץ), ומשתמשים רק ב־X-lock:</p><ul><li>הנעילה הראשונה — על פריט כלשהו.</li><li>אחר כך: נועלים פריט רק אם ההורה שלו נעול כרגע בידי אותה טרנזקציה.</li><li>מותר לשחרר בכל זמן, אבל אסור לנעול שוב פריט ששוחרר.</li></ul><p>כל התזמונים conflict serializable, <strong>ואין <span class="gt" data-tip="מצב שבו כמה טרנזקציות מחכות זו לזו, ואף אחת לא יכולה להתקדם." tabindex="0">deadlock</span></strong>. בניגוד ל־2PL, מותר לשחרר מוקדם.</p></div></div>
 </section>
 <section id="ts">
 <h2>פרוטוקול חותמות זמן</h2>
@@ -133,8 +125,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td rowspan="3"><code class="xp">write(Q)</code></td><td><code class="xp">TS(Ti) &lt; R-TS(Q)</code></td><td>נדחית, Ti מגולגלת — טרנזקציה צעירה כבר קראה את הערך הישן</td></tr>
 <tr><td><code class="xp">TS(Ti) &lt; W-TS(Q)</code></td><td>נדחית, Ti מגולגלת — הערך כבר נדרס בידי צעירה ממנה</td></tr>
 <tr><td>אחרת</td><td>מתבצעת; <code class="xp">W-TS(Q) = TS(Ti)</code></td></tr></table></div><p>טרנזקציה שגולגלה מקבלת חותמת חדשה ומתחילה מחדש. הפרוטוקול מבטיח conflict serializability, ואין בו deadlock — אף אחד לא מחכה.</p></div></div>
-
-
 <div class="ex gstep" data-gen="c-ts21"><div class="q"><b>דוגמה</b><code class="xp">TS(T1) = 1, TS(T2) = 2, TS(T3) = 3</code>. מה יהיו חותמות הזמן של A, B, C?</div></div>
 <p>התשובה: <code class="xp">A: R-TS = 2, W-TS = 3</code>; <code class="xp">B: R-TS = 3, W-TS = 2</code>; <code class="xp">C: R-TS = 3, W-TS = 0</code>. הכתיבה האחרונה, <code class="xp">write(C)</code> של T2, נדחית: T3 הצעירה כבר קראה את C.</p>
 <h3 id="thomas">חוק הכתיבה של תומאס</h3>
@@ -144,20 +134,15 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3 id="optimistic">שיטות אופטימיות (validation)</h3>
 <div class="kbox theory"><div class="kbox-h"><span>שלושת השלבים, ומתי האימות מצליח</span></div><div class="kbox-b"><p>לא בודקים כלום בזמן הריצה — רק בסוף. שלושה שלבים: <strong>קריאה</strong> (עדכונים לעותק מקומי), <strong>אימות</strong>, <strong>כתיבה</strong> לבסיס הנתונים. החותמת היא זמן תחילת האימות: <code class="xp">TS(Ti) = validation(Ti)</code>. Ti עוברת אימות אם לכל Tj עם חותמת קטנה יותר מתקיים אחד:</p><ul><li><code class="xp">finish(Tj) &lt; start(Ti)</code> — Tj הסתיימה לגמרי לפני ש־Ti התחילה.</li>
 <li>הפריטים ש־Tj כותבת זרים לפריטים ש־Ti קוראת, ו־Tj סיימה לכתוב לפני ש־Ti התחילה אימות.</li></ul></div></div>
-
 <h3 id="granularity">נעילה ברמות גרנולריות</h3>
 <div class="kbox theory"><div class="kbox-h"><span>נעילות כוונה</span></div><div class="kbox-b"><p>אפשר לנעול את כל בסיס הנתונים, שטח, קובץ או רשומה (עץ). נעילת צומת נועלת את כל צאצאיו. לפני שנועלים צומת, נועלים את כל אבותיו ב־<strong>נעילות כוונה</strong>: IS (מתכוון לנעול משותף למטה) או IX (מתכוון לנעול בלעדי למטה).</p><div class="rtrow"><div class="rtwrap"><div class="rtname">מטריצת תאימות</div><table class="rt" dir="ltr"><thead><tr><th></th><th>IS</th><th>IX</th><th>S</th><th>X</th></tr></thead><tbody>
 <tr><th>IS</th><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><th>IX</th><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><th>S</th><td>✓</td><td>✗</td><td>✓</td><td>✗</td></tr><tr><th>X</th><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr></tbody></table></div></div><p>הכללים (MGL): השורש ננעל ראשון; S או IS על צומת רק אם ההורה ב־IS או IX; X או IX רק אם ההורה ב־IX; 2PL; ומשחררים צומת רק אחרי שכל צאצאיו שוחררו.</p></div></div>
-
-
 <h3 id="isolation">רמות בידוד ב־SQL</h3>
 <div class="kbox theory"><div class="kbox-h"><span>ארבע רמות הבידוד</span></div><div class="kbox-b"><p class="intro">ב־SQL אפשר לבחור כמה בידוד מקבלת כל טרנזקציה. בידוד נמוך מאפשר יותר מקביליות, אבל גם יותר תופעות לא רצויות: <strong>dirty read</strong> — קריאת ערך שטרנזקציה אחרת כתבה ועוד לא אישרה; <strong>non-repeatable read</strong> — קריאה חוזרת של אותה שורה מחזירה ערך אחר; <strong>phantom</strong> — שאילתה חוזרת מחזירה שורות שנוספו בינתיים. בוחרים רמה בפקודה:</p><pre class="algo" dir="ltr">SET TRANSACTION ISOLATION LEVEL SERIALIZABLE | REPEATABLE READ | READ COMMITTED | READ UNCOMMITTED</pre><div class="tbl"><table><tr><th>רמה</th><th>dirty read</th><th>non-repeatable read</th><th>phantom</th></tr>
 <tr><td>Read Uncommitted</td><td>אפשרי</td><td>אפשרי</td><td>אפשרי</td></tr>
 <tr><td>Read Committed</td><td>—</td><td>אפשרי</td><td>אפשרי</td></tr>
 <tr><td>Repeatable Read</td><td>—</td><td>—</td><td>אפשרי</td></tr>
 <tr><td>Serializable</td><td>—</td><td>—</td><td>—</td></tr></table></div></div></div>
-
-
 </section>
 <section id="ccmethod">
 <h2>שיטת פתרון</h2>
@@ -187,13 +172,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="calcout"></div></div>
 </section>
 <section class="sumsec" id="sum"><div class="kbox summary" id="sum-h"><div class="kbox-h"><span>סיכום הפרק</span></div><div class="kbox-b">
-
 <p class="sumbig">כשכמה טרנזקציות רצות במקביל על אותם נתונים, הפעולות שלהן מתערבבות. השאלה המרכזית: מתי הערבוב בטוח — כלומר נותן תוצאה שהייתה יכולה לצאת גם אם הטרנזקציות היו רצות אחת אחרי השנייה. הפרק עונה בשני חלקים: איך <b>בודקים</b> תזמון נתון, ואיך <b>מונעים</b> מראש תזמונים בעייתיים (נעילות וחותמות זמן).</p><h3>המושגים</h3><ul><li><strong>ACID:</strong> הכל או כלום (<bdi dir="ltr">Atomicity</bdi>), עקביות, בידוד, ושמירה אחרי <bdi dir="ltr">commit</bdi> (<bdi dir="ltr">Durability</bdi>).</li><li><strong>תזמון:</strong> סדר כל הפעולות של קבוצת טרנזקציות, ששומר על הסדר בתוך כל טרנזקציה. סדרתי — בלי ערבוב.</li><li><strong>פעולות מתנגשות:</strong> שתי פעולות של טרנזקציות שונות על אותו פריט, שלפחות אחת מהן כתיבה.</li><li><strong>conflict serializable:</strong> שקול, בהחלפות של פעולות סמוכות שאינן מתנגשות, לתזמון סדרתי. בודקים בגרף קדימויות: אין מעגל — כן.</li><li><strong>view serializable:</strong> קורא את אותם ערכים וכותב את אותה כתיבה אחרונה כמו תזמון סדרתי. כללי יותר — מכיל גם כתיבות עיוורות.</li><li><strong>2PL:</strong> פאזת גדילה (רק נועלים) ואז פאזת הצטמקות (רק משחררים). מבטיח <bdi dir="ltr">conflict serializability</bdi>, אבל לא מונע <bdi dir="ltr">deadlock</bdi>.</li><li><strong>חותמות זמן:</strong> לכל טרנזקציה חותמת, ולכל פריט <bdi dir="ltr">R-TS</bdi> ו־<bdi dir="ltr">W-TS</bdi>. פעולה ״מאוחרת מדי״ נדחית והטרנזקציה מגולגלת. אין <bdi dir="ltr">deadlock</bdi>.</li></ul><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>קשת בגרף הקדימויות: <code class="xp">Ti → Tj</code> כש־<bdi dir="ltr">Ti</bdi> ניגשה לפריט לפני <bdi dir="ltr">Tj</bdi>, ולפחות אחת מהן כתבה.</li><li>כל מיון טופולוגי של גרף בלי מעגל הוא תזמון סדרתי שקול.</li><li>חוק תומאס: כתיבה ״ישנה״ שאף צעירה לא קראה — מתעלמים ממנה במקום לגלגל.</li></ul></div></div></section>
 <div class="pager"><a class="prev" href="hashing.html"><span>הקודם</span>6.3 · <bdi dir="ltr">hashing</bdi> ומפת סיביות</a><a class="next" href="sum-design.html"><span>הבא</span>📌 סיכום: תכנון ומימוש</a></div>
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="gstep.js?v=c455cb0c"></script><script src="cc.js?v=f20c293a"></script><script src="ccpage.js?v=3a0875c0"></script>
 </body>
 </html>

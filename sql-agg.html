@@ -46,7 +46,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1>הקבצה, עדכונים, תצפיות והגדרת טבלאות</h1>
-<p class="lede">מה יש ב-<bdi dir="ltr">SQL</bdi> מעבר לאלגברה: סיכומים, עדכונים והגדרת טבלאות.</p><p class="klead"><strong><bdi dir="ltr">group by</bdi></strong> מחלק שורות לקבוצות, ו-<strong><bdi dir="ltr">having</bdi></strong> מסנן קבוצות. <strong><bdi dir="ltr">null</bdi></strong> הוא ערך לא ידוע, וכל השוואה אליו אינה אמת. <strong><bdi dir="ltr">view</bdi></strong> היא שאילתה עם שם. בהגדרת טבלה קובעים <strong>מפתח ראשי</strong> ו<strong>מפתח זר</strong>, ובסיס הנתונים דוחה כל פקודה שמפרה אותם.</p>
+<p class="lede">מה יש ב-<bdi dir="ltr">SQL</bdi> מעבר לאלגברה: סיכומים, עדכונים והגדרת טבלאות.</p><p class="klead"><strong><bdi dir="ltr"><span class="gt" data-tip="מחלק את השורות לקבוצות לפי ערך של עמודה. כל קבוצה הופכת לשורה אחת בתוצאה." tabindex="0">group by</span></bdi></strong> מחלק שורות לקבוצות, ו-<strong><bdi dir="ltr"><span class="gt" data-tip="תנאי על קבוצה שלמה, אחרי group by. לעומתו, where הוא תנאי על שורה בודדת." tabindex="0">having</span></bdi></strong> מסנן קבוצות. <strong><bdi dir="ltr"><span class="gt" data-tip="סימון לערך לא ידוע או חסר. השוואה אליו לא נותנת ״אמת״, גם לא null = null." tabindex="0">null</span></bdi></strong> הוא ערך לא ידוע, וכל השוואה אליו אינה אמת. <strong><bdi dir="ltr">view</bdi></strong> היא שאילתה עם שם. בהגדרת טבלה קובעים <strong><span class="gt" data-tip="המפתח הקביל שבחרו לזהות בו את השורות. הערכים בו ייחודיים ואף פעם לא null." tabindex="0">מפתח ראשי</span></strong> ו<strong><span class="gt" data-tip="עמודה שהערכים שלה הם מפתח של טבלה אחרת. כך מקשרים בין טבלאות." tabindex="0">מפתח זר</span></strong>, ובסיס הנתונים דוחה כל פקודה שמפרה אותם.</p>
 </section>
 <section id="sql-agg">
 <h2>הקבצה ופונקציות קבוצה</h2>
@@ -82,7 +82,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </section>
 <section id="sql-views">
 <h2>תצפיות (views)</h2>
-<p><code class="xp">create view v as &lt;שאילתה&gt;</code> נותן שם לשאילתה. אחר כך משתמשים ב־v כמו בטבלה. התצפית לא שומרת נתונים: בכל שימוש השאילתה מחושבת מחדש.</p>
+<p><code class="xp">create view v as &lt;שאילתה&gt;</code> נותן שם לשאילתה. אחר כך משתמשים ב־v כמו בטבלה. <span class="gt" data-tip="שאילתה ששומרים עם שם ומשתמשים בה כמו בטבלה. התוצאה מחושבת מחדש בכל שימוש." tabindex="0">התצפית</span> לא שומרת נתונים: בכל שימוש השאילתה מחושבת מחדש.</p>
 <div class="sqlex" data-ex="v1"></div>
 <div class="sqlex" data-ex="v2"></div>
 <div class="sqlex" data-ex="v3"></div>
@@ -107,7 +107,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox theory"><div class="kbox-h"><span>סוגי האילוצים</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>אילוץ</th><th>מה הוא מבטיח</th><th>מתי נבדק</th></tr>
 <tr><td><code class="xp">primary key</code></td><td>הערכים ייחודיים ואינם <bdi dir="ltr">null</bdi>. אחד לכל טבלה</td><td><bdi dir="ltr">insert</bdi>, ו־<bdi dir="ltr">update</bdi> של עמודות המפתח (לא <bdi dir="ltr">delete</bdi>)</td></tr>
-<tr><td><code class="xp">unique</code></td><td>הערכים ייחודיים — מפתח קביל שלא נבחר להיות הראשי</td><td><bdi dir="ltr">insert</bdi> ו־<bdi dir="ltr">update</bdi></td></tr>
+<tr><td><code class="xp">unique</code></td><td>הערכים ייחודיים — <span class="gt" data-tip="קבוצה מינימלית של תכונות שמזהה כל שורה: אם מורידים ממנה תכונה, היא כבר לא מזהה." tabindex="0">מפתח קביל</span> שלא נבחר להיות הראשי</td><td><bdi dir="ltr">insert</bdi> ו־<bdi dir="ltr">update</bdi></td></tr>
 <tr><td><code class="xp">not null</code></td><td>חובה להזין ערך</td><td><bdi dir="ltr">insert</bdi> ו־<bdi dir="ltr">update</bdi></td></tr>
 <tr><td><code class="xp">foreign key … references t</code></td><td>כל ערך (שאינו <bdi dir="ltr">null</bdi>) מופיע כמפתח הראשי של <bdi dir="ltr">t</bdi> — שלמות קישור</td><td>בארבעה מקרים — ראה למטה</td></tr>
 </table></div></div></div>
@@ -118,7 +118,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3 id="ddl-keys">מפתחות — ההגדרות</h3>
 <div class="kbox formula"><div class="kbox-h"><span>הגדרות המפתחות</span></div><div class="kbox-b"><p>ההגדרות הן על <strong>התבנית</strong> — על כל יחס אפשרי עליה, ולא רק על הנתונים שיש כרגע בטבלה:</p><div class="tbl"><table>
 <tr><th>מושג</th><th>הגדרה</th><th>דוגמה</th></tr>
-<tr><td>מפתח־על</td><td>קבוצת תכונות שערכיה שונים בכל שתי שורות, בכל יחס חוקי. כל קבוצה שמכילה מפתח־על היא מפתח־על</td><td>תעודת זהות; גם (תעודת זהות, שם פרטי)</td></tr>
+<tr><td>מפתח־על</td><td>קבוצת תכונות שערכיה שונים בכל שתי שורות, בכל יחס חוקי. כל קבוצה שמכילה <span class="gt" data-tip="קבוצת תכונות שמזהה כל שורה. בשונה ממפתח קביל, מותר שיהיו בה תכונות מיותרות." tabindex="0">מפתח־על</span> היא מפתח־על</td><td>תעודת זהות; גם (תעודת זהות, שם פרטי)</td></tr>
 <tr><td>מפתח קביל</td><td>מפתח־על מינימלי. יכולים להיות כמה, ובגדלים שונים</td><td>סטודנט: תעודת זהות, וגם שם המשתמש במכללה. חייל: מספר אישי, וגם תעודת זהות</td></tr>
 <tr><td>מפתח ראשי</td><td>המפתח הקביל שנבחר. האחרים מוגדרים ב־<bdi dir="ltr">SQL</bdi> כ־<code class="xp">unique</code></td><td></td></tr>
 </table></div></div></div>
@@ -153,7 +153,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox warn"><div class="kbox-h"><span>רק לפעולות על טבלת האב</span></div><div class="kbox-b"><p>ההתנהגות החלופית חלה רק על מקרים 3 ו־4 — <bdi dir="ltr">delete</bdi> או <bdi dir="ltr">update</bdi> ב־<bdi dir="ltr">branch</bdi>. הוספה או עדכון בטבלת הבן לערך שלא קיים (מקרים 1 ו־2) נדחים <strong>תמיד</strong>.</p></div></div>
 <div class="kbox example"><div class="kbox-h"><span>מתי כל אפשרות הגיונית</span></div><div class="kbox-b"><p>מתי זה הגיוני?</p><div class="tbl"><table>
 <tr><th>הגדרה</th><th>מה יקרה</th><th>הגיוני?</th></tr>
-<tr><td><code class="xp">on delete cascade</code> מ־<bdi dir="ltr">deposit</bdi> ל־<bdi dir="ltr">branch</bdi></td><td>סגירת סניף מוחקת את כל החשבונות שלו, עם הכסף</td><td>לא — ״התנהגות מטורפת״ בהקשר הזה</td></tr>
+<tr><td><span class="gt" data-tip="כשמוחקים שורה מטבלת האב, נמחקות גם השורות שמצביעות עליה." tabindex="0"><code class="xp">on delete cascade</code></span> מ־<bdi dir="ltr">deposit</bdi> ל־<bdi dir="ltr">branch</bdi></td><td>סגירת סניף מוחקת את כל החשבונות שלו, עם הכסף</td><td>לא — ״התנהגות מטורפת״ בהקשר הזה</td></tr>
 <tr><td><code class="xp">on delete cascade</code> משורת חשבונית לחשבונית</td><td>מחיקת חשבונית מוחקת את השורות שלה</td><td>כן — לשורה אין משמעות בלי החשבונית</td></tr>
 <tr><td><code class="xp">on update cascade</code> מ־<bdi dir="ltr">deposit</bdi> ל־<bdi dir="ltr">branch</bdi></td><td>שינוי שם סניף (<bdi dir="ltr">Aviv</bdi> ← <bdi dir="ltr">Ramat Aviv</bdi>) מעדכן את כל החשבונות</td><td>כן</td></tr>
 </table></div></div></div>
@@ -192,7 +192,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="fkex.js?v=93a39934"></script><script src="sqlhow.js?v=2882e387"></script><script src="ex3alt.js?v=d9844e9e"></script><script src="sqlx.js?v=07b69925"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="joinlab.js?v=6655637d"></script><script src="ex4page.js?v=2a82cd32"></script><script src="palette.js?v=cf8db514"></script>
 </body>
 </html>

@@ -46,7 +46,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1>אחסון ואינדקסים מסודרים</h1>
-<p class="lede">למה שאילתה אחת לוקחת אלפית שנייה, ואחרת לוקחת דקות.</p><p class="klead">קריאה מהדיסק איטית פי עשרות אלפים מקריאה מהזיכרון. הדיסק נקרא ב<strong>בלוקים</strong>, ולכן מודדים שאילתה במספר הבלוקים שהיא קוראת. <strong>אינדקס</strong> חוסך קריאות: <strong>ראשי</strong> אם הקובץ ממוין לפיו, ו<strong>משני</strong> אם לא. אינדקס <strong>צפוף</strong> כולל כל ערך, ו<strong>דליל</strong> רק חלק מהם.</p>
+<p class="lede">למה שאילתה אחת לוקחת אלפית שנייה, ואחרת לוקחת דקות.</p><p class="klead">קריאה מהדיסק איטית פי עשרות אלפים מקריאה מהזיכרון. הדיסק נקרא ב<strong><span class="gt" data-tip="יחידת הקריאה מהדיסק. זמן החיפוש נמדד במספר הבלוקים שקוראים." tabindex="0">בלוקים</span></strong>, ולכן מודדים שאילתה במספר הבלוקים שהיא קוראת. <strong>אינדקס</strong> חוסך קריאות: <strong>ראשי</strong> אם הקובץ ממוין לפיו, ו<strong>משני</strong> אם לא. אינדקס <strong>צפוף</strong> כולל כל ערך, ו<strong>דליל</strong> רק חלק מהם.</p>
 </section>
 <section id="storage">
 <h2>אחסון: למה בלוקים חשובים</h2>
@@ -80,7 +80,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox theory"><div class="kbox-h"><span>איך הרשומות מסודרות בקובץ</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>ארגון קובץ</th><th>איך</th><th>טוב ל־</th></tr>
 <tr><td><strong>heap</strong></td><td>רשומה נכנסת לכל מקום פנוי. מפת מקום פנוי (free-space map) עוזרת למצוא בלוק</td><td>הכנסה מהירה; חיפוש דורש סריקה</td></tr>
-<tr><td><strong>סדרתי</strong></td><td>ממוין לפי מפתח חיפוש, עם שרשרת מצביעים. הכנסה לבלוק גלישה, וארגון מחדש מדי פעם</td><td>עיבוד סדרתי של כל הקובץ</td></tr>
+<tr><td><strong>סדרתי</strong></td><td>ממוין לפי <span class="gt" data-tip="השדה שלפיו האינדקס בנוי ומחפשים בו. הוא לא חייב להיות מפתח של הטבלה." tabindex="0">מפתח חיפוש</span>, עם שרשרת מצביעים. הכנסה לבלוק גלישה, וארגון מחדש מדי פעם</td><td>עיבוד סדרתי של כל הקובץ</td></tr>
 <tr><td><strong>B+ / hashing</strong></td><td>מבנים בהמשך העמוד</td><td>חיפוש לפי ערך</td></tr>
 </table></div><p class="sxnote">רשומות באורך קבוע: רשומה i מתחילה בבית <code class="xp">n·(i − 1)</code>. במחיקה אפשר להזיז את כל הרשומות אחריה, להעביר את האחרונה למקום הריק, או לשמור רשימה מקושרת של מקומות פנויים.</p></div></div>
 </section>
@@ -92,17 +92,17 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>ראשי</strong> (primary / clustering)</td><td>מפתח החיפוש שלו קובע את סדר הרשומות בקובץ</td></tr>
 <tr><td><strong>משני</strong> (secondary)</td><td>כל אינדקס אחר — הקובץ לא ממוין לפיו</td></tr>
 <tr><td><strong>צפוף</strong> (dense)</td><td>רשומת אינדקס לכל ערך של מפתח החיפוש</td></tr>
-<tr><td><strong>דליל</strong> (sparse)</td><td>רשומת אינדקס רק לחלק מהערכים. מוצאים את הערך הגדול ביותר שקטן או שווה למבוקש, וסורקים משם. אפשרי רק לאינדקס ראשי</td></tr>
+<tr><td><strong>דליל</strong> (sparse)</td><td>רשומת אינדקס רק לחלק מהערכים. מוצאים את הערך הגדול ביותר שקטן או שווה למבוקש, וסורקים משם. אפשרי רק <span class="gt" data-tip="אינדקס על השדה שהקובץ ממוין לפיו." tabindex="0">לאינדקס ראשי</span></td></tr>
 </table></div></div></div>
 <div class="kbox example"><div class="kbox-h"><span>אינדקס צפוף ואינדקס דליל על אותו קובץ</span></div><div class="kbox-b"><div class="rtrow">
-<div class="rtwrap"><div class="rtname">אינדקס צפוף</div><table class="rt" dir="ltr"><tbody><tr><td>Aviv</td></tr><tr><td>Hamerkaz</td></tr><tr><td>Pinkas</td></tr><tr><td>Tsafon</td></tr></tbody></table></div>
-<div class="rtwrap"><div class="rtname">אינדקס דליל</div><table class="rt" dir="ltr"><tbody><tr><td>Aviv</td></tr><tr><td>Pinkas</td></tr></tbody></table></div>
+<div class="rtwrap"><div class="rtname"><span class="gt" data-tip="אינדקס שיש בו רשומה לכל ערך של מפתח החיפוש." tabindex="0">אינדקס צפוף</span></div><table class="rt" dir="ltr"><tbody><tr><td>Aviv</td></tr><tr><td>Hamerkaz</td></tr><tr><td>Pinkas</td></tr><tr><td>Tsafon</td></tr></tbody></table></div>
+<div class="rtwrap"><div class="rtname"><span class="gt" data-tip="אינדקס שיש בו רשומה רק לחלק מהערכים, בדרך כלל אחת לכל בלוק." tabindex="0">אינדקס דליל</span></div><table class="rt" dir="ltr"><tbody><tr><td>Aviv</td></tr><tr><td>Pinkas</td></tr></tbody></table></div>
 <div class="rtwrap"><div class="rtname">קובץ deposit (ממוין לפי סניף)</div><table class="rt" dir="ltr"><tbody><tr><td>Aviv</td><td>217</td><td>Avivi</td><td>750</td></tr><tr><td>Hamerkaz</td><td>101</td><td>Morag</td><td>500</td></tr><tr><td>Hamerkaz</td><td>110</td><td>Lerner</td><td>600</td></tr><tr><td>Pinkas</td><td>215</td><td>Tamir</td><td>700</td></tr><tr><td>Tsafon</td><td>102</td><td>Even</td><td>400</td></tr><tr><td>Tsafon</td><td>201</td><td>Levy</td><td>900</td></tr></tbody></table></div></div><p>חיפוש Hamerkaz באינדקס הדליל: הערך הגדול ביותר שקטן או שווה ל־Hamerkaz הוא Aviv. מתחילים מהרשומה של Aviv וסורקים קדימה. אינדקס דליל קטן יותר, אבל חיפוש בו קצת יותר איטי.</p></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>אינדקס מסודר מול <bdi dir="ltr">hash</bdi></span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>שני סוגי אינדקסים בקורס</th><th>מה הם נותנים</th></tr>
 <tr><td><b>מסודר</b> (ordered)</td><td>גישה מהירה גם <b>אקראית</b> — ערך בודד, <code class="xp">where branch_name = 'Pinkas'</code> — וגם <b>סדרתית</b> — טווח, <code class="xp">where branch_name between 'Darom' and 'Tsafon'</code>. (״אקראית״ הוא רק שם: random access.)</td></tr>
 <tr><td><b>hash</b></td><td>גישה מהירה לערך בודד. בהמשך העמוד.</td></tr>
-</table></div><p>שמות נוספים: אינדקס ראשי נקרא גם <b>clustering index</b> — הרשומות עם אותו ערך יושבות יחד. אינדקס משני נקרא <b>non-clustering</b>. צפוף ודליל הם שתי צורות של אינדקס ראשי.</p></div></div>
+</table></div><p>שמות נוספים: אינדקס ראשי נקרא גם <b>clustering index</b> — הרשומות עם אותו ערך יושבות יחד. <span class="gt" data-tip="אינדקס על שדה שהקובץ לא ממוין לפיו. הוא תמיד צפוף." tabindex="0">אינדקס משני</span> נקרא <b>non-clustering</b>. צפוף ודליל הם שתי צורות של אינדקס ראשי.</p></div></div>
 <h3 id="icost">כמה עולה אינדקס? צפוף, דליל ומשני</h3>
 <p>לכל אינדקס יש שני מחירים: <b>תקורת גישה</b> — כמה בלוקים קוראים כדי לענות על שאילתה — ו<b>תקורת עדכון</b> — כמה בלוקים צריך לכתוב בכל הכנסה, מחיקה או שינוי. ויש גם המקום שהאינדקס תופס.</p>
 <div class="ex gstep" data-gen="i-cost"><div class="q"><b>דוגמה</b>אותו קובץ deposit, אותן שאילתות, עם ובלי אינדקס.</div></div>
@@ -110,11 +110,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><th></th><th>תקורת גישה</th><th>תקורת עדכון</th><th>גודל</th></tr>
 <tr><td><b>צפוף</b></td><td>הכי טובה. שם שלא קיים — תשובה בלי לגשת לקובץ</td><td>גבוהה: כל ערך חדש, מחיקת הרשומה האחרונה של ערך, או שינוי ערך — גם כתיבה לאינדקס</td><td>גדול</td></tr>
 <tr><td><b>דליל</b></td><td>כמעט כמו צפוף: לכל היותר בלוק אחד מיותר</td><td>נמוכה: רק כשמשתנה הערך הראשון של בלוק</td><td>קטן — נכנס לזיכרון</td></tr>
-<tr><td><b>משני</b></td><td>אינדקס + דלי + כל בלוק שבו מופיע הערך</td><td>הכי גבוהה: גם האינדקס וגם הדלי</td><td>גדול (כל הערכים)</td></tr>
+<tr><td><b>משני</b></td><td>אינדקס + <span class="gt" data-tip="המקום שבו נשמרות כל הרשומות שפונקציית ה-hash נתנה להן אותה כתובת." tabindex="0">דלי</span> + כל בלוק שבו מופיע הערך</td><td>הכי גבוהה: גם האינדקס וגם הדלי</td><td>גדול (כל הערכים)</td></tr>
 <tr><td><b>בלי אינדקס</b></td><td>כל הקובץ</td><td>אין</td><td>—</td></tr>
 </table></div></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>כמה לדלל? רשומת אינדקס אחת לכל בלוק</span></div><div class="kbox-b"><p>בכל מקרה קוראים בלוק שלם — אי אפשר לקרוא חצי בלוק. לכן אין טעם להחזיק כמה מצביעים לאותו בלוק: מצביע אחד לבלוק נותן כמעט את אותה תקורת גישה, ומקטין דרמטית את תקורת העדכון ואת גודל האינדקס. זו ״נקודת האיזון״ הרגילה (אפשר קצת יותר או קצת פחות).</p>
-<p>דוגמה: רשומת סטודנט של כ־200 בתים, בלוק של 4 KB — בערך 20 רשומות בבלוק. אינדקס דליל של רשומה לבלוק קטן פי 20 מאינדקס צפוף על מפתח ראשי.</p>
+<p>דוגמה: רשומת סטודנט של כ־200 בתים, בלוק של 4 KB — בערך 20 רשומות בבלוק. אינדקס דליל של רשומה לבלוק קטן פי 20 מאינדקס צפוף על <span class="gt" data-tip="המפתח הקביל שבחרו לזהות בו את השורות. הערכים בו ייחודיים ואף פעם לא null." tabindex="0">מפתח ראשי</span>.</p>
 <p>לא לדלל יותר מדי: מיליון ערכים עם 2 רשומות אינדקס — כמעט כמו לסרוק את הקובץ.</p></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>אינדקס משני</span></div><div class="kbox-b"><p>באינדקס <strong>משני</strong> הקובץ לא ממוין לפי המפתח, ולכן הוא חייב להיות צפוף. לערך שמופיע בכמה רשומות: כמה רשומות אינדקס, או רשומה אחת עם כמה מצביעים, או רשומה אחת שמצביעה ל״דלי״ של מצביעים.</p><p>אינדקס משני פחות יעיל מאינדקס ראשי מכל בחינה — ועדיין הרבה יותר יעיל מבלי אינדקס: בלעדיו צריך לקרוא את הקובץ עד הסוף, כי הערך יכול להופיע בכל מקום.</p></div></div>
 <div class="kbox warn"><div class="kbox-h"><span>על אילו תכונות להקים אינדקס?</span></div><div class="kbox-b"><p><b>כן:</b> תכונות שמחפשים לפיהן הרבה. החיפוש הנפוץ ביותר — אינדקס ראשי; חיפושים פחות נפוצים — אינדקס משני.</p><p><b>לא:</b> תכונה שמתעדכנת כל הזמן — למשל יתרת חשבון, שמשתנה בכל משיכה, תשלום וחיוב. כל עדכון כזה הוא גם עדכון של האינדקס. מרוויחים מעט בחיפוש ומפסידים הרבה בעדכון. זה המקרה הקלאסי שבו לא מקימים אינדקס בכלל.</p><p>את ההחלטה מקבל מנהל בסיס הנתונים (DBA) לפי השאילתות הצפויות. מנוע בסיס הנתונים משתמש באינדקס לבד, כשהוא רואה שאילתה שמתאימה לו.</p></div></div>
@@ -127,7 +127,7 @@ drop index br_indx;</pre></div></div>
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="gstep.js?v=c455cb0c"></script><script src="bpt.js?v=2b0d0f75"></script><script src="ehash.js?v=3d52d3be"></script><script src="idxpage.js?v=f16f0437"></script>
 </body>
 </html>

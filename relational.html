@@ -63,7 +63,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>בסיס נתונים יחסי</strong></td><td>אוסף יחסים, לכל אחד שם ייחודי</td><td>ארבעת היחסים של הבנק</td></tr>
 </table></div></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>ההגדרה המתמטית</span></div><div class="kbox-b">
-<p>יחס עם <bdi dir="ltr">n</bdi> תכונות הוא תת־קבוצה של המכפלה הקרטזית של התחומים:</p>
+<p>יחס עם <bdi dir="ltr">n</bdi> תכונות הוא תת־קבוצה של <span class="gt" data-tip="מחברת כל שורה מהטבלה הראשונה עם כל שורה מהשנייה." tabindex="0">המכפלה הקרטזית</span> של התחומים:</p>
 <p class="mathline"><code class="xp">r ⊆ D<sub>1</sub> × D<sub>2</sub> × … × D<sub>n</sub></code></p>
 <p>המשמעות המעשית: יחס הוא <strong>קבוצה</strong>. אין בו שורות כפולות, ואין חשיבות לסדר השורות. לכן הטלה שמייצרת שתי שורות זהות משאירה רק אחת מהן.</p></div></div>
 <h3>מהדיאגרמה לטבלאות — מערכת הבנק</h3>
@@ -92,7 +92,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td class="c">6</td><td>תכונה רב־ערכית</td><td>טבלה נפרדת: המפתח של הבעלים + הערך</td><td>שניהם יחד</td></tr>
 <tr><td class="c">7</td><td>קשר רקורסיבי</td><td>כמו כל קשר, אבל המפתח מופיע פעמיים — בשמות לפי התפקיד</td><td>לפי סוג הקשר</td></tr>
 </table></div></div></div>
-<div class="kbox example"><div class="kbox-h"><span>סימון בתבניות</span></div><div class="kbox-b"><p><u>קו תחתון</u> = מפתח ראשי. <i class="fk">נטוי</i> = מפתח זר: עמודה שמצביעה על מפתח של טבלה אחרת. הסימון של מפתח זר אינו חובה בתרגיל, אבל הוא עוזר לבדוק שלא שכחת חיבור.</p></div></div>
+<div class="kbox example"><div class="kbox-h"><span>סימון בתבניות</span></div><div class="kbox-b"><p><u>קו תחתון</u> = <span class="gt" data-tip="המפתח הקביל שבחרו לזהות בו את השורות. הערכים בו ייחודיים ואף פעם לא null." tabindex="0">מפתח ראשי</span>. <i class="fk">נטוי</i> = מפתח זר: עמודה שמצביעה על מפתח של טבלה אחרת. הסימון של <span class="gt" data-tip="עמודה שהערכים שלה הם מפתח של טבלה אחרת. כך מקשרים בין טבלאות." tabindex="0">מפתח זר</span> אינו חובה בתרגיל, אבל הוא עוזר לבדוק שלא שכחת חיבור.</p></div></div>
 <h3>פתרון מודרך: המרפאה מתרגיל 1 לטבלאות</h3>
 <p>כדי לא לפתור בשבילך את שאלה 2, הדוגמה כאן היא המרפאה מחלק א׳. הכללים זהים.</p>
 <div class="ex mapx" data-q="clinic">
@@ -101,7 +101,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="exfig"><figure class="fig livefig algfig"><div class="algpanel"></div><figcaption class="livecap"></figcaption></figure>
 <div class="stepbar"><button class="btn ghost prevBtn" type="button">הקודם</button><span class="prog"></span><button class="btn nextBtn" type="button">השלב הבא</button><button class="btn ghost allBtn" type="button">לפתרון המלא</button></div></div>
 <div class="steps">
-<div class="step"><div class="sh">סדר העבודה</div><p>עוברים על הדיאגרמה בסדר קבוע: (1) ישויות חזקות, (2) קשרי <bdi dir="ltr">1:N</bdi>, (3) ישויות חלשות, (4) קשרי <bdi dir="ltr">M:N</bdi>. בכל שלב הרכיב שמטפלים בו מסומן בתרשים, והטבלה החדשה מסומנת ברשימה.</p></div>
+<div class="step"><div class="sh">סדר העבודה</div><p>עוברים על הדיאגרמה בסדר קבוע: (1) <span class="gt" data-tip="ישות שיש לה מפתח משלה, ולכן לא צריך ישות אחרת כדי לזהות אותה." tabindex="0">ישויות חזקות</span>, (2) קשרי <bdi dir="ltr">1:N</bdi>, (3) <span class="gt" data-tip="ישות שאין לה מפתח משלה. מזהים אותה בעזרת המפתח של הישות השולטת ועוד מפתח חלקי." tabindex="0">ישויות חלשות</span>, (4) קשרי <bdi dir="ltr">M:N</bdi>. בכל שלב הרכיב שמטפלים בו מסומן בתרשים, והטבלה החדשה מסומנת ברשימה.</p></div>
 <div class="step"><div class="sh">כלל 1: ישויות חזקות</div><p>כל מלבן רגיל הופך לטבלה עם התכונות שלו. המפתח מקבל קו תחתון.</p><p>ביקור הוא גם ישות חזקה, אבל נטפל בו בשלב הבא יחד עם הקשרים שלו.</p></div>
 <div class="step"><div class="sh">כלל 4: ביקור והקשרים <bdi dir="ltr">1:N</bdi> שלו</div><p><span class="r">טיפל</span> ו<span class="r">של</span> הם <bdi dir="ltr">1:N</bdi>: לכל ביקור רופא אחד וחולה אחד. לכן הם לא מקבלים טבלה. במקום זה <code class="xp">doc_id</code> ו־<code class="xp">patient_id</code> נכנסים כעמודות לטבלה של ביקור.</p><p>למה דווקא לצד ה־<bdi dir="ltr">N</bdi>? כי לכל ביקור יש ערך <strong>אחד</strong> של רופא. לרופא יש ביקורים רבים, ובתא אחד אי אפשר לשים רשימה.</p></div>
 <div class="step"><div class="sh">כלל 2: ישות חלשה</div><p>שיבוץ מזוהה דרך הרופא. הטבלה מקבלת את <code class="xp">doc_id</code> של הרופא, ויחד עם המפתח החלקי (יום, שעת התחלה) הוא המפתח הראשי.</p><p>הקשר המזהה <span class="r">משובץ</span> לא מקבל טבלה — הוא כבר מיוצג ב־<code class="xp">doc_id</code> שבטבלה.</p></div>
@@ -115,13 +115,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>ישות חזקה הופכת לטבלה עם התכונות שלה. ישות חלשה מקבלת גם את המפתח של השולטת.</li>
 <li>קשר <bdi dir="ltr">M</bdi>:<bdi dir="ltr">N</bdi> הופך לטבלה עם המפתחות של שני הצדדים ותכונות הקשר.</li>
 <li>קשר 1:<bdi dir="ltr">N</bdi> לא הופך לטבלה: המפתח של צד ה-1 נכנס כעמודה לטבלה של צד ה-<bdi dir="ltr">N</bdi>.</li>
-<li>תכונה רב-ערכית הופכת לטבלה נפרדת: המפתח של הבעלים והערך.</li>
+<li><span class="gt" data-tip="תכונה שיכולים להיות לה כמה ערכים לאותה ישות, למשל כמה מספרי טלפון." tabindex="0">תכונה רב-ערכית</span> הופכת לטבלה נפרדת: המפתח של הבעלים והערך.</li>
 </ul></div></div>
 <div class="pager"><a class="prev" href="er.html"><span>הקודם</span>1 · מודל ER</a><a class="next" href="algebra.html"><span>הבא</span>2.2 · האופרטורים ושיטת כתיבה</a></div>
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=7856cc54"></script><script src="peek.js?v=4c762b74"></script><script src="palette.js?v=cf8db514"></script><script src="ex2sol.js?v=18aa3e35"></script><script src="tagger.js?v=03403f81"></script><script src="rax.js?v=98da61c1"></script>
 </body>
 </html>

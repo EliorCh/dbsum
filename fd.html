@@ -47,7 +47,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1>תלויות פונקציונליות: ההגדרה והוכחות ממנה</h1>
-<p class="lede">איך אומרים "העמודה הזו קובעת את העמודה הזו", ואיך מוכיחים את זה.</p><p class="klead"><strong>תלות פונקציונלית</strong> <span class="ltr" style="white-space:nowrap">α → β</span> אומרת: אם שתי שורות מסכימות על α, הן מסכימות גם על β. תלות <strong>טריוויאלית</strong> מתקיימת תמיד. <strong>מפתח-על</strong> הוא קבוצת תכונות שקובעת את כל השאר. <strong><bdi dir="ltr">F⁺</bdi></strong> היא קבוצת כל התלויות שנובעות מ-<bdi dir="ltr">F</bdi>.</p>
+<p class="lede">איך אומרים "העמודה הזו קובעת את העמודה הזו", ואיך מוכיחים את זה.</p><p class="klead"><strong><span class="gt" data-tip="α → β: כל שתי שורות שמסכימות על α מסכימות גם על β." tabindex="0">תלות פונקציונלית</span></strong> <span class="ltr" style="white-space:nowrap">α → β</span> אומרת: אם שתי שורות מסכימות על α, הן מסכימות גם על β. תלות <strong>טריוויאלית</strong> מתקיימת תמיד. <strong><span class="gt" data-tip="קבוצת תכונות שמזהה כל שורה. בשונה ממפתח קביל, מותר שיהיו בה תכונות מיותרות." tabindex="0">מפתח-על</span></strong> הוא קבוצת תכונות שקובעת את כל השאר. <strong><bdi dir="ltr">F⁺</bdi></strong> היא קבוצת כל התלויות שנובעות מ-<bdi dir="ltr">F</bdi>.</p>
 </section>
 <!-- /SUMMARY -->
 <section id="fd-def">
@@ -89,12 +89,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox warn"><div class="kbox-h"><span>זו לא ״טרנזיטיביות, ברור״</span></div><div class="kbox-b"><p>החץ נקרא ״<bdi dir="ltr">A</bdi> גורר <bdi dir="ltr">H</bdi>״, אבל <strong>זו לא גרירה לוגית</strong>: <bdi dir="ltr">A, B</bdi> ו־<bdi dir="ltr">H</bdi> הן קבוצות של תכונות, לא פסוקים. אי אפשר לנמק ״לפי טרנזיטיביות״ לפני שמוכיחים — וזה בדיוק מה שההוכחה למעלה עושה. (כלל הטרנזיטיביות של ארמסטרונג מוכח מההגדרה באותה דרך.)</p></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>הסגור של <bdi dir="ltr">F</bdi></span></div><div class="kbox-b"><p><bdi dir="ltr">F</bdi>⁺ היא קבוצת <strong>כל</strong> התלויות שנובעות מ־<bdi dir="ltr">F</bdi> — כל תלות שמתקיימת בכל יחס שמקיים את <bdi dir="ltr">F</bdi>. למשל <bdi dir="ltr">A → H</bdi> שייכת ל־<bdi dir="ltr">F</bdi>⁺ אף שאינה ב־<bdi dir="ltr">F</bdi>:</p>
 <p class="mathline"><code class="xp">A → H ∈ F⁺</code></p></div></div>
-<div class="kbox example"><div class="kbox-h"><span>הסגורים בדוגמה הזו</span></div><div class="kbox-b"><p>הסגורים של קבוצות תכונות בדוגמה הזו מחושבים צעד אחרי צעד בפרק <a href="closure.html#closure">סגור α⁺</a>, והמפתח הקביל בפרק <a href="closure.html#keys">מפתח קביל</a>. התוצאות שם:</p><p class="mathline"><code class="xp">A⁺ = ABCH</code></p><p class="mathline"><code class="xp">AG⁺ = ABCGHI = R</code></p><p>לכן <bdi dir="ltr">AG</bdi> הוא מפתח־על, ומאלגוריתם המפתח הקביל יוצא שהוא גם המפתח הקביל היחיד.</p></div></div>
+<div class="kbox example"><div class="kbox-h"><span>הסגורים בדוגמה הזו</span></div><div class="kbox-b"><p>הסגורים של קבוצות תכונות בדוגמה הזו מחושבים צעד אחרי צעד בפרק <a href="closure.html#closure">סגור α⁺</a>, <span class="gt" data-tip="קבוצה מינימלית של תכונות שמזהה כל שורה: אם מורידים ממנה תכונה, היא כבר לא מזהה." tabindex="0">והמפתח הקביל</span> בפרק <a href="closure.html#keys">מפתח קביל</a>. התוצאות שם:</p><p class="mathline"><code class="xp">A⁺ = ABCH</code></p><p class="mathline"><code class="xp">AG⁺ = ABCGHI = R</code></p><p>לכן <bdi dir="ltr">AG</bdi> הוא מפתח־על, ומאלגוריתם המפתח הקביל יוצא שהוא גם המפתח הקביל היחיד.</p></div></div>
 <div class="kbox example"><div class="kbox-h"><span>״למה תלות היא אילוץ״ — דוגמה מהחיים</span></div><div class="kbox-b"><p>טבלת תשלומים של מדור שכר לימוד:</p>
 <p class="mathline"><code class="xp">Payments = (student-id, first-name, last-name, user, date, amount)</code></p>
 <p>לסטודנט יש הרבה תשלומים, ולכן <bdi dir="ltr">student-id</bdi> חוזר בהרבה שורות. אבל בכל השורות האלה השם ושם המשתמש חייבים להיות זהים:</p>
 <p class="mathline"><code class="xp">student-id → first-name, last-name, user</code></p>
-<p>אם אותו <bdi dir="ltr">student-id</bdi> מופיע פעם עם ״יוסי״ ופעם עם ״נעמה״, ״זו בוודאות שגיאה״. שום טיפוס, מפתח או מפתח זר לא תופסים את זה — רק התלות.</p></div></div>
+<p>אם אותו <bdi dir="ltr">student-id</bdi> מופיע פעם עם ״יוסי״ ופעם עם ״נעמה״, ״זו בוודאות שגיאה״. שום טיפוס, מפתח או <span class="gt" data-tip="עמודה שהערכים שלה הם מפתח של טבלה אחרת. כך מקשרים בין טבלאות." tabindex="0">מפתח זר</span> לא תופסים את זה — רק התלות.</p></div></div>
 <h3 id="fd-notation">סימון — מה נכון לכתוב</h3>
 <div class="kbox formula"><div class="kbox-h"><span>סימון נכון ושגוי</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>כותבים</th><th>לא כותבים</th><th>למה</th></tr>
@@ -124,7 +124,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>מיקוד מכסה כמה בניינים סמוכים, וכולם באותה עיר — ולכן <bdi dir="ltr">zip → city.</bdi></li>
 <li>במערכת אמיתית לא בטוח שהיו אוכפים את זה; זו דוגמה בלבד.</li>
 </ul>
-<div class="kbox example"><div class="kbox-h"><span>לקראת נרמול</span></div><div class="kbox-b"><p>על התבנית (<bdi dir="ltr">street, city, zip</bdi>) עם שתי התלויות האלה: המפתחות הקבילים הם {<bdi dir="ltr">street, city</bdi>} ו־{<bdi dir="ltr">street, zip</bdi>}. התלות <bdi dir="ltr">zip → city</bdi> מפרה <bdi dir="ltr">BCNF</bdi>, כי <bdi dir="ltr">zip</bdi> אינו מפתח־על. אבל <bdi dir="ltr">city</bdi> שייכת למפתח קביל, ולכן התבנית ב־<bdi dir="ltr">3NF</bdi>. זו הדוגמה הקלאסית לתבנית שנמצאת ב־<bdi dir="ltr">3NF</bdi> ולא ב־<bdi dir="ltr">BCNF</bdi> — היא תחזור ב<a href="norm.html">פרק הנרמול</a>.</p></div></div>
+<div class="kbox example"><div class="kbox-h"><span>לקראת נרמול</span></div><div class="kbox-b"><p>על התבנית (<bdi dir="ltr">street, city, zip</bdi>) עם שתי התלויות האלה: המפתחות הקבילים הם {<bdi dir="ltr">street, city</bdi>} ו־{<bdi dir="ltr">street, zip</bdi>}. התלות <bdi dir="ltr">zip → city</bdi> מפרה <bdi dir="ltr"><span class="gt" data-tip="צורה נורמלית: בכל תלות לא טריוויאלית, אגף שמאל הוא מפתח-על." tabindex="0">BCNF</span></bdi>, כי <bdi dir="ltr">zip</bdi> אינו מפתח־על. אבל <bdi dir="ltr">city</bdi> שייכת למפתח קביל, ולכן התבנית ב־<bdi dir="ltr"><span class="gt" data-tip="כמו BCNF, אבל מותר גם שכל תכונה חדשה באגף ימין תהיה חלק ממפתח קביל." tabindex="0">3NF</span></bdi>. זו הדוגמה הקלאסית לתבנית שנמצאת ב־<bdi dir="ltr">3NF</bdi> ולא ב־<bdi dir="ltr">BCNF</bdi> — היא תחזור ב<a href="norm.html">פרק הנרמול</a>.</p></div></div>
 </section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>תלות נקבעת מהעולם, לא מהטבלה. מטבלה אחת אפשר רק להפריך תלות, לא להוכיח שהיא מתקיימת.</li>
@@ -136,7 +136,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=7856cc54"></script><script src="gstep.js?v=c455cb0c"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=76251260"></script>
 </body>
 </html>

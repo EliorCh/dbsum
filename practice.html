@@ -24,9 +24,9 @@
 <h1>מטלות תרגול</h1>
 <p class="lede">שלוש מטלות חדשות במבנה ובניסוח של תרגילי הבית. כל מטלה מתרגלת את אותם רעיונות כמו התרגיל המקביל, על נושא אחר. מטלות 2 ו־3 משתמשות באותה סכמה, כמו שתרגיל 3 חוזר על השאילתות של תרגיל 2 — הפעם ב־SQL.</p>
 <div class="ixtools">
-<div><b>מטלה 1 — מודל ER</b>כמו תרגיל 1: תכנון דיאגרמה מתיאור מילולי, קשר רקורסיבי, ושאלה עיונית.</div>
+<div><b>מטלה 1 — מודל ER</b>כמו תרגיל 1: תכנון דיאגרמה מתיאור מילולי, <span class="gt" data-tip="קשר שאותו טיפוס ישויות נמצא בשני הצדדים שלו, למשל עובד שמנהל עובד." tabindex="0">קשר רקורסיבי</span>, ושאלה עיונית.</div>
 <div><b>מטלה 2 — מודל היחסים</b>כמו תרגיל 2: תכנון טבלאות, מיפוי דיאגרמה נתונה, ושאילתות באלגברת יחסים ובתחשיב.</div>
-<div><b>מטלה 3 — SQL</b>כמו תרגיל 3: שאילתות, עדכונים, תצפיות והקבצה. כל שאילתה שתכתוב נבדקת אוטומטית.</div>
+<div><b>מטלה 3 — SQL</b>כמו תרגיל 3: שאילתות, עדכונים, <span class="gt" data-tip="שאילתה ששומרים עם שם ומשתמשים בה כמו בטבלה. התוצאה מחושבת מחדש בכל שימוש." tabindex="0">תצפיות</span> והקבצה. כל שאילתה שתכתוב נבדקת אוטומטית.</div>
 </div>
 <div class="kbox example"><div class="kbox-h"><span>איך לעבוד</span></div><div class="kbox-b"><p>פתור על דף קודם. כשנתקעים — רמז אחד, ולנסות שוב. הפתרון המלא בסוף כל סעיף, בתחביר של הקורס.</p></div></div>
 </section>
@@ -44,7 +44,7 @@
 <li><strong>כרטיס:</strong> ״יכול לרכוש כמה כרטיסים לאותה הקרנה״ — אם ״רוכש״ היה קשר M:N בין לקוח להקרנה, כמה שורות היו לזוג (לקוח, הקרנה)? מה זה אומר על כרטיס? ומה מזהה כרטיס בתוך הקרנה?</li>
 </ol>
 <div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button><button class="btn ghost checkBtn" type="button">בדוק את עצמך</button></div>
-<div class="check" hidden=""><ul class="check-list"><li>בדיאגרמה שלך יש 7 טיפוסי ישויות, ושניים מהם חלשים.</li><li>אין אף תכונה שהיא שם של ישות אחרת (״סרט״ כתכונה של הקרנה).</li><li>אפשר לשמור שני כרטיסים של אותו לקוח לאותה הקרנה.</li><li>אפשר לדעת עבור כל כרטיס באיזו עיר ובאיזה אולם הוא.</li></ul></div>
+<div class="check" hidden=""><ul class="check-list"><li>בדיאגרמה שלך יש 7 <span class="gt" data-tip="קבוצה של ישויות מאותו סוג, למשל כל הלקוחות. מסומנת במלבן." tabindex="0">טיפוסי ישויות</span>, ושניים מהם חלשים.</li><li>אין אף תכונה שהיא שם של ישות אחרת (״סרט״ כתכונה של הקרנה).</li><li>אפשר לשמור שני כרטיסים של אותו לקוח לאותה הקרנה.</li><li>אפשר לדעת עבור כל כרטיס באיזו עיר ובאיזה אולם הוא.</li></ul></div>
 </div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
@@ -107,7 +107,7 @@
 <section id="m2">
 <h2 class="sheet">מטלה 2 — מודל היחסים</h2>
 <h3 id="m2q1">שאלה 1</h3>
-<div class="taskq"><p><strong>תכנן בסיס נתונים יחסי למערכת בתי הקולנוע ממטלה 1 שאלה 1.</strong> ציין מפתח ראשי לכל תבנית.</p>
+<div class="taskq"><p><strong>תכנן בסיס נתונים יחסי למערכת בתי הקולנוע ממטלה 1 שאלה 1.</strong> ציין <span class="gt" data-tip="המפתח הקביל שבחרו לזהות בו את השורות. הערכים בו ייחודיים ואף פעם לא null." tabindex="0">מפתח ראשי</span> לכל תבנית.</p>
 <div class="recap"><div class="recaph">תיאור המערכת (מטלה 1, <a href="#m1q1">שאלה 1</a>)</div>
 <p>לכל בית קולנוע יש לשמור את שמו (ייחודי), כתובתו ועירו. בכל בית קולנוע יש מספר אולמות, הממוספרים 1, 2, 3 וכו׳ בתוך בית הקולנוע (בבתי קולנוע שונים עשויים להיות אולמות עם אותו מספר). לכל אולם יש לשמור את מספר המושבים בו.</p>
 <p>לכל סרט יש לשמור קוד (ייחודי), שם, אורך בדקות, וז׳אנר אחד או יותר. סרט מוקרן באולמות שונים ובמועדים שונים; לכל הקרנה יש לשמור תאריך, שעת התחלה ומחיר כרטיס.</p>
@@ -116,12 +116,12 @@
 <figure class="fig"><div data-show="arctk" data-spec="cinemaER"></div><figcaption>אולם וכרטיס — ישויות חלשות; הקרנה — ישות עם מזהה משלה; סרט–ז׳אנר <bdi dir="ltr">M:N</bdi></figcaption></figure></details></div>
 <div class="ladder" data-check="">
 <ol class="hints">
-<li>עבור על <a href="relational.html#er2rel">כללי המיפוי</a> לפי הסדר: ישויות חזקות, קשרי <bdi dir="ltr">1:N</bdi>, ישויות חלשות, קשרי <bdi dir="ltr">M:N</bdi>.</li>
+<li>עבור על <a href="relational.html#er2rel">כללי המיפוי</a> לפי הסדר: <span class="gt" data-tip="ישות שיש לה מפתח משלה, ולכן לא צריך ישות אחרת כדי לזהות אותה." tabindex="0">ישויות חזקות</span>, קשרי <bdi dir="ltr">1:N</bdi>, <span class="gt" data-tip="ישות שאין לה מפתח משלה. מזהים אותה בעזרת המפתח של הישות השולטת ועוד מפתח חלקי." tabindex="0">ישויות חלשות</span>, קשרי <bdi dir="ltr">M:N</bdi>.</li>
 <li>הקרנה קשורה גם לסרט וגם לאולם בקשרי <bdi dir="ltr">1:N</bdi>. כמה עמודות צריך כדי להצביע על אולם?</li>
 <li>כרטיס הוא ישות חלשה של הקרנה. ממה מורכב המפתח שלו? ואיפה נכנס הלקוח?</li>
 </ol>
 <div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button><button class="btn ghost checkBtn" type="button">בדוק את עצמך</button></div>
-<div class="check" hidden=""><ul class="check-list"><li>יש לך 7 טבלאות (או 8, אם שמרת גם טבלת ז׳אנרים נפרדת).</li><li>למפתח של טבלת האולמות יש 2 עמודות, ולמפתח של טבלת הכרטיסים יש 3.</li><li>בטבלת ההקרנות יש 3 עמודות של מפתחות זרים.</li><li>אין טבלה לאף אחד מהקשרים, חוץ מסרט–ז׳אנר.</li></ul></div>
+<div class="check" hidden=""><ul class="check-list"><li>יש לך 7 טבלאות (או 8, אם שמרת גם טבלת ז׳אנרים נפרדת).</li><li>למפתח של טבלת האולמות יש 2 עמודות, ולמפתח של טבלת הכרטיסים יש 3.</li><li>בטבלת ההקרנות יש 3 עמודות של <span class="gt" data-tip="עמודה שהערכים שלה הם מפתח של טבלה אחרת. כך מקשרים בין טבלאות." tabindex="0">מפתחות זרים</span>.</li><li>אין טבלה לאף אחד מהקשרים, חוץ מסרט–ז׳אנר.</li></ul></div>
 </div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
@@ -272,7 +272,7 @@ Teaches = (lecturer-name, <u>course-id</u>, <u>semester</u>)</pre>
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="mra.js?v=fbafdbbf"></script><script src="sqldata.js?v=545e31a2"></script><script src="mdata.js?v=eef38fed"></script><script src="sqlx.js?v=07b69925"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="practice.js?v=f4440952"></script><script src="palette.js?v=cf8db514"></script><script src="tagger.js?v=03403f81"></script><script src="rax.js?v=98da61c1"></script>
 </body>
 </html>

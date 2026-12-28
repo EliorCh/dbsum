@@ -20,12 +20,12 @@
 <main>
 <header class="chap"><a class="chapnav prev" href="norm.html"><span>פרק קודם</span> תיכון ונרמול</a><div class="chapmid"><div class="chapnum">שאלות ופתרונות · פרק 6</div><div class="chaptitle">תרגיל 7: עצי <bdi dir="ltr">B+</bdi> ו-<bdi dir="ltr">hashing</bdi></div></div><a class="chapnav next" href="cc.html"><span>פרק הבא</span> בקרת בו־זמניות</a></header>
 <div class="wrap">
-<section class="hero" id="top"><p class="lede">לבנות עץ <bdi dir="ltr">B+</bdi>, לעדכן אותו, ולחשב את הגודל של צומת.</p><div class="kbox example"><div class="kbox-h"><span>לפני שמתחילים</span></div><div class="kbox-b"><p>בתרגיל 7 בונים עצי <bdi dir="ltr">B</bdi>+ ומעדכנים אותם, מחשבים את <bdi dir="ltr">n</bdi>, ובונים <bdi dir="ltr">extendable hashing</bdi>.</p><ul class="sumkeys"><li>צומת: עד <bdi dir="ltr">n</bdi> מצביעים ו־<code class="xp">n−1</code> ערכים. פנימי: לפחות <code class="xp">⌈n/2⌉</code> מצביעים. עלה: לפחות <code class="xp">⌈(n−1)/2⌉</code> ערכים.</li><li>פיצול עלה: הערך הראשון של העלה החדש מועתק להורה. פיצול פנימי: הערך האמצעי עולה.</li><li><bdi dir="ltr">n</bdi> מגודל הבלוק: <code class="xp">n · P + (n − 1) · K ≤ B</code>.</li><li><bdi dir="ltr">extendable hashing</bdi>: עומק מקומי קטן מהגלובלי — מפצלים דלי; שווה — מכפילים קודם את הטבלה.</li></ul><p class="recaplinks">לחזרה מלאה: <a href="hashing.html#sum">סיכום הפרק</a> · <a href="bplus.html#bplus">עץ <bdi dir="ltr">B</bdi>+</a> · <a href="hashing.html#hashing">Hashing</a></p></div></div></section>
+<section class="hero" id="top"><p class="lede">לבנות עץ <bdi dir="ltr">B+</bdi>, לעדכן אותו, ולחשב את הגודל של צומת.</p><div class="kbox example"><div class="kbox-h"><span>לפני שמתחילים</span></div><div class="kbox-b"><p>בתרגיל 7 בונים עצי <bdi dir="ltr">B</bdi>+ ומעדכנים אותם, מחשבים את <bdi dir="ltr">n</bdi>, ובונים <bdi dir="ltr">extendable hashing</bdi>.</p><ul class="sumkeys"><li>צומת: עד <bdi dir="ltr">n</bdi> מצביעים ו־<code class="xp">n−1</code> ערכים. פנימי: לפחות <code class="xp">⌈n/2⌉</code> מצביעים. עלה: לפחות <code class="xp">⌈(n−1)/2⌉</code> ערכים.</li><li>פיצול עלה: הערך הראשון של העלה החדש מועתק להורה. פיצול פנימי: הערך האמצעי עולה.</li><li><bdi dir="ltr">n</bdi> מגודל הבלוק: <code class="xp">n · P + (n − 1) · K ≤ B</code>.</li><li><bdi dir="ltr">extendable hashing</bdi>: <span class="gt" data-tip="מספר הביטים שמשותפים לכל הערכים בדלי מסוים." tabindex="0">עומק מקומי</span> קטן מהגלובלי — מפצלים <span class="gt" data-tip="המקום שבו נשמרות כל הרשומות שפונקציית ה-hash נתנה להן אותה כתובת." tabindex="0">דלי</span>; שווה — מכפילים קודם את הטבלה.</li></ul><p class="recaplinks">לחזרה מלאה: <a href="hashing.html#sum">סיכום הפרק</a> · <a href="bplus.html#bplus">עץ <bdi dir="ltr">B</bdi>+</a> · <a href="hashing.html#hashing">Hashing</a></p></div></div></section>
 <section id="ex7">
 <h2>תרגיל 7: Indexing &amp; Hashing</h2>
-<p class="intro">חמש שאלות: שאלה עיונית, בנייה ועדכון של עצי B+ עם 4 ועם 6 מצביעים בצומת, חישוב n מגודל הבלוק, ו־extendable hashing. בשאלות הבנייה העץ מוצג אחרי כל פעולה.</p>
+<p class="intro">חמש שאלות: שאלה עיונית, בנייה ועדכון של עצי B+ עם 4 ועם 6 מצביעים בצומת, חישוב n מגודל <span class="gt" data-tip="יחידת הקריאה מהדיסק. זמן החיפוש נמדד במספר הבלוקים שקוראים." tabindex="0">הבלוק</span>, ו־extendable hashing. בשאלות הבנייה העץ מוצג אחרי כל פעולה.</p>
 <h3 id="ex7q1">שאלה 1</h3>
-<div class="taskq"><p><strong>אינדקסים מאיצים עיבוד של שאילתות. מדוע, אם כן, לא שומרים אינדקס לכל מפתח חיפוש אפשרי?</strong></p></div>
+<div class="taskq"><p><strong>אינדקסים מאיצים עיבוד של שאילתות. מדוע, אם כן, לא שומרים אינדקס לכל <span class="gt" data-tip="השדה שלפיו האינדקס בנוי ומחפשים בו. הוא לא חייב להיות מפתח של הטבלה." tabindex="0">מפתח חיפוש</span> אפשרי?</strong></p></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <ul><li><strong>עדכונים יקרים יותר.</strong> כל הכנסה, מחיקה או עדכון של רשומה מחייבים לעדכן <strong>כל</strong> אינדקס שקיים על הטבלה — עוד גישות לדיסק, ופיצולים ואיחודים בעצים.</li>
@@ -56,7 +56,7 @@
 <div class="st">
 <div class="ex gstep" data-gen="i-b6ops"><div class="q"><b>n=6</b>חמש הפעולות, כל אחת על התוצאה של הקודמת.</div></div></div></div></details>
 <h3 id="ex7q4">שאלה 4</h3>
-<div class="taskq"><p>מעוניינים ליצור אינדקס ראשי צפוף על השדה <code class="xp">prod_id</code> בטבלת product שלהלן. נתון כי גודל בלוק הוא 4096 בתים, וגודל של מצביע לקובץ הנתונים הוא 4 בתים. <strong>אם לאינדקס יהיה מבנה של עץ B+, מה צריך להיות הערך של n (מספר הפוינטרים בצומת)?</strong> ניתן להניח שהתווים הם תווי ascii, כלומר כל תו תופס בית אחד.</p>
+<div class="taskq"><p>מעוניינים ליצור <span class="gt" data-tip="אינדקס על השדה שהקובץ ממוין לפיו." tabindex="0">אינדקס ראשי</span> צפוף על השדה <code class="xp">prod_id</code> בטבלת product שלהלן. נתון כי גודל בלוק הוא 4096 בתים, וגודל של מצביע לקובץ הנתונים הוא 4 בתים. <strong>אם לאינדקס יהיה מבנה של עץ B+, מה צריך להיות הערך של n (מספר הפוינטרים בצומת)?</strong> ניתן להניח שהתווים הם תווי ascii, כלומר כל תו תופס בית אחד.</p>
 <pre class="schemabox" dir="ltr">CREATE TABLE product (
   prod_id     CHAR(9)  NOT NULL,
   name        CHAR(15) NOT NULL,
@@ -83,7 +83,7 @@
 <p class="mathline"><code class="xp">h(13) = 13 = 0000 1101</code></p>
 <ul><li>מספיקה פונקציית hash של 8 ביטים.</li><li>דלי יכול לכלול לכל היותר 4 ערכים.</li><li>בניגוד לדוגמה במדריך, הפיצולים נעשים לפי הביטים <strong>הפחות משמעותיים</strong> (LSB).</li></ul></div>
 <div class="ladder"><ol class="hints"><li>עם i ביטים מימין, הכניסה בטבלה היא <code class="xp">h mod 2^i</code>. למשל ל־i=2, הערך 13 = …01 הולך לכניסה 01.</li><li>ההכפלה עם LSB: הכניסה j החדשה מצביעה לאותו דלי כמו <code class="xp">j mod 2^(i−1)</code>.</li><li>הפיצול הראשון ב־31: 4 ערכים כבר בדלי היחיד.</li></ol><div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button><button class="btn ghost checkBtn" type="button">בדוק את עצמך</button></div>
-<div class="check" hidden=""><ul class="check-list"><li>בסוף העומק הגלובלי הוא 3, ויש 5 דליים.</li><li>היו 4 פיצולים, ו־3 מהם הכפילו את הטבלה.</li></ul></div></div>
+<div class="check" hidden=""><ul class="check-list"><li>בסוף <span class="gt" data-tip="מספר הביטים שלפיהם טבלת הכתובות בוחרת דלי." tabindex="0">העומק הגלובלי</span> הוא 3, ויש 5 דליים.</li><li>היו 4 פיצולים, ו־3 מהם הכפילו את הטבלה.</li></ul></div></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <div class="ex gstep" data-gen="i-eh7"><div class="q"><b>החישוב</b>ערך אחד בכל שלב; פיצול הוא שלב נפרד.</div></div></div></div></details>
@@ -92,7 +92,7 @@
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="gstep.js?v=c455cb0c"></script><script src="bpt.js?v=2b0d0f75"></script><script src="ehash.js?v=3d52d3be"></script><script src="idxpage.js?v=f16f0437"></script>
 </body>
 </html>

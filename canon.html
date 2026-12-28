@@ -46,7 +46,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1>כיסוי קנוני ושיטת פתרון</h1>
-<p class="lede">איך מקבלים את רשימת התלויות הקצרה ביותר שאומרת את אותו הדבר.</p><p class="klead"><strong>כיסוי קנוני</strong> הוא גרסה קצרה של קבוצת התלויות, ששקולה לה. מקבלים אותו בהורדה של <strong>תכונות עודפות</strong>, כאלה שאפשר למחוק בלי לשנות את הסגור, ובאיחוד תלויות עם אותו אגף שמאל. הנרמול בפרק הבא בנוי עליו.</p>
+<p class="lede">איך מקבלים את רשימת התלויות הקצרה ביותר שאומרת את אותו הדבר.</p><p class="klead"><strong><span class="gt" data-tip="גרסה מצומצמת של קבוצת התלויות: שקולה למקור, בלי תכונות עודפות ובלי תלויות כפולות." tabindex="0">כיסוי קנוני</span></strong> הוא גרסה קצרה של קבוצת התלויות, ששקולה לה. מקבלים אותו בהורדה של <strong><span class="gt" data-tip="תכונה שאפשר להוריד מתלות, בלי לשנות את מה שנובע מקבוצת התלויות." tabindex="0">תכונות עודפות</span></strong>, כאלה שאפשר למחוק בלי לשנות את <span class="gt" data-tip="הסגור של קבוצת תכונות הוא כל התכונות שהיא קובעת לפי התלויות." tabindex="0">הסגור</span>, ובאיחוד תלויות עם אותו אגף שמאל. הנרמול בפרק הבא בנוי עליו.</p>
 </section>
 <section id="canon">
 <h2>כיסוי קנוני F<sub>c</sub></h2>
@@ -67,7 +67,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox example"><div class="kbox-h"><span>קיצורי דרך</span></div><div class="kbox-b"><ul>
 <li><b>תכונה בודדת באגף שמאל לעולם אינה עודפת</b> — אין מה לבדוק.</li>
 <li><b>תכונה שמופיעה בשני האגפים תמיד עודפת באגף ימין</b>, ורק שם. למשל ב־<bdi dir="ltr">AB → BC</bdi> ה־B שמימין עודפת, כי <bdi dir="ltr">AB → B</bdi> טריוויאלית.</li>
-<li>אם התכונה היחידה באגף ימין עודפת, מתקבלת תלות טריוויאלית — ומוחקים אותה.</li></ul></div></div>
+<li>אם התכונה היחידה באגף ימין עודפת, מתקבלת <span class="gt" data-tip="תלות שמתקיימת תמיד, כי אגף ימין שלה מוכל באגף שמאל." tabindex="0">תלות טריוויאלית</span> — ומוחקים אותה.</li></ul></div></div>
 <div class="kbox warn"><div class="kbox-h"><span>אסור ״לצמצם״ כמו באלגברה</span></div><div class="kbox-b"><p>מ־<bdi dir="ltr">AB → BC</bdi> <b>אי אפשר</b> לעבור ל־<bdi dir="ltr">A → C</bdi>. מורידים רק תכונה שהוכחנו שהיא עודפת, אחת בכל פעם, עם חישוב סגור. ה־B מימין אכן עודפת (<bdi dir="ltr">AB → C</bdi>), אבל ה־B משמאל לא בהכרח.</p></div></div>
 <p><strong>כיסוי קנוני</strong> <code class="xp">F<sub>c</sub></code> הוא קבוצה שקולה ל־F, שאין בה תכונות עודפות, ולכל אגף שמאל בה יש תלות אחת. האלגוריתם:</p>
 <pre class="algo" dir="ltr">result = F
@@ -98,15 +98,15 @@ remove trivial f.d.'s</pre>
 <!-- LECTURES:lec-fd -->
 <section id="lec-fd">
 <h2>נקודות שחשוב לזכור</h2>
-<div class="kbox theory"><div class="kbox-h"><span>הבסיס לנרמול</span></div><div class="kbox-b"><p>תלויות פונקציונליות הן הבסיס לפרק הנרמול. כדאי להכיר אותן גם לקראת ראיונות עבודה.</p></div></div>
-<div class="kbox theory"><div class="kbox-h"><span>האילוץ היחיד ש־<bdi dir="ltr">SQL</bdi> לא אוכף</span></div><div class="kbox-b"><p>טיפוס, מפתח, <bdi dir="ltr">unique</bdi> ומפתח זר — לכל אחד יש פקודה ב־<bdi dir="ltr">SQL</bdi>. לתלות פונקציונלית אין. אוכפים אותה בתכנון נכון של התבניות, כלומר בנרמול.</p><p>דוגמה: ב־<bdi dir="ltr">Deposit</bdi> התלות <code class="xp">account_number → balance, branch_name</code> קריטית לתקינות המידע, ושום מפתח, טיפוס או מפתח זר לא יבטיח אותה.</p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>הבסיס לנרמול</span></div><div class="kbox-b"><p><span class="gt" data-tip="α → β: כל שתי שורות שמסכימות על α מסכימות גם על β." tabindex="0">תלויות פונקציונליות</span> הן הבסיס לפרק הנרמול. כדאי להכיר אותן גם לקראת ראיונות עבודה.</p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>האילוץ היחיד ש־<bdi dir="ltr">SQL</bdi> לא אוכף</span></div><div class="kbox-b"><p>טיפוס, מפתח, <bdi dir="ltr">unique</bdi> <span class="gt" data-tip="עמודה שהערכים שלה הם מפתח של טבלה אחרת. כך מקשרים בין טבלאות." tabindex="0">ומפתח זר</span> — לכל אחד יש פקודה ב־<bdi dir="ltr">SQL</bdi>. לתלות פונקציונלית אין. אוכפים אותה בתכנון נכון של התבניות, כלומר בנרמול.</p><p>דוגמה: ב־<bdi dir="ltr">Deposit</bdi> התלות <code class="xp">account_number → balance, branch_name</code> קריטית לתקינות המידע, ושום מפתח, טיפוס או מפתח זר לא יבטיח אותה.</p></div></div>
 <div class="kbox warn"><div class="kbox-h"><span>השאלה המכשילה</span></div><div class="kbox-b"><p>״הנה טבלה. האם <bdi dir="ltr">A → C</bdi> מתקיימת?״ — גם אם בטבלה היא מתקיימת, התשובה הנכונה היא <b>לא יודעים</b>. תלות היא אילוץ על התבנית, ומופע אחד יכול רק להפריך אותה. אותו דבר לגבי ״מה המפתח?״.</p></div></div>
 <div class="kbox warn"><div class="kbox-h"><span>החץ הוא לא גרירה לוגית</span></div><div class="kbox-b"><p>קוראים ״α גורר β״, אבל α ו־β הן קבוצות של תכונות ולא פסוקים. לכן ״טרנזיטיביות, ברור״ אינה הוכחה — צריך להוכיח מההגדרה (ראה <a href="fd.html#fd-proof-ah">ההוכחה של <bdi dir="ltr">A → H</bdi></a>).</p></div></div>
 <div class="kbox warn"><div class="kbox-h"><span><code class="xp">t[α]</code> — לא π</span></div><div class="kbox-b"><p>הצמצום של שורה לתכונות α נכתב <code class="xp">t[α]</code>. לכתוב <code class="xp">π_α(t)</code> זו טעות: הטלה פועלת על יחסים. וכותבים <code class="xp">AC → D</code> בלי סוגריים מסולסלים.</p></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>התבנית היא קבוצת תכונות</span></div><div class="kbox-b"><p>בפרק הזה מתעלמים מטיפוסים ומאילוצים אחרים: <bdi dir="ltr">R</bdi> היא פשוט קבוצת תכונות, והאותיות היווניות הן תת־קבוצות שלה.</p></div></div>
 <div class="kbox warn"><div class="kbox-h"><span>הוכחה בכללי ארמסטרונג — עם מילים</span></div><div class="kbox-b"><p>בכל שורה כותבים את שם הכלל ואת התלויות שבהן משתמשים. ראה <a href="closure.html#arm-proofs">ההוכחות של הכללים הנגזרים</a>.</p></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>מה צריך לדעת על F⁺</span></div><div class="kbox-b"><p>אין צורך לחשב את F⁺ או את גודלה. כן צריך לדעת להכריע אם תלות שייכת ל־F⁺ — בעזרת α⁺.</p></div></div>
-<div class="kbox theory"><div class="kbox-h"><span>למה כיסוי קנוני</span></div><div class="kbox-b"><p>הכיסוי הקנוני הוא הצעד הראשון בפירוק ל־<bdi dir="ltr">3NF</bdi> בפרק התיכון.</p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>למה כיסוי קנוני</span></div><div class="kbox-b"><p>הכיסוי הקנוני הוא הצעד הראשון בפירוק ל־<bdi dir="ltr"><span class="gt" data-tip="כמו BCNF, אבל מותר גם שכל תכונה חדשה באגף ימין תהיה חלק ממפתח קביל." tabindex="0">3NF</span></bdi> בפרק התיכון.</p></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>סימון של קבוצת תכונות</span></div><div class="kbox-b"><p>כותבים R בסוגריים עגולים, (A, B, C), אבל מתייחסים אליה כקבוצה. פסיקים בין התכונות מותרים.</p></div></div>
 </section>
 <!-- /LECTURES:lec-fd -->
@@ -115,7 +115,7 @@ remove trivial f.d.'s</pre>
 <tr><th>טעות</th><th>למה זה שגוי</th><th>התיקון</th></tr>
 <tr><td>״<code class="xp">AB→C</code>, לכן <code class="xp">A→C</code>״</td><td>פירוק עובד רק באגף ימין. באגף שמאל אסור להוריד תכונות סתם</td><td>בדוק אם <code class="xp">C ∈ A⁺</code></td></tr>
 <tr><td>״הטבלה מקיימת את התלות, לכן היא מתקיימת על R״</td><td>יחס אחד יכול רק להפריך. תלות היא אילוץ על <strong>כל</strong> יחס חוקי</td><td>נמק מהמשמעות של הנתונים</td></tr>
-<tr><td>מפתח־על במקום מפתח קביל</td><td><code class="xp">AB⁺ = R</code> לא אומר ש־AB מינימלי</td><td>בדוק שכל תת־קבוצה אינה מפתח־על</td></tr>
+<tr><td><span class="gt" data-tip="קבוצת תכונות שמזהה כל שורה. בשונה ממפתח קביל, מותר שיהיו בה תכונות מיותרות." tabindex="0">מפתח־על</span> במקום <span class="gt" data-tip="קבוצה מינימלית של תכונות שמזהה כל שורה: אם מורידים ממנה תכונה, היא כבר לא מזהה." tabindex="0">מפתח קביל</span></td><td><code class="xp">AB⁺ = R</code> לא אומר ש־AB מינימלי</td><td>בדוק שכל תת־קבוצה אינה מפתח־על</td></tr>
 <tr><td>בדיקת אגף ימין עם התלות עצמה</td><td>A תמיד ״נובעת״ אם משאירים את <code class="xp">α→A</code> בחישוב</td><td>חשב <code class="xp">α⁺</code> לפי F′ — בלי A בתלות</td></tr>
 <tr><td>״A → B ו־B → C, לכן A → C לפי טרנזיטיביות״ — בלי הוכחה</td><td>החץ אינו גרירה לוגית; אלה קבוצות תכונות, לא פסוקים</td><td>להוכיח מההגדרה עם t1, t2 — או לצטט את כלל ארמסטרונג אחרי שהוכח</td></tr>
 <tr><td><code class="xp">π_α(t)</code></td><td>הטלה מוגדרת על יחסים, לא על שורות</td><td><code class="xp">t[α]</code></td></tr>
@@ -126,7 +126,7 @@ remove trivial f.d.'s</pre>
 </section>
 <section id="fdtool">
 <h2>מחשבון תלויות</h2>
-<p>הזן תבנית ותלויות (תכונות באות אחת, תלויות מופרדות בפסיקים). המחשבון מחשב סגור, מפתחות, כיסוי קנוני, ובודק BCNF ו־3NF — עם הנימוק לכל שלב.</p>
+<p>הזן תבנית ותלויות (תכונות באות אחת, תלויות מופרדות בפסיקים). המחשבון מחשב סגור, מפתחות, כיסוי קנוני, ובודק <span class="gt" data-tip="צורה נורמלית: בכל תלות לא טריוויאלית, אגף שמאל הוא מפתח-על." tabindex="0">BCNF</span> ו־3NF — עם הנימוק לכל שלב.</p>
 <div class="calc" id="fdCalc">
 <div class="calcin"><label>R = <input dir="ltr" name="R" spellcheck="false" value="ABCDE"/></label>
 <label>F = <input class="wide" dir="ltr" name="F" spellcheck="false" value="A→BCE, CD→E, B→D, E→A, C→B"/></label>
@@ -141,13 +141,12 @@ remove trivial f.d.'s</pre>
 <li>הכיסוי הקנוני לא בהכרח יחיד.</li>
 </ul></div></div>
 <section class="sumsec" id="sum"><div class="kbox summary" id="sum-h"><div class="kbox-h"><span>סיכום הפרק</span></div><div class="kbox-b">
-
 <p class="sumbig">תלות פונקציונלית היא אילוץ על הנתונים: ״אם שתי שורות מסכימות על α, הן מסכימות גם על β״. היא מתארת משמעות — לכל חשבון יתרה אחת, לכל סניף עיר אחת — ולכן נקבעת מהעולם, לא מהטבלה. מהתלויות מחשבים מפתחות, ובפרק הבא משתמשים בהן כדי לפרק טבלאות בלי לאבד מידע.</p><h3>ההגדרה</h3><p>התלות <bdi dir="ltr">α → β</bdi> מתקיימת על <bdi dir="ltr">R</bdi> אם בכל יחס חוקי, לכל שתי שורות <bdi dir="ltr">t1, t2</bdi>:</p><p class="mathline"><code class="xp">t1[α] = t2[α]  ⇒  t1[β] = t2[β]</code></p><h3>המושגים</h3><ul><li><strong>תלות טריוויאלית:</strong> מתקיימת על כל יחס. <bdi dir="ltr">α → β</bdi> טריוויאלית בדיוק כש־<bdi dir="ltr">β ⊆ α.</bdi></li><li><strong>מפתח־על:</strong> α מפתח־על של <bdi dir="ltr">R</bdi> בדיוק כש־<bdi dir="ltr">α → R.</bdi></li><li><strong><bdi dir="ltr">F</bdi>⁺ — הסגור של <bdi dir="ltr">F</bdi>:</strong> כל התלויות שנובעות מ־<bdi dir="ltr">F</bdi>. מסיקים אותן בכללי ארמסטרונג: רפלקסיביות, הוספה, טרנזיטיביות.</li><li><strong>α⁺ — סגור של קבוצת תכונות:</strong> כל התכונות ש־α קובעת. מחשבים בלולאה: מוסיפים אגף ימין של כל תלות שאגף השמאל שלה כבר בפנים.</li><li><strong>מפתח קביל:</strong> α עם <bdi dir="ltr">α⁺ = R</bdi>, שאף תת־קבוצה שלה לא מספיקה.</li><li><strong>כיסוי קנוני <bdi dir="ltr">Fc</bdi>:</strong> גרסה מינימלית ושקולה של <bdi dir="ltr">F</bdi>: בלי תכונות עודפות ובלי תלויות כפולות.</li></ul><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>מטבלה אחת אפשר רק להפריך תלות, לא להוכיח שהיא מתקיימת.</li><li>החץ אינו גרירה לוגית — α ו־β הן קבוצות תכונות. ״טרנזיטיביות״ צריך להוכיח מההגדרה.</li><li>שאלה ״האם <bdi dir="ltr">α → β</bdi> ב־<bdi dir="ltr">F</bdi>⁺?״ עונים בחישוב α⁺ ובדיקה ש־<bdi dir="ltr">β ⊆ α⁺.</bdi></li><li>תלות פונקציונלית היא האילוץ היחיד שאין לו פקודה ב־<bdi dir="ltr">SQL</bdi> — אוכפים אותה בנרמול.</li></ul></div></div></section>
 <div class="pager"><a class="prev" href="closure.html"><span>הקודם</span>4.2 · ארמסטרונג, סגור ומפתחות</a><a class="next" href="norm.html"><span>הבא</span>5.1 · פירוק משמר מידע ותלויות</a></div>
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=7856cc54"></script><script src="gstep.js?v=c455cb0c"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=76251260"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
 <main>
 <header class="chap"><a class="chapnav prev" href="sql.html"><span>פרק קודם</span> SQL</a><div class="chapmid"><div class="chapnum">שאלות ופתרונות · פרק 4</div><div class="chaptitle">תרגיל 5: אילוצי שלמות ותלויות</div></div><a class="chapnav next" href="norm.html"><span>פרק הבא</span> תיכון ונרמול</a></header>
 <div class="wrap">
-<section class="hero" id="top"><p class="lede">להוכיח, להסיק ולחשב תלויות פונקציונליות.</p><div class="kbox example"><div class="kbox-h"><span>לפני שמתחילים</span></div><div class="kbox-b"><p>בתרגיל 5 מגדירים טבלאות עם אילוצי שלמות, ומוכיחים, מסיקים ומחשבים תלויות פונקציונליות.</p><ul class="sumkeys"><li><bdi dir="ltr">α → β</bdi>: שתי שורות שמסכימות על α מסכימות על β, בכל יחס חוקי.</li><li>הוכחה מההגדרה: לוקחים <bdi dir="ltr">t1, t2</bdi> שמסכימות על אגף שמאל ומראים שהן מסכימות על אגף ימין.</li><li>α⁺: מתחילים מ־α ומוסיפים אגף ימין של כל תלות שאגף השמאל שלה כבר בפנים.</li><li>מפתח קביל: <bdi dir="ltr">α⁺ = R</bdi>, ואף תת־קבוצה לא מספיקה. כיסוי קנוני: מורידים תכונות ותלויות עודפות.</li></ul><p class="recaplinks">לחזרה מלאה: <a href="canon.html#sum">סיכום הפרק</a> · <a href="closure.html#closure">סגור α⁺</a> · <a href="canon.html#canon">כיסוי קנוני</a></p></div></div></section>
+<section class="hero" id="top"><p class="lede">להוכיח, להסיק ולחשב תלויות פונקציונליות.</p><div class="kbox example"><div class="kbox-h"><span>לפני שמתחילים</span></div><div class="kbox-b"><p>בתרגיל 5 מגדירים טבלאות עם אילוצי שלמות, ומוכיחים, מסיקים ומחשבים <span class="gt" data-tip="α → β: כל שתי שורות שמסכימות על α מסכימות גם על β." tabindex="0">תלויות פונקציונליות</span>.</p><ul class="sumkeys"><li><bdi dir="ltr">α → β</bdi>: שתי שורות שמסכימות על α מסכימות על β, בכל יחס חוקי.</li><li>הוכחה מההגדרה: לוקחים <bdi dir="ltr">t1, t2</bdi> שמסכימות על אגף שמאל ומראים שהן מסכימות על אגף ימין.</li><li>α⁺: מתחילים מ־α ומוסיפים אגף ימין של כל תלות שאגף השמאל שלה כבר בפנים.</li><li>מפתח קביל: <bdi dir="ltr">α⁺ = R</bdi>, ואף תת־קבוצה לא מספיקה. כיסוי קנוני: מורידים תכונות ותלויות עודפות.</li></ul><p class="recaplinks">לחזרה מלאה: <a href="canon.html#sum">סיכום הפרק</a> · <a href="closure.html#closure">סגור α⁺</a> · <a href="canon.html#canon">כיסוי קנוני</a></p></div></div></section>
 <section id="ex5">
 <h2>תרגיל 5: אילוצי שלמות ותלויות</h2>
 <p class="intro">שש שאלות: הגדרת אילוצים ב־SQL, הוכחה מההגדרה, ותרגילי חישוב על תלויות. בכל שאלה — הנוסח המלא, רמזים מדורגים ופתרון. בשאלות החישוב הפתרון מוצג שלב אחרי שלב.</p>
@@ -34,7 +34,7 @@ managers(person-name, manager-name)</pre>
 <div class="ladder"><ol class="hints">
 <li>לכל טבלה שאל: מה מזהה שורה? אדם גר בכתובת אחת ← המפתח של lives הוא person-name.</li>
 <li>works: אדם עובד בחברה אחת (כמו בדוגמת Korth) ← המפתח הוא person-name. אם אדם יכול לעבוד בכמה חברות, המפתח הוא (person-name, company-name).</li>
-<li>מפתח זר מפנה תמיד למפתח (ראשי או unique) של טבלה אחרת. company-name ב־works יכול להפנות ל־located-in רק אם company-name הוא המפתח שם — כלומר אם לכל חברה עיר אחת.</li>
+<li><span class="gt" data-tip="עמודה שהערכים שלה הם מפתח של טבלה אחרת. כך מקשרים בין טבלאות." tabindex="0">מפתח זר</span> מפנה תמיד למפתח (ראשי או unique) של טבלה אחרת. company-name ב־works יכול להפנות ל־located-in רק אם company-name הוא המפתח שם — כלומר אם לכל חברה עיר אחת.</li>
 <li>אילוצי תחום: <code class="xp">not null</code> על מפתחות, <code class="xp">check (salary &gt;= 0)</code>, ואדם אינו המנהל של עצמו.</li>
 </ol><div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button></div></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
@@ -127,12 +127,12 @@ create table managers (
 <h3 id="ex5q3">שאלה 3</h3>
 <div class="taskq"><p>נתונה תבנית היחסים <code class="xp">R=(A,B,C,D,E)</code> וקבוצת התלויות הפונקציונליות:</p>
 <p class="mathline"><code class="xp">F = {A→BCE, CD→E, B→D, E→A, C→B}</code></p>
-<p>א. הדגם את כל אחד מכללי ארמסטרונג, וחשב לפחות 6 תלויות פונקציונליות הנובעות לוגית מ־F.</p>
+<p>א. הדגם את כל אחד <span class="gt" data-tip="רפלקסיביות, הוספה וטרנזיטיביות. בעזרתם מסיקים את כל התלויות שנובעות מקבוצת תלויות נתונה." tabindex="0">מכללי ארמסטרונג</span>, וחשב לפחות 6 תלויות פונקציונליות הנובעות לוגית מ־F.</p>
 <p>ב. אילו מחמש התלויות הבאות שייכות ל־<code class="xp">F⁺</code>?</p>
 <p class="mathline"><code class="xp">BD→C,   D→A,   C→D,   AD→E,   E→D</code></p>
-<p>ג. מצא מפתח קביל של התבנית.</p></div>
+<p>ג. מצא <span class="gt" data-tip="קבוצה מינימלית של תכונות שמזהה כל שורה: אם מורידים ממנה תכונה, היא כבר לא מזהה." tabindex="0">מפתח קביל</span> של התבנית.</p></div>
 <div class="ladder"><ol class="hints">
-<li>לסעיף ב׳ אין צורך בשרשראות של כללים: חשב את הסגור של אגף השמאל של כל תלות.</li>
+<li>לסעיף ב׳ אין צורך בשרשראות של כללים: חשב את <span class="gt" data-tip="הסגור של קבוצת תכונות הוא כל התכונות שהיא קובעת לפי התלויות." tabindex="0">הסגור</span> של אגף השמאל של כל תלות.</li>
 <li>חשב קודם <code class="xp">A⁺</code>, <code class="xp">C⁺</code> ו־<code class="xp">E⁺</code>. אם אחת מהן היא כל R, כל תלות שאגף השמאל שלה מכיל אותה — נובעת.</li>
 <li>D מופיעה רק כאגף ימין של <code class="xp">B→D</code>, ובאגף שמאל רק עם C. מה <code class="xp">D⁺</code>?</li>
 </ol><div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button><button class="btn ghost checkBtn" type="button">בדוק את עצמך</button></div>
@@ -172,7 +172,7 @@ create table managers (
 <p>B קובעת רק את D. זה לא סותר את <code class="xp">C→B</code>: תלות היא בכיוון אחד.</p></div>
 <div class="fin"><bdi dir="ltr">B⁺ = BD</bdi></div></div></details>
 <h3 id="ex5q5">שאלה 5</h3>
-<div class="taskq"><p>בהתייחס לתלויות של שאלה 3 — <code class="xp">R=(A,B,C,D,E)</code>, <code class="xp">F={A→BCE, CD→E, B→D, E→A, C→B}</code> — <strong>חשב את הכיסוי הקנוני של F</strong>.</p></div>
+<div class="taskq"><p>בהתייחס לתלויות של שאלה 3 — <code class="xp">R=(A,B,C,D,E)</code>, <code class="xp">F={A→BCE, CD→E, B→D, E→A, C→B}</code> — <strong>חשב את <span class="gt" data-tip="גרסה מצומצמת של קבוצת התלויות: שקולה למקור, בלי תכונות עודפות ובלי תלויות כפולות." tabindex="0">הכיסוי הקנוני</span> של F</strong>.</p></div>
 <div class="ladder"><ol class="hints">
 <li>אין אגפי שמאל זהים — אין מה לאחד בהתחלה.</li>
 <li>באגף שמאל יש רק תלות אחת עם יותר מתכונה אחת: <code class="xp">CD→E</code>. מה <code class="xp">C⁺</code>?</li>
@@ -228,7 +228,7 @@ create table managers (
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=7856cc54"></script><script src="gstep.js?v=c455cb0c"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=76251260"></script>
 </body>
 </html>

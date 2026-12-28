@@ -110,7 +110,7 @@
 <div class="ladder" data-check="">
 <ol class="hints">
 <li><strong>ישויות:</strong> סמן את שמות העצם שעליהם שומרים נתונים. יש ארבעה ״גדולים״. מרצה הוא אחד מהם — לא תכונה של קבוצה, כי שומרים עליו תואר, ת״ז וכתובת.</li>
-<li><strong>דרישות קדם:</strong> קורס דורש קורס. זה קשר בין טיפוס ישויות לעצמו — <a href="er-ex.html#family">קשר רקורסיבי</a> עם שני תפקידים. חשוב מה מידת הריבוי: האם קורס יכול להיות דרישת קדם של כמה קורסים?</li>
+<li><strong>דרישות קדם:</strong> קורס דורש קורס. זה קשר בין <span class="gt" data-tip="קבוצה של ישויות מאותו סוג, למשל כל הלקוחות. מסומנת במלבן." tabindex="0">טיפוס ישויות</span> לעצמו — <a href="er-ex.html#family">קשר רקורסיבי</a> עם שני תפקידים. חשוב מה מידת הריבוי: האם קורס יכול להיות דרישת קדם של כמה קורסים?</li>
 <li><strong>קבוצת לימוד:</strong> קרא שוב: ״נבדלות זו מזו במספרן הסידורי… בשנות לימוד שונות תיתכנה שתי קבוצות… עם אותו מס׳ סידורי״. מה זה אומר על המפתח שלה? איזה מושג מחלק א׳ מתאים (רמז: <a href="er-ex.html#weak">ישות חלשה</a>), ומה המפתח החלקי?</li>
 <li><strong>ימים ושעות:</strong> ״קבוצות מסוימות נפגשות יותר מפעם אחת בשבוע״ — אז ״מועד״ הוא ערך אחד או כמה? תסתכל איך טיפלנו בשיבוץ של רופאים במרפאה.</li>
 <li><strong>סטודנט:</strong> ״מערכת השעות השבועית שלו״ — אל תשמור מערכת שעות כנתון נפרד. אם סטודנט רשום ל<strong>קבוצה</strong>, אפשר להגיע ממנה גם לקורס וגם למועדים. איפה הציון? הוא תלוי גם בסטודנט וגם בקורס (או בקבוצה) — <a href="er-ex.html#clinic">תכונה של קשר</a>.</li>
@@ -150,13 +150,13 @@
 <figure class="fig"><div data-nt="arrow" data-show="arctk" data-spec="ex2ER"></div><figcaption>הדיאגרמה מהתרגיל, בסימונים של המדריך. <bdi dir="ltr">owns</bdi> בלי חצים, <bdi dir="ltr">log</bdi> עם חץ ל־<bdi dir="ltr">Car</bdi></figcaption></figure>
 <div class="ladder" data-check="">
 <ol class="hints">
-<li><strong>זהה את סוגי הרכיבים:</strong> אילו ישויות חזקות, אילו חלשות (מלבן כפול)? מה סוג כל קשר לפי החצים? בסימון החצים: אין חץ ← רבים.</li>
+<li><strong>זהה את סוגי הרכיבים:</strong> אילו <span class="gt" data-tip="ישות שיש לה מפתח משלה, ולכן לא צריך ישות אחרת כדי לזהות אותה." tabindex="0">ישויות חזקות</span>, אילו חלשות (מלבן כפול)? מה סוג כל קשר לפי החצים? בסימון החצים: אין חץ ← רבים.</li>
 <li><strong>owns:</strong> אין חצים ← <bdi dir="ltr">M:N</bdi> ← כלל 3.</li>
-<li><strong>Accident:</strong> ישות חלשה, <code class="xp">date</code> הוא המפתח החלקי (קו מקווקו) ← כלל 2. ממי היא מקבלת את המפתח?</li>
+<li><strong>Accident:</strong> <span class="gt" data-tip="ישות שאין לה מפתח משלה. מזהים אותה בעזרת המפתח של הישות השולטת ועוד מפתח חלקי." tabindex="0">ישות חלשה</span>, <code class="xp">date</code> הוא המפתח החלקי (קו מקווקו) ← כלל 2. ממי היא מקבלת את המפתח?</li>
 <li><strong>log:</strong> מעוין כפול = קשר מזהה ← לפי כלל 2 הוא לא מקבל טבלה. אם כתבת טבלה בשם <bdi dir="ltr">Log</bdi>, מחק אותה ובדוק שהמידע שלה כבר נמצא בטבלת <bdi dir="ltr">Accident</bdi>.</li>
 </ol>
 <div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button><button class="btn ghost checkBtn" type="button">בדוק את עצמך</button></div>
-<div class="check" hidden=""><ul class="check-list"><li>יש לך <strong>4</strong> טבלאות.</li><li>למפתח הראשי של טבלת התאונות יש <strong>2</strong> עמודות.</li><li>אחת הטבלאות היא כולה מפתח: אין בה אף עמודה שאינה חלק מהמפתח.</li><li>אין טבלה בשם <bdi dir="ltr">log</bdi>.</li></ul></div>
+<div class="check" hidden=""><ul class="check-list"><li>יש לך <strong>4</strong> טבלאות.</li><li><span class="gt" data-tip="המפתח הקביל שבחרו לזהות בו את השורות. הערכים בו ייחודיים ואף פעם לא null." tabindex="0">למפתח הראשי</span> של טבלת התאונות יש <strong>2</strong> עמודות.</li><li>אחת הטבלאות היא כולה מפתח: אין בה אף עמודה שאינה חלק מהמפתח.</li><li>אין טבלה בשם <bdi dir="ltr">log</bdi>.</li></ul></div>
 </div>
 <details class="sol"><summary>פתרון מלא</summary><div class="ans">
 <div class="st"><div class="st-l">הטבלאות</div>
@@ -264,7 +264,7 @@
 <div data-rax="q4c"></div>
 <p class="sxnote">מתחילים ממי שטיפל בהזמנה כלשהי (π<sub>emp_id</sub>(Order)), ולא מכל העובדים — אחרת עובד שלא טיפל באף הזמנה ״עומד בתנאי״ באופן ריק.</p></div></div></details>
 <div class="ladder" data-check="q4d"><div class="lq"><b>ד.</b> הזמנות שכוללות את כל המוצרים שהמחיר שלהם ליחידה הוא 10 או פחות.</div>
-<ol class="hints"><li>״את כל המוצרים ש…״ ← <code class="xp">÷</code>.</li><li>המחלק: מספרי המוצרים הזולים. המחולק: זוגות (הזמנה, מוצר) — מאיזה יחס?</li><li>הטל את המחולק <strong>בדיוק</strong> על <code class="xp">order_id, prod_id</code>. אם תשאיר את <code class="xp">line_id</code> או <code class="xp">quantity</code>, הם ייכנסו לתשובה והחילוק לא יעבוד.</li></ol>
+<ol class="hints"><li>״את כל המוצרים ש…״ ← <code class="xp">÷</code>.</li><li>המחלק: מספרי המוצרים הזולים. המחולק: זוגות (הזמנה, מוצר) — מאיזה יחס?</li><li>הטל את המחולק <strong>בדיוק</strong> על <code class="xp">order_id, prod_id</code>. אם תשאיר את <code class="xp">line_id</code> או <code class="xp">quantity</code>, הם ייכנסו לתשובה <span class="gt" data-tip="מוצא ערכים שמופיעים יחד עם כל הערכים של קבוצה אחרת. מתאים לשאלות עם ״בכל״." tabindex="0">והחילוק</span> לא יעבוד.</li></ol>
 <div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button><button class="btn ghost checkBtn" type="button">בדוק את עצמך</button></div><div class="check" hidden=""></div></div>
 <details class="sol"><summary>פתרון מלא</summary><div class="ans">
 <div class="st"><div class="st-l">באלגברת יחסים</div>
@@ -282,7 +282,7 @@
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=7856cc54"></script><script src="peek.js?v=4c762b74"></script><script src="palette.js?v=cf8db514"></script><script src="ex2sol.js?v=18aa3e35"></script><script src="tagger.js?v=03403f81"></script><script src="rax.js?v=98da61c1"></script>
 </body>
 </html>

@@ -20,12 +20,12 @@
 <main>
 <header class="chap"><a class="chapnav prev" href="fd.html"><span>פרק קודם</span> תלויות פונקציונליות</a><div class="chapmid"><div class="chapnum">שאלות ופתרונות · פרק 5</div><div class="chaptitle">תרגיל 6: פירוקים וצורות נורמליות</div></div><a class="chapnav next" href="indexing.html"><span>פרק הבא</span> אינדקסים ו־hashing</a></header>
 <div class="wrap">
-<section class="hero" id="top"><p class="lede">לבדוק פירוקים, ולפרק תבניות ל-<bdi dir="ltr">BCNF</bdi> ול-<bdi dir="ltr">3NF</bdi>.</p><div class="kbox example"><div class="kbox-h"><span>לפני שמתחילים</span></div><div class="kbox-b"><p>בתרגיל 6 בודקים פירוקים ומפרקים תבניות לצורות נורמליות.</p><ul class="sumkeys"><li>פירוק לשניים משמר מידע אם החיתוך הוא מפתח־על של אחד החלקים. ליותר — שיטת הטבלה.</li><li><bdi dir="ltr">BCNF</bdi>: לכל תלות לא טריוויאלית, אגף שמאל הוא מפתח־על.</li><li><bdi dir="ltr">3NF</bdi>: מותר גם שהתכונות באגף ימין שייכות למפתח קביל. סינתזה מ־<bdi dir="ltr">Fc</bdi> נותנת <bdi dir="ltr">3NF</bdi> ששומר הכל.</li><li><bdi dir="ltr">4NF</bdi>: אותו רעיון לתלויות רב־ערכיות.</li></ul><p class="recaplinks">לחזרה מלאה: <a href="nf-more.html#sum">סיכום הפרק</a> · <a href="nf.html#bcnf">BCNF</a> · <a href="nf3.html#nf3">3NF</a></p></div></div></section>
+<section class="hero" id="top"><p class="lede">לבדוק פירוקים, ולפרק תבניות ל-<bdi dir="ltr">BCNF</bdi> ול-<bdi dir="ltr">3NF</bdi>.</p><div class="kbox example"><div class="kbox-h"><span>לפני שמתחילים</span></div><div class="kbox-b"><p>בתרגיל 6 בודקים פירוקים ומפרקים תבניות לצורות נורמליות.</p><ul class="sumkeys"><li>פירוק לשניים <span class="gt" data-tip="כשמצרפים את החלקים בחזרה, מקבלים בדיוק את הטבלה המקורית." tabindex="0">משמר מידע</span> אם החיתוך הוא <span class="gt" data-tip="קבוצת תכונות שמזהה כל שורה. בשונה ממפתח קביל, מותר שיהיו בה תכונות מיותרות." tabindex="0">מפתח־על</span> של אחד החלקים. ליותר — שיטת הטבלה.</li><li><bdi dir="ltr">BCNF</bdi>: לכל תלות לא טריוויאלית, אגף שמאל הוא מפתח־על.</li><li><bdi dir="ltr">3NF</bdi>: מותר גם שהתכונות באגף ימין שייכות <span class="gt" data-tip="קבוצה מינימלית של תכונות שמזהה כל שורה: אם מורידים ממנה תכונה, היא כבר לא מזהה." tabindex="0">למפתח קביל</span>. סינתזה מ־<bdi dir="ltr">Fc</bdi> נותנת <bdi dir="ltr"><span class="gt" data-tip="כמו BCNF, אבל מותר גם שכל תכונה חדשה באגף ימין תהיה חלק ממפתח קביל." tabindex="0">3NF</span></bdi> ששומר הכל.</li><li><bdi dir="ltr">4NF</bdi>: אותו רעיון <span class="gt" data-tip="α ↠ β: לכל ערך של α יש קבוצת ערכים של β, והיא לא תלויה בשאר התכונות." tabindex="0">לתלויות רב־ערכיות</span>.</li></ul><p class="recaplinks">לחזרה מלאה: <a href="nf-more.html#sum">סיכום הפרק</a> · <a href="nf.html#bcnf">BCNF</a> · <a href="nf3.html#nf3">3NF</a></p></div></div></section>
 <section id="ex6">
 <h2>תרגיל 6: תיכון בסיסי נתונים</h2>
 <p>שאלות 1–6 עוסקות באותה תבנית:</p>
 <div class="taskq"><p class="mathline"><code class="xp">R = (A,B,C,D,E)</code></p><p class="mathline"><code class="xp">F = {A→BC,  CD→E,  B→D,  E→A}</code></p>
-<p>המפתחות הקבילים (סגור של כל תת־קבוצה): <code class="xp">A, E, BC, CD</code>.</p><details class="how"><summary>איך מצאנו את המפתחות</summary><div id="keys6"></div></details></div>
+<p>המפתחות הקבילים (<span class="gt" data-tip="הסגור של קבוצת תכונות הוא כל התכונות שהיא קובעת לפי התלויות." tabindex="0">סגור</span> של כל תת־קבוצה): <code class="xp">A, E, BC, CD</code>.</p><details class="how"><summary>איך מצאנו את המפתחות</summary><div id="keys6"></div></details></div>
 <h3 id="ex6q1">שאלה 1</h3>
 <div class="taskq"><p><strong>הראה שהפירוק של R לתבניות <code class="xp">R1=(A,B,C)</code> ו־<code class="xp">R2=(A,D,E)</code> הוא פירוק משמר מידע</strong>, אם מתקיימת קבוצת התלויות <code class="xp">F={A→BC, CD→E, B→D, E→A}</code>.</p></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
@@ -116,7 +116,7 @@
 </ol></div>
 <div class="st"><div class="st-l">מסקנה</div>
 <p>t1, t2 היו כלשהן עם אותו α, ולכן <code class="xp">α → γ</code>. ∎</p></div></div></details>
-<h3 id="ex6q9">שאלה 9 <span class="scopetag">רקע</span></h3><div class="kbox theory"><div class="kbox-h"><span>תלויות רב־ערכיות ו־4NF</span></div><div class="kbox-b"><p>4NF ותלויות רב־ערכיות אינם בחומר הקורס. השאלה והפתרון מובאים לעיון.</p></div></div>
+<h3 id="ex6q9">שאלה 9 <span class="scopetag">רקע</span></h3><div class="kbox theory"><div class="kbox-h"><span>תלויות רב־ערכיות ו־4NF</span></div><div class="kbox-b"><p><span class="gt" data-tip="כמו BCNF, אבל עבור תלויות רב-ערכיות: אגף שמאל חייב להיות מפתח-על." tabindex="0">4NF</span> ותלויות רב־ערכיות אינם בחומר הקורס. השאלה והפתרון מובאים לעיון.</p></div></div>
 <div class="taskq"><p>יהי <code class="xp">R=(A,B,C,D,E)</code>, ו־M מערכת התלויות הרב־ערכיות החלות על R:</p>
 <p class="mathline"><code class="xp">M = {A →→ BC,  B →→ CD,  E →→ AD}</code></p>
 <p>א. מצא תלויות רב־ערכיות לא־טריוויאליות ב־<code class="xp">M⁺</code> על ידי שימוש בכללי ההסק (נסה להדגים כל אחד מהכללים).</p>
@@ -154,7 +154,7 @@
 <section id="npractice">
 <h2>תרגול עצמי</h2>
 <div class="taskq"><p>נתונה התבנית <code class="xp">R=(A,B,C)</code> עם <code class="xp">F={AB→C, C→B}</code>.</p>
-<p>א. מצא את המפתחות הקבילים. ב. האם R ב־BCNF? ב־3NF? ג. פרק את R ל־BCNF. האם הפירוק משמר תלויות?</p></div>
+<p>א. מצא את המפתחות הקבילים. ב. האם R ב־BCNF? ב־3NF? ג. פרק את R ל־BCNF. האם הפירוק <span class="gt" data-tip="אפשר לבדוק את כל התלויות בתוך החלקים, בלי לצרף אותם." tabindex="0">משמר תלויות</span>?</p></div>
 <div class="ladder"><ol class="hints"><li><code class="xp">AB⁺</code> ו־<code class="xp">AC⁺</code> — מה הם?</li><li>ב־<code class="xp">C→B</code>: C אינו מפתח־על. אבל האם B ראשונית?</li><li>אחרי הפירוק: באיזו תבנית אפשר לבדוק את <code class="xp">AB→C</code>?</li></ol><div class="ldbtns"><button class="btn ghost hintBtn" type="button">רמז</button></div></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">המפתחות</div>
@@ -171,7 +171,7 @@
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="gstep.js?v=c455cb0c"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=76251260"></script><script src="normpage.js?v=3c55e5c0"></script>
 </body>
 </html>

@@ -20,10 +20,10 @@
 <main>
 <header class="chap"><a class="chapnav prev" href="indexing.html"><span>פרק קודם</span> אינדקסים ו־hashing</a><div class="chapmid"><div class="chapnum">שאלות ופתרונות · פרק 7</div><div class="chaptitle">תרגיל 8: תזמונים ונעילות</div></div><span class="chapnav"></span></header>
 <div class="wrap">
-<section class="hero" id="top"><p class="lede">לנתח תזמונים, להוסיף נעילות, ולהריץ ביד חותמות זמן.</p><div class="kbox example"><div class="kbox-h"><span>לפני שמתחילים</span></div><div class="kbox-b"><p>בתרגיל 8 מנתחים תזמונים, מוסיפים נעילות, ומריצים ביד את פרוטוקול חותמות הזמן.</p><ul class="sumkeys"><li>פעולות מתנגשות: טרנזקציות שונות, אותו פריט, לפחות כתיבה אחת.</li><li>גרף קדימויות: בלי מעגל — <bdi dir="ltr">conflict serializable</bdi>, וכל מיון טופולוגי הוא סדר שקול.</li><li><bdi dir="ltr">2PL</bdi>: אחרי השחרור הראשון אין יותר בקשות נעילה.</li><li>חותמות זמן: <bdi dir="ltr">read</bdi> נדחה אם <code class="xp">TS(Ti) &lt; W-TS(Q)</code>; <bdi dir="ltr">write</bdi> נדחה אם <code class="xp">TS(Ti) &lt; R-TS(Q)</code> או <code class="xp">TS(Ti) &lt; W-TS(Q)</code>.</li></ul><p class="recaplinks">לחזרה מלאה: <a href="cc.html#sum">סיכום הפרק</a> · <a href="cc.html#conflict">Conflict</a> · <a href="cc.html#ts">חותמות זמן</a></p></div></div></section>
+<section class="hero" id="top"><p class="lede">לנתח תזמונים, להוסיף נעילות, ולהריץ ביד חותמות זמן.</p><div class="kbox example"><div class="kbox-h"><span>לפני שמתחילים</span></div><div class="kbox-b"><p>בתרגיל 8 מנתחים <span class="gt" data-tip="הסדר שבו מתבצעות הפעולות של כמה טרנזקציות. הסדר הפנימי של כל טרנזקציה נשמר." tabindex="0">תזמונים</span>, מוסיפים נעילות, ומריצים ביד את פרוטוקול חותמות הזמן.</p><ul class="sumkeys"><li>פעולות מתנגשות: <span class="gt" data-tip="קבוצת פעולות שמתבצעת כיחידה אחת: או שכולן מתבצעות, או שאף אחת." tabindex="0">טרנזקציות</span> שונות, אותו פריט, לפחות כתיבה אחת.</li><li>גרף קדימויות: בלי מעגל — <bdi dir="ltr"><span class="gt" data-tip="אפשר להפוך את התזמון לסדרתי בהחלפות של פעולות סמוכות שאינן מתנגשות." tabindex="0">conflict serializable</span></bdi>, וכל מיון טופולוגי הוא סדר שקול.</li><li><bdi dir="ltr">2PL</bdi>: אחרי השחרור הראשון אין יותר בקשות נעילה.</li><li>חותמות זמן: <bdi dir="ltr">read</bdi> נדחה אם <code class="xp">TS(Ti) &lt; W-TS(Q)</code>; <bdi dir="ltr">write</bdi> נדחה אם <code class="xp">TS(Ti) &lt; R-TS(Q)</code> או <code class="xp">TS(Ti) &lt; W-TS(Q)</code>.</li></ul><p class="recaplinks">לחזרה מלאה: <a href="cc.html#sum">סיכום הפרק</a> · <a href="cc.html#conflict">Conflict</a> · <a href="cc.html#ts">חותמות זמן</a></p></div></div></section>
 <section id="ex8">
 <h2>תרגיל 8: בקרת בו־זמניות</h2>
-<p class="intro">תשע שאלות: הוכחה ש־2PL מבטיח serializability, ניתוח תזמונים בגרף קדימויות, הוספת נעילות, וחותמות זמן. שאלות 8 ו־9 מסומנות בתרגיל בכוכביות. בשאלות הניתוח הגרף נבנה קשת אחרי קשת.</p>
+<p class="intro">תשע שאלות: הוכחה ש־2PL מבטיח serializability, ניתוח תזמונים <span class="gt" data-tip="גרף שהצמתים בו הם טרנזקציות. קשת מ-T1 ל-T2 אומרת שפעולה של T1 מתנגשת עם פעולה מאוחרת יותר של T2." tabindex="0">בגרף קדימויות</span>, הוספת נעילות, וחותמות זמן. שאלות 8 ו־9 מסומנות בתרגיל בכוכביות. בשאלות הניתוח הגרף נבנה קשת אחרי קשת.</p>
 <h3 id="ex8q1">שאלה 1</h3>
 <div class="taskq"><p><strong>הוכח כי פרוטוקול 2PL (Two Phase Locking) מבטיח כי התזמונים המתקבלים יהיו conflict serializable.</strong></p><p>הנחיה: הראה כי אם הגרף המכוון של תזמון מכיל מעגל, אז לפחות אחת מהטרנזקציות המשתתפות בתזמון אינה ב־2PL.</p></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
@@ -43,7 +43,7 @@
 <div class="taskq"><p>נתונות שתי הטרנזקציות:</p>
 <div class="rtrow"><div class="rtwrap"><table class="rt sched" dir="ltr"><thead><tr><th>T0</th><th>T1</th></tr></thead><tbody><tr><td>read(A)</td><td>read(B)</td></tr><tr><td>read(B)</td><td>read(A)</td></tr><tr><td>if (A==0) B=B+1</td><td>if (B==0) A=A+1</td></tr><tr><td>write(B)</td><td>write(A)</td></tr></tbody></table></div></div>
 <p>נניח כי על בסיס הנתונים לשמור את התנאי <code class="xp">A=0 ∨ B=0</code>, וכי הערכים ההתחלתיים הם <code class="xp">A=B=0</code>.</p>
-<p>א. הראה כי כל ביצוע סדרתי של T0 ו־T1 שומר על קונסיסטנטיות הנתונים.</p><p>ב. הראה תזמון בו־זמני של T0 ו־T1 שאינו שקול קונפליקט לתזמון סדרתי כלשהו.</p><p>ג. האם קיים תזמון בו־זמני של T0 ו־T1 השקול לתזמון סדרתי?</p></div>
+<p>א. הראה כי כל ביצוע סדרתי של T0 ו־T1 שומר על קונסיסטנטיות הנתונים.</p><p>ב. הראה תזמון בו־זמני של T0 ו־T1 שאינו שקול קונפליקט <span class="gt" data-tip="תזמון שבו כל טרנזקציה רצה עד הסוף לפני שהבאה מתחילה." tabindex="0">לתזמון סדרתי</span> כלשהו.</p><p>ג. האם קיים תזמון בו־זמני של T0 ו־T1 השקול לתזמון סדרתי?</p></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">א</div>
 <div class="tbl"><table><tr><th>סדר</th><th>מה קורה</th><th>סוף</th><th>התנאי</th></tr>
@@ -65,7 +65,7 @@
 <p class="mathline"><code class="xp">T0, T1, T3, T2, T4</code></p></div>
 <div class="fin"><bdi dir="ltr">T0, T1, T2, T3, T4</bdi> או <bdi dir="ltr">T0, T1, T3, T2, T4</bdi>.</div></div></details>
 <h3 id="ex8q4">שאלה 4</h3>
-<div class="taskq"><p>א. הוסף פקודות נעילה לטרנזקציות T0 ו־T1 של שאלה 2 כך שיהיו ב־2PL.</p><p>ב. האם ביצוע בו־זמני של טרנזקציות אלה עלול לגרום ל־deadlock?</p><p>ג. הראה כיצד פרוטוקול 2PL מונע את התזמון הלא סדרתי שמצאת בסעיף 2ב׳.</p>
+<div class="taskq"><p>א. הוסף פקודות נעילה לטרנזקציות T0 ו־T1 של שאלה 2 כך שיהיו ב־2PL.</p><p>ב. האם ביצוע בו־זמני של טרנזקציות אלה עלול לגרום ל־deadlock?</p><p>ג. הראה כיצד פרוטוקול <span class="gt" data-tip="נעילה בשתי פאזות: קודם רק נועלים, ואחרי השחרור הראשון אסור לנעול שוב." tabindex="0">2PL</span> מונע את התזמון הלא סדרתי שמצאת בסעיף 2ב׳.</p>
 <p>(הטרנזקציות משאלה 2 — T0: <code class="xp">read(A), read(B), if (A==0) B=B+1, write(B)</code>; T1: <code class="xp">read(B), read(A), if (B==0) A=A+1, write(A)</code>.)</p></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">א</div>
@@ -104,7 +104,7 @@ xlock(Z); Z=t; write(Z);
 unlock(X); unlock(Y); unlock(Z)</pre>
 <p>אפשר גם לבקש את <code class="xp">xlock(Z)</code> כבר בהתחלה. העיקר: אף נעילה אחרי השחרור הראשון.</p></div></div></details>
 <h3 id="ex8q7">שאלה 7</h3>
-<div class="taskq"><p>א. האם התזמון להלן הוא view serializable? אם כן, לאיזה תזמון סדרתי הוא שקול?</p>
+<div class="taskq"><p>א. האם התזמון להלן הוא <span class="gt" data-tip="התזמון קורא את אותם ערכים ומסיים באותן כתיבות אחרונות כמו תזמון סדרתי כלשהו." tabindex="0">view serializable</span>? אם כן, לאיזה תזמון סדרתי הוא שקול?</p>
 <div class="rtrow"><div class="rtwrap"><div class="rtname">S</div><table class="rt sched" dir="ltr"><thead><tr><th>T0</th><th>T1</th><th>T2</th></tr></thead><tbody><tr><td>read(A)</td><td></td><td></td></tr><tr><td></td><td>write(A)</td><td></td></tr><tr><td></td><td></td><td>read(A)</td></tr><tr><td>write(A)</td><td></td><td></td></tr><tr><td></td><td></td><td>write(A)</td></tr></tbody></table></div></div>
 <p>ב. האם תזמון זה יכול להתבצע על ידי הפרוטוקולים הבאים? נמק בקיצור: פרוטוקול 2PL, פרוטוקול תג זמן בסיסי, פרוטוקול תג זמן עם כלל הכתיבה של תומאס, פרוטוקול ולידציה.</p></div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
@@ -148,7 +148,7 @@ unlock(X); unlock(Y); unlock(Z)</pre>
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="gstep.js?v=c455cb0c"></script><script src="cc.js?v=f20c293a"></script><script src="ccpage.js?v=3a0875c0"></script>
 </body>
 </html>

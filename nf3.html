@@ -46,14 +46,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1><bdi dir="ltr">3NF</bdi>: הגדרה, אלגוריתם והוכחה</h1>
-<p class="lede">כשאי אפשר לשמור את כל התלויות ב-<bdi dir="ltr">BCNF</bdi>, מתפשרים מעט.</p><p class="klead"><strong><bdi dir="ltr">3NF</bdi></strong> חלשה מעט מ-<bdi dir="ltr">BCNF</bdi>: היא מתירה גם תלות שבה כל תכונה באגף ימין שייכת ל<strong>מפתח קביל</strong>. בתמורה תמיד קיים פירוק שמשמר גם מידע וגם תלויות. את הפירוק בונים ישר מה<strong>כיסוי הקנוני</strong>.</p>
+<p class="lede">כשאי אפשר לשמור את כל התלויות ב-<bdi dir="ltr">BCNF</bdi>, מתפשרים מעט.</p><p class="klead"><strong><bdi dir="ltr"><span class="gt" data-tip="כמו BCNF, אבל מותר גם שכל תכונה חדשה באגף ימין תהיה חלק ממפתח קביל." tabindex="0">3NF</span></bdi></strong> חלשה מעט מ-<bdi dir="ltr">BCNF</bdi>: היא מתירה גם תלות שבה כל תכונה באגף ימין שייכת ל<strong><span class="gt" data-tip="קבוצה מינימלית של תכונות שמזהה כל שורה: אם מורידים ממנה תכונה, היא כבר לא מזהה." tabindex="0">מפתח קביל</span></strong>. בתמורה תמיד קיים פירוק שמשמר גם מידע וגם תלויות. את הפירוק בונים ישר מה<strong><span class="gt" data-tip="גרסה מצומצמת של קבוצת התלויות: שקולה למקור, בלי תכונות עודפות ובלי תלויות כפולות." tabindex="0">כיסוי הקנוני</span></strong>.</p>
 </section>
 <section id="nf3">
 <h2>3NF</h2>
 <div class="kbox formula"><div class="kbox-h"><span>הגדרה</span></div><div class="kbox-b"><p>R ב־3NF ביחס ל־F אם לכל תלות <code class="xp">α→β</code> ב־<code class="xp">F⁺</code> מתקיים לפחות אחד:</p>
-<ul><li><code class="xp">α→β</code> טריוויאלית</li><li>α מפתח־על של R</li><li>כל תכונה ב־<code class="xp">β − α</code> שייכת למפתח קביל כלשהו של R (תכונה ״ראשונית״)</li></ul>
+<ul><li><code class="xp">α→β</code> טריוויאלית</li><li>α <span class="gt" data-tip="קבוצת תכונות שמזהה כל שורה. בשונה ממפתח קביל, מותר שיהיו בה תכונות מיותרות." tabindex="0">מפתח־על</span> של R</li><li>כל תכונה ב־<code class="xp">β − α</code> שייכת למפתח קביל כלשהו של R (תכונה ״ראשונית״)</li></ul>
 <p>התנאי השלישי הוא ההקלה. לכן: כל תבנית ב־BCNF היא גם ב־3NF.</p></div></div>
-<div class="kbox theory"><div class="kbox-h"><span>למה צריך עוד צורה נורמלית</span></div><div class="kbox-b"><p>BCNF לא יכולה להבטיח שימור תלויות. אז שאלו: האם אפשר להגדיר צורה נורמלית קצת חלשה יותר, עם קצת כפילות, שתבטיח שאפשר <b>תמיד</b> לקבל פירוק שגם משמר מידע וגם משמר תלויות? זו 3NF. היא הוויתור הקטן ביותר מבחינת כפילות כדי להבטיח את שלושת הדברים: שימור מידע, שימור תלויות, וכמעט בלי כפילות.</p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>למה צריך עוד צורה נורמלית</span></div><div class="kbox-b"><p><span class="gt" data-tip="צורה נורמלית: בכל תלות לא טריוויאלית, אגף שמאל הוא מפתח-על." tabindex="0">BCNF</span> לא יכולה להבטיח <span class="gt" data-tip="אפשר לבדוק את כל התלויות בתוך החלקים, בלי לצרף אותם." tabindex="0">שימור תלויות</span>. אז שאלו: האם אפשר להגדיר צורה נורמלית קצת חלשה יותר, עם קצת כפילות, שתבטיח שאפשר <b>תמיד</b> לקבל פירוק שגם <span class="gt" data-tip="כשמצרפים את החלקים בחזרה, מקבלים בדיוק את הטבלה המקורית." tabindex="0">משמר מידע</span> וגם משמר תלויות? זו 3NF. היא הוויתור הקטן ביותר מבחינת כפילות כדי להבטיח את שלושת הדברים: שימור מידע, שימור תלויות, וכמעט בלי כפילות.</p></div></div>
 <div class="kbox example" id="nf3abc"><div class="kbox-h"><span>דוגמה: ב־3NF אבל לא ב־BCNF</span></div><div class="kbox-b"><p class="mathline"><code class="xp">R = (A, B, C) ,   F = { AB → C , C → B }</code></p><div class="n3steps"></div>
 <p>רואים את הכפילות ביחס חוקי:</p><div class="tbl"><table dir="ltr"><tr><th>A</th><th>B</th><th>C</th></tr><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>2</td><td>3</td></tr></table></div>
 <p><code class="xp">C = 3</code> מופיע פעמיים, ו־<code class="xp">B = 2</code> נשמר פעמיים — הוא ידוע מראש מהשורה הראשונה. זו כפילות, אבל ״כפילות מבוקרת״: היא נוצרת רק מתלות מסוג מאוד מסוים, שאגף הימין שלה חלק ממפתח.</p>
@@ -70,7 +70,7 @@ if no scheme in result contains a candidate key of R
   result = result ∪ {any candidate key of R}</pre>
 <ul><li><b>הגודל</b> של תלות הוא מספר התכונות ב־<code class="xp">α ∪ β</code>. מעבר מהגדולה לקטנה חוסך את השלב שבספר, שבו בודקים בסוף אם תבנית מוכלת בתבנית אחרת ומוחקים אותה. כשיש כמה תלויות באותו גודל, הסדר ביניהן לא משנה.</li>
 <li><b>״מכילה את αβ״</b> — את <b>כל</b> התכונות של התלות, לא רק חלק.</li>
-<li><b>האם תבנית מכילה מפתח קביל?</b> לא צריך למצוא את כל המפתחות. מספיק לחשב סגור לכל תבנית: <code class="xp">Ri</code> מכילה מפתח קביל ⇔ <code class="xp">Ri⁺ = R</code>. ותכונה שלא מופיעה באף תלות חייבת להיות בכל מפתח — אם היא חסרה בכל התבניות, ברור שצריך להוסיף מפתח.</li></ul>
+<li><b>האם תבנית מכילה מפתח קביל?</b> לא צריך למצוא את כל המפתחות. מספיק לחשב <span class="gt" data-tip="הסגור של קבוצת תכונות הוא כל התכונות שהיא קובעת לפי התלויות." tabindex="0">סגור</span> לכל תבנית: <code class="xp">Ri</code> מכילה מפתח קביל ⇔ <code class="xp">Ri⁺ = R</code>. ותכונה שלא מופיעה באף תלות חייבת להיות בכל מפתח — אם היא חסרה בכל התבניות, ברור שצריך להוסיף מפתח.</li></ul>
 <div class="ex gstep" data-gen="n-3nf"><div class="q"><b>דוגמה</b>פרק ל־3NF בפירוק שמשמר מידע ותלויות: <code class="xp">R = (A, B, C, D, E, G, H)</code>, כשהכיסוי הקנוני הוא <code class="xp">F<sub>c</sub> = { A→BG, BC→E, E→CH, G→A }</code>.</div></div>
 <div class="kbox theory"><div class="kbox-h"><span>למה האלגוריתם משמר תלויות</span></div><div class="kbox-b"><p>כל תלות <code class="xp">α→β</code> ב־<code class="xp">F<sub>c</sub></code> נמצאת בשלמותה באחת התבניות: או שבנינו לה תבנית <code class="xp">αβ</code>, או שהיא כבר הייתה מוכלת בתבנית קיימת. לכן היא בצמצום של אותה תבנית, ו־<code class="xp">F<sub>c</sub></code> מוכלת באיחוד הצמצומים:</p><p class="mathline"><code class="xp">F<sub>c</sub> ⊆ F<sub>1</sub> ∪ … ∪ F<sub>n</sub></code></p><p class="mathline"><code class="xp">F⁺ = F<sub>c</sub>⁺ ⊆ (F<sub>1</sub> ∪ … ∪ F<sub>n</sub>)⁺ ⊆ F⁺</code></p>
 <p>הסגור של איחוד הצמצומים תמיד מוכל ב־<code class="xp">F⁺</code> — כל צמצום מורכב מתלויות של <code class="xp">F⁺</code>. משני הכיוונים יש שוויון, וזה בדיוק שימור תלויות. כתבו את ההוכחה עם הסבר במילים לכל צעד.</p></div></div>
@@ -89,7 +89,7 @@ if no scheme in result contains a candidate key of R
 <li><b>בחישוב של <bdi dir="ltr">δ⁺</bdi> לעולם לא מקבלים את <bdi dir="ltr">α</bdi>.</b> אם <bdi dir="ltr">α</bdi> היה נכנס ל־<bdi dir="ltr">δ⁺</bdi>, אז <bdi dir="ltr">δ</bdi> היה קובע את <bdi dir="ltr">α</bdi>, ולכן את כל T — מפתח־על, בניגוד להנחה. לכן התלות <code class="xp">α → β</code> <b>אף פעם לא ״מופעלת״</b> בחישוב הסגור של <bdi dir="ltr">δ</bdi>.</li>
 <li><b>אז X עודפת ב־<bdi dir="ltr">β</bdi>.</b> נחליף ב־<bdi dir="ltr">Fc</bdi> את <code class="xp">α → β</code> ב־<code class="xp">α → β − X</code>. החישוב של <bdi dir="ltr">δ⁺</bdi> לא משתנה (התלות הזו ממילא לא הופעלה), ולכן עדיין <code class="xp">δ → X</code>. ואז גם <bdi dir="ltr">α</bdi> קובע את X: ממנו מקבלים את <code class="xp">β − X</code>, כלומר את כל <bdi dir="ltr">δ</bdi>, ומ־<bdi dir="ltr">δ</bdi> את X. כלומר X עודפת באגף הימני — בסתירה לכך ש־<bdi dir="ltr">Fc</bdi> כיסוי קנוני.</li>
 </ol>
-<p>במילים פשוטות: תלות ״רעה״ כזו הייתה מחייבת תכונה עודפת ב־<bdi dir="ltr">α</bdi> או ב־<bdi dir="ltr">β</bdi> — וזה לא מתיישב עם כך שהתלות באה מכיסוי קנוני.</p></div></div>
+<p>במילים פשוטות: תלות ״רעה״ כזו הייתה מחייבת <span class="gt" data-tip="תכונה שאפשר להוריד מתלות, בלי לשנות את מה שנובע מקבוצת התלויות." tabindex="0">תכונה עודפת</span> ב־<bdi dir="ltr">α</bdi> או ב־<bdi dir="ltr">β</bdi> — וזה לא מתיישב עם כך שהתלות באה מכיסוי קנוני.</p></div></div>
 <p>שימור תלויות הוכח למעלה. <b>שימור מידע</b> נכון גם הוא, אבל ההוכחה דורשת טכניקה שמעבר לחומר. מה שמבטיח אותו הוא תבנית המפתח.</p>
 <div class="kbox warn"><div class="kbox-h"><span>אלגוריתם BCNF, עם 3NF במקום BCNF</span></div><div class="kbox-b"><p></p><p>קחו את <b>אלגוריתם הפירוק ל־BCNF</b>, וכתבו בו 3NF במקום BCNF (התנאי ״כל עוד יש תבנית שאינה ב־…״). מה מקבלים?</p>
 <ul><li><b>הוא עוצר</b> — מאותה סיבה: כל פירוק מקטין תבנית, ותבנית בגודל 2 תמיד בסדר.</li>
@@ -102,21 +102,21 @@ if no scheme in result contains a candidate key of R
 <div class="kbox warn"><div class="kbox-h"><span>בדקו את הכיסוי הקנוני בסוף</span></div><div class="kbox-b"><p>אחרי חישוב כיסוי קנוני בכמה שלבים — אולי טעיתם בדרך. בדקו בסוף שהוא שקול ל־F: שכל תלות של F נובעת מ־<code class="xp">F<sub>c</sub></code>, ולהפך.</p></div></div>
 <div class="tbl"><table>
 <tr><th>צורה</th><th>תנאי</th><th>פירוק משמר מידע</th><th>משמר תלויות</th></tr>
-<tr><td><strong>1NF</strong> <span class="scopetag">רקע</span></td><td>כל הערכים אטומיים — אין רשימות, קבוצות או תכונות מורכבות</td><td>—</td><td>—</td></tr>
+<tr><td><strong>1NF</strong> <span class="scopetag">רקע</span></td><td>כל הערכים אטומיים — אין רשימות, קבוצות או <span class="gt" data-tip="תכונה שבנויה מכמה חלקים, למשל כתובת שמורכבת מרחוב ומעיר." tabindex="0">תכונות מורכבות</span></td><td>—</td><td>—</td></tr>
 <tr><td><strong>2NF</strong> <span class="scopetag">רקע</span></td><td>1NF, וכל תכונה לא־ראשונית תלויה תלות <strong>שלמה</strong> במפתח קביל — לא בחלק ממנו</td><td>—</td><td>—</td></tr>
 <tr><td><strong>3NF</strong></td><td>ההגדרה למעלה</td><td>תמיד אפשר (האלגוריתם)</td><td>תמיד אפשר (האלגוריתם)</td></tr>
 <tr><td><strong>BCNF</strong></td><td>כל אגף שמאל לא־טריוויאלי הוא מפתח־על</td><td>תמיד אפשר (האלגוריתם)</td><td>לא תמיד</td></tr>
-<tr><td><strong>4NF</strong> <span class="scopetag">רקע</span></td><td>כמו BCNF, גם עבור תלויות רב־ערכיות</td><td>תמיד אפשר</td><td>לא תמיד</td></tr>
+<tr><td><strong><span class="gt" data-tip="כמו BCNF, אבל עבור תלויות רב-ערכיות: אגף שמאל חייב להיות מפתח-על." tabindex="0">4NF</span></strong> <span class="scopetag">רקע</span></td><td>כמו BCNF, גם עבור <span class="gt" data-tip="α ↠ β: לכל ערך של α יש קבוצת ערכים של β, והיא לא תלויה בשאר התכונות." tabindex="0">תלויות רב־ערכיות</span></td><td>תמיד אפשר</td><td>לא תמיד</td></tr>
 </table></div>
 <p class="sxnote">תלות שלמה: <code class="xp">α→β</code> שלמה אם הורדת כל תכונה מ־α שוברת אותה. תבנית שכל המפתחות הקבילים שלה בני תכונה אחת היא תמיד ב־2NF.</p>
-<div class="kbox theory"><div class="kbox-h"><span>מה לומדים ומה לא</span></div><div class="kbox-b"><p>הקורס עוסק רק ב- BCNF ו־3NF. הצורות החלשות יותר (1NF, 2NF) לא שימושיות: תמיד אפשר לקבל 3NF שמשמר מידע ותלויות, אז אין סיבה לקבל יותר כפילות מזה. הצורות החזקות (כמו 4NF) דורשות אילוץ שלמות נוסף (תלויות רב־ערכיות), והתועלת שלהן מצומצמת. כל מה שכתוב כאן נכון בעולם של תלויות פונקציונליות בלבד.</p></div></div>
+<div class="kbox theory"><div class="kbox-h"><span>מה לומדים ומה לא</span></div><div class="kbox-b"><p>הקורס עוסק רק ב- BCNF ו־3NF. הצורות החלשות יותר (1NF, 2NF) לא שימושיות: תמיד אפשר לקבל 3NF שמשמר מידע ותלויות, אז אין סיבה לקבל יותר כפילות מזה. הצורות החזקות (כמו 4NF) דורשות אילוץ שלמות נוסף (תלויות רב־ערכיות), והתועלת שלהן מצומצמת. כל מה שכתוב כאן נכון בעולם של <span class="gt" data-tip="α → β: כל שתי שורות שמסכימות על α מסכימות גם על β." tabindex="0">תלויות פונקציונליות</span> בלבד.</p></div></div>
 </section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><p><strong>ההגדרה:</strong> תבנית היא ב-<bdi dir="ltr">3NF</bdi> אם בכל תלות עליה מתקיים אחד משלושה: היא טריוויאלית, אגף שמאל הוא מפתח-על, או שכל תכונה חדשה באגף ימין שייכת למפתח קביל.</p><p><strong>הקשר ל-<bdi dir="ltr">BCNF</bdi>:</strong> כל תבנית ב-<bdi dir="ltr">BCNF</bdi> היא גם ב-<bdi dir="ltr">3NF</bdi>. ההפך לא תמיד נכון.</p><p><strong>האלגוריתם:</strong> בונים תבנית לכל תלות בכיסוי הקנוני, ומוסיפים תבנית של מפתח אם אין אחת שמכילה מפתח.</p><p><strong>מה מובטח:</strong> הפירוק משמר גם מידע וגם תלויות. המחיר הוא שתיתכן מעט כפילות.</p></div></div>
 <div class="pager"><a class="prev" href="nf.html">5.2 · <bdi dir="ltr">BCNF</bdi></a><a class="next" href="nf-more.html">5.4 · שיטת פתרון ו-<bdi dir="ltr">4NF</bdi></a></div>
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="gstep.js?v=c455cb0c"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=76251260"></script><script src="normpage.js?v=3c55e5c0"></script><script src="nflec.js?v=a28005b5"></script>
 </body>
 </html>

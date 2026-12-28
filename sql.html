@@ -47,14 +47,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1><bdi dir="ltr">SQL</bdi>: שאילתות, תתי-שאילתות וצירופים</h1>
-<p class="lede">השפה שבה מדברים עם בסיס נתונים אמיתי.</p><p class="klead">שאילתה בסיסית ב-<strong><bdi dir="ltr">SQL</bdi></strong> בנויה מ-<bdi dir="ltr">select</bdi> (אילו עמודות), <bdi dir="ltr">from</bdi> (מאילו טבלאות) ו-<bdi dir="ltr">where</bdi> (אילו שורות). בניגוד לאלגברה, שורות כפולות נשארות, אלא אם כותבים <strong><bdi dir="ltr">distinct</bdi></strong>. <strong>תת-שאילתה</strong> היא שאילתה בתוך שאילתה, ו-<strong><bdi dir="ltr">outer join</bdi></strong> שומר גם שורות שלא מצאו התאמה.</p>
+<p class="lede">השפה שבה מדברים עם בסיס נתונים אמיתי.</p><p class="klead">שאילתה בסיסית ב-<strong><bdi dir="ltr">SQL</bdi></strong> בנויה מ-<bdi dir="ltr">select</bdi> (אילו עמודות), <bdi dir="ltr">from</bdi> (מאילו טבלאות) ו-<bdi dir="ltr">where</bdi> (אילו שורות). בניגוד לאלגברה, שורות כפולות נשארות, אלא אם כותבים <strong><bdi dir="ltr"><span class="gt" data-tip="מוריד שורות כפולות מהתוצאה." tabindex="0">distinct</span></bdi></strong>. <strong>תת-שאילתה</strong> היא שאילתה בתוך שאילתה, ו-<strong><bdi dir="ltr">outer join</bdi></strong> שומר גם שורות שלא מצאו התאמה.</p>
 </section>
 <div class="kbox warn"><div class="kbox-h"><span>ההבדל החשוב: SQL לא עובדת עם קבוצות</span></div><div class="kbox-b"><p>באלגברה יחס הוא קבוצה — שורה כפולה נעלמת. ב־SQL תוצאה יכולה להכיל אותה שורה כמה פעמים (multiset, ״שק״). רוצים קבוצה? כותבים <code class="xp">select distinct</code>. פעולות הקבוצה <code class="xp">union</code>, <code class="xp">intersect</code>, <code class="xp">except</code> מסלקות כפילויות לבד.</p></div></div>
 <div class="kbox example"><div class="kbox-h"><span>על השמות</span></div><div class="kbox-b"><p>בתחביר של הקורס השמות כתובים עם מקף (<code class="xp">customer-name</code>). בשום מערכת SQL אמיתית מקף אינו חוקי בשם עמודה, ולכן בדוגמאות שרצות כתוב <code class="xp">customer_name</code>. בתשובות כתבו בתחביר של הקורס. הדוגמאות רצות ב־SQLite; כשהתחביר של הקורס שונה (<code class="xp">minus</code>, <code class="xp">&gt; all</code>, <code class="xp">contains</code>), שתי הגרסאות מופיעות זו לצד זו.</p></div></div>
 <!-- /SUMMARY -->
 <section id="sql-data">
 <h2>נתוני הבנק — גרסה מורחבת</h2>
-<p>אלה טבלאות הבנק, עם כמה שורות נוספות (מסומנות <span class="xtra">נוסף</span>), כדי שלשאילתות עם <code class="xp">group by</code> ו־<code class="xp">having</code> תהיה תוצאה מעניינת: לחלק מהלקוחות יש כמה חשבונות, ול־Pinkas אין אף חשבון חיסכון.</p>
+<p>אלה טבלאות הבנק, עם כמה שורות נוספות (מסומנות <span class="xtra">נוסף</span>), כדי שלשאילתות עם <span class="gt" data-tip="מחלק את השורות לקבוצות לפי ערך של עמודה. כל קבוצה הופכת לשורה אחת בתוצאה." tabindex="0"><code class="xp">group by</code></span> ו־<span class="gt" data-tip="תנאי על קבוצה שלמה, אחרי group by. לעומתו, where הוא תנאי על שורה בודדת." tabindex="0"><code class="xp">having</code></span> תהיה תוצאה מעניינת: לחלק מהלקוחות יש כמה חשבונות, ול־Pinkas אין אף חשבון חיסכון.</p>
 <div class="bankgrid" id="sqlBank"></div>
 </section>
 <section id="sql-order">
@@ -103,7 +103,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><code class="xp">v &gt; some (Q)</code></td><td>ערך לקבוצה</td><td>v גדול מלפחות ערך אחד</td><td><code class="xp">v &gt; min(Q)</code></td></tr>
 <tr><td><code class="xp">v &gt; all (Q)</code></td><td>ערך לקבוצה</td><td>v גדול מכל הערכים</td><td><code class="xp">v &gt; max(Q)</code></td></tr>
 <tr><td><code class="xp">exists (Q)</code></td><td>קבוצה לריק</td><td>Q מחזירה שורה אחת לפחות</td><td>—</td></tr>
-<tr><td><code class="xp">(Q1) contains (Q2)</code></td><td>קבוצה לקבוצה</td><td>כל ערך של Q2 נמצא ב־Q1</td><td><code class="xp">not exists (Q2 except Q1)</code> — חילוק</td></tr>
+<tr><td><code class="xp">(Q1) contains (Q2)</code></td><td>קבוצה לקבוצה</td><td>כל ערך של Q2 נמצא ב־Q1</td><td><code class="xp">not exists (Q2 except Q1)</code> — <span class="gt" data-tip="מוצא ערכים שמופיעים יחד עם כל הערכים של קבוצה אחרת. מתאים לשאלות עם ״בכל״." tabindex="0">חילוק</span></td></tr>
 </table></div></div></div>
 <div class="kbox example"><div class="kbox-h"><span>תת־שאילתה מתואמת</span></div><div class="kbox-b"><p>כשתת־השאילתה מתייחסת לכינוי של השאילתה החיצונית (כמו <code class="xp">C.customer_name</code>), היא מחושבת מחדש <strong>לכל שורה</strong> של השאילתה החיצונית. כלל ההיקף: שם עמודה בלי קידומת מתייחס ליחס הקרוב ביותר — זה של תת־השאילתה.</p></div></div>
 <div class="sqlex" data-ex="q1"></div>
@@ -120,7 +120,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox theory"><div class="kbox-h"><span>סוגי צירוף ותנאי צירוף</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>סוג</th><th>שורה בלי התאמה</th><th></th><th>תנאי</th><th>מתאים לפי</th></tr>
 <tr><td><code class="xp">inner join</code></td><td>נעלמת</td><td></td><td><code class="xp">natural</code></td><td>כל העמודות בעלות אותו שם</td></tr>
-<tr><td><code class="xp">left outer join</code></td><td>שורות השמאלי נשארות, עם null מימין</td><td></td><td><code class="xp">on &lt;תנאי&gt;</code></td><td>תנאי שכותבים בעצמך</td></tr>
+<tr><td><code class="xp">left outer join</code></td><td>שורות השמאלי נשארות, עם <span class="gt" data-tip="סימון לערך לא ידוע או חסר. השוואה אליו לא נותנת ״אמת״, גם לא null = null." tabindex="0">null</span> מימין</td><td></td><td><code class="xp">on &lt;תנאי&gt;</code></td><td>תנאי שכותבים בעצמך</td></tr>
 <tr><td><code class="xp">right outer join</code></td><td>שורות הימני נשארות, עם null משמאל</td><td></td><td><code class="xp">using (A1, …)</code></td><td>רשימת עמודות משותפות</td></tr>
 <tr><td><code class="xp">full outer join</code></td><td>שורות משני הצדדים נשארות</td><td></td><td></td><td></td></tr>
 </table></div></div></div>
@@ -128,7 +128,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p class="intro">שלוש דרכים לכתוב את תנאי הצירוף, ומה קורה בלי תנאי בכלל. בחר כתיב ובדוק מה משתנה בתוצאה: כמה עמודות, כמה שורות, והאם עמודה מופיעה פעמיים. השאילתות רצות על נתוני הבנק, ושתי האחרונות על שתי טבלאות קטנות שמוצגות לצידן.</p>
 <div class="joinlab" id="joinLab"></div>
 <div class="kbox formula"><div class="kbox-h"><span>איזה כתיב לבחור</span></div><div class="kbox-b"><div class="tbl"><table><tr><th>מצב</th><th>מה לכתוב</th></tr>
-<tr><td>העמודות המשותפות הן <b>בדיוק</b> מה שרוצים לצרף לפיו</td><td><code class="xp">natural join</code></td></tr>
+<tr><td>העמודות המשותפות הן <b>בדיוק</b> מה שרוצים לצרף לפיו</td><td><span class="gt" data-tip="צירוף לפי כל העמודות שיש להן אותו שם בשתי הטבלאות." tabindex="0"><code class="xp">natural join</code></span></td></tr>
 <tr><td>יש עוד עמודות באותו שם שלא רוצים לצרף לפיהן</td><td><code class="xp">join … using (…)</code></td></tr>
 <tr><td>שמות שונים (למשל <code class="xp">emp_id = dept_head_id</code>), תנאי שאינו שוויון, או יחס עם עצמו</td><td><code class="xp">join … on …</code></td></tr></table></div><p>באלגברת יחסים:</p><p class="mathline"><code class="xp">r natural join s  =  r ⋈ s</code></p><p class="mathline"><code class="xp">r join s on P  =  σ<sub>P</sub>(r × s)</code></p></div></div>
 <h3>נסה בעצמך: סוגי הצירוף על שתי טבלאות קטנות</h3>
@@ -154,7 +154,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="fkex.js?v=93a39934"></script><script src="sqlhow.js?v=2882e387"></script><script src="ex3alt.js?v=d9844e9e"></script><script src="sqlx.js?v=07b69925"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="joinlab.js?v=6655637d"></script><script src="ex4page.js?v=2a82cd32"></script><script src="palette.js?v=cf8db514"></script>
 </body>
 </html>

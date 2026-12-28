@@ -47,7 +47,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="wrap">
 <section class="hero" id="top">
 <h1>פירוק שמשמר מידע ותלויות</h1>
-<p class="lede">טבלה אחת גדולה חוזרת על עצמה. איך מפרקים אותה בלי לאבד מידע?</p><p class="klead">כפילות בנתונים גורמת ל<strong>אנומליות</strong>: עדכון במקום אחד ולא באחר. הפתרון הוא <strong>פירוק</strong> של הטבלה לכמה טבלאות. פירוק טוב <strong>משמר מידע</strong>, כלומר הצירוף מחזיר בדיוק את הטבלה המקורית, ואם אפשר גם <strong>משמר תלויות</strong>, כך שאפשר לבדוק כל תלות בתוך טבלה אחת.</p>
+<p class="lede">טבלה אחת גדולה חוזרת על עצמה. איך מפרקים אותה בלי לאבד מידע?</p><p class="klead">כפילות בנתונים גורמת ל<strong>אנומליות</strong>: עדכון במקום אחד ולא באחר. הפתרון הוא <strong>פירוק</strong> של הטבלה לכמה טבלאות. פירוק טוב <strong><span class="gt" data-tip="כשמצרפים את החלקים בחזרה, מקבלים בדיוק את הטבלה המקורית." tabindex="0">משמר מידע</span></strong>, כלומר הצירוף מחזיר בדיוק את הטבלה המקורית, ואם אפשר גם <strong><span class="gt" data-tip="אפשר לבדוק את כל התלויות בתוך החלקים, בלי לצרף אותם." tabindex="0">משמר תלויות</span></strong>, כך שאפשר לבדוק כל תלות בתוך טבלה אחת.</p>
 </section>
 <!-- /SUMMARY -->
 <section id="why">
@@ -65,7 +65,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="tbl"><table>
 <tr><th>בעיה</th><th>מה קורה ב־lending</th></tr>
 <tr><td><strong>כפילות מידע</strong></td><td>הנכסים והעיר של כל סניף נשמרים פעם לכל הלוואה. נפח מיותר.</td></tr>
-<tr><td><strong>אנומליית הזנה</strong></td><td>אי אפשר לשמור סניף חדש שעדיין אין בו הלוואות — אין ערך ל־loan-number (או שמכניסים null).</td></tr>
+<tr><td><strong>אנומליית הזנה</strong></td><td>אי אפשר לשמור סניף חדש שעדיין אין בו הלוואות — אין ערך ל־loan-number (או שמכניסים <span class="gt" data-tip="סימון לערך לא ידוע או חסר. השוואה אליו לא נותנת ״אמת״, גם לא null = null." tabindex="0">null</span>).</td></tr>
 <tr><td><strong>אנומליית מחיקה</strong></td><td>מחיקת ההלוואה היחידה של Tsafon מוחקת גם את הנכסים והעיר של הסניף.</td></tr>
 <tr><td><strong>אנומליית עדכון</strong></td><td>שינוי הנכסים של Hamerkaz דורש לעדכן 3 שורות. עדכון חלקי — נתונים סותרים.</td></tr>
 </table></div>
@@ -86,8 +86,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox formula"><div class="kbox-h"><span>משפט הפירוק (לשתי תבניות)</span></div><div class="kbox-b"><p>הפירוק של R ל־R1, R2 משמר מידע אם לפחות אחת מהתלויות הבאות ב־<code class="xp">F⁺</code>:</p>
 <p class="mathline"><code class="xp">R1 ∩ R2 → R1</code></p>
 <p class="mathline"><code class="xp">R1 ∩ R2 → R2</code></p>
-<p>כלומר: החיתוך הוא מפתח־על של אחד החלקים. בודקים בעזרת הסגור של החיתוך.</p>
-<p><b>״אם ורק אם״:</b> המשפט נכון בשני הכיוונים כל עוד האילוצים הם תלויות פונקציונליות בלבד, כמו בקורס. עם אילוצים מסוג אחר (למשל תלויות רב־ערכיות) הכיוון ההפוך כבר לא נכון, ונשאר רק ״אם״.</p></div></div>
+<p>כלומר: החיתוך הוא <span class="gt" data-tip="קבוצת תכונות שמזהה כל שורה. בשונה ממפתח קביל, מותר שיהיו בה תכונות מיותרות." tabindex="0">מפתח־על</span> של אחד החלקים. בודקים בעזרת <span class="gt" data-tip="הסגור של קבוצת תכונות הוא כל התכונות שהיא קובעת לפי התלויות." tabindex="0">הסגור</span> של החיתוך.</p>
+<p><b>״אם ורק אם״:</b> המשפט נכון בשני הכיוונים כל עוד האילוצים הם <span class="gt" data-tip="α → β: כל שתי שורות שמסכימות על α מסכימות גם על β." tabindex="0">תלויות פונקציונליות</span> בלבד, כמו בקורס. עם אילוצים מסוג אחר (למשל <span class="gt" data-tip="α ↠ β: לכל ערך של α יש קבוצת ערכים של β, והיא לא תלויה בשאר התכונות." tabindex="0">תלויות רב־ערכיות</span>) הכיוון ההפוך כבר לא נכון, ונשאר רק ״אם״.</p></div></div>
 <div class="kbox example"><div class="kbox-h"><span>האינטואיציה: למה החיתוך צריך להיות מפתח</span></div><div class="kbox-b"><p>אם החיתוך הוא מפתח של אחד החלקים, כל ערך של החיתוך מופיע בחלק הזה <b>פעם אחת בלבד</b>. לכן כל שורה מהחלק השני מתחברת לשורה אחת לכל היותר, ולא נוצרות שורות חדשות.</p><p>ב־Amt-scheme זה בדיוק מה שנשבר: הסכום 1500 מופיע פעמיים בכל צד, ולכן הצירוף מייצר 2 × 2 = 4 שורות, שתיים מהן מזויפות.</p></div></div>
 <p>דוגמה: <code class="xp">Lending</code> ל־<code class="xp">R1=(branch-name, assets, branch-city)</code> ו־<code class="xp">R2=(branch-name, loan-number, customer-name, amount)</code>. החיתוך הוא branch-name, ו־<code class="xp">branch-name → assets, branch-city</code>, כלומר החיתוך קובע את כל R1. משמר מידע.</p>
 <div class="kbox example"><div class="kbox-h"><span>מה אם amount היה קובע את הלקוח?</span></div><div class="kbox-b"><p>נניח — רק לצורך הדוגמה, זו הנחה לא סבירה — שמתקיימת התלות:</p>
@@ -98,7 +98,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <p class="mathline"><code class="xp">amount → customer-name, amount</code></p>
 <p>כלומר amount קובע את כל Amt-scheme — הוא מפתח שלה. לפי המשפט הפירוק משמר מידע, ובאמת: כל ערך של amount מופיע ב־Amt-scheme פעם אחת, ואין יותר שורות מזויפות.</p>
 <p class="sxnote">המסקנה: המשפט מדבר על <b>יחסים חוקיים</b> בלבד. אותו פירוק יכול להיות משמר או לא — לפי האילוצים.</p></div></div>
-<div class="kbox warn"><div class="kbox-h"><span>פירוק ליותר משתי תבניות</span></div><div class="kbox-b"><p>המשפט מדבר על שתי תבניות. לפירוק ל־3 תבניות ומעלה משתמשים ב<strong>שיטת הטבלה</strong> (chase) — ראה שאלה 7 בתרגיל 6.</p><p>באלגוריתמי הפירוק עצמם (BCNF ו־3NF) משתמשים בפועל רק בפירוק לשתיים בכל צעד. פירוק ישיר ל־n תבניות דורש אלגוריתמים מורכבים יותר, ולא נדרש כאן.</p></div></div>
+<div class="kbox warn"><div class="kbox-h"><span>פירוק ליותר משתי תבניות</span></div><div class="kbox-b"><p>המשפט מדבר על שתי תבניות. לפירוק ל־3 תבניות ומעלה משתמשים ב<strong>שיטת הטבלה</strong> (<span class="gt" data-tip="שיטת הטבלה: בודקים בעזרת סימנים בטבלה אם פירוק לכמה חלקים משמר מידע." tabindex="0">chase</span>) — ראה שאלה 7 בתרגיל 6.</p><p>באלגוריתמי הפירוק עצמם (<span class="gt" data-tip="צורה נורמלית: בכל תלות לא טריוויאלית, אגף שמאל הוא מפתח-על." tabindex="0">BCNF</span> ו־3NF) משתמשים בפועל רק בפירוק לשתיים בכל צעד. פירוק ישיר ל־n תבניות דורש אלגוריתמים מורכבים יותר, ולא נדרש כאן.</p></div></div>
 <h3 id="lending3">Lending עד הסוף: שלוש תבניות</h3>
 <p>התבנית והתלויות:</p>
 <p class="mathline"><code class="xp">Lending = (branch-name, assets, branch-city, loan-number, customer-name, amount)</code></p>
@@ -137,7 +137,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="gstep.js?v=c455cb0c"></script><script src="fdeng.js?v=e1b8a05c"></script><script src="fdpage.js?v=76251260"></script><script src="normpage.js?v=3c55e5c0"></script>
 </body>
 </html>

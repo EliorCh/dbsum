@@ -73,7 +73,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- ===== worked: rename ===== -->
 <section id="w-rename">
 <h2>פתרון מודרך: כינוי והשוואה עצמית</h2>
-<p class="intro">כשצריך להשוות שורה של יחס לשורה אחרת של אותו יחס, משתמשים בשינוי שם (ρ) כדי לקבל שני עותקים. הפתרון בונה את הביטוי צעד אחרי צעד, ואחרי כל צעד מוצגת הטבלה שהתקבלה על נתוני הבנק: שורות שנוספו מסומנות בסגול ושורות שנמחקו מחוקות. ״טבלאות המקור״ פותח את היחסים שהביטוי משתמש בהם.</p>
+<p class="intro">כשצריך להשוות שורה של יחס לשורה אחרת של אותו יחס, משתמשים <span class="gt" data-tip="נותן שם חדש ליחס או לעמודות שלו. נחוץ כשאותו יחס מופיע פעמיים בשאילתה." tabindex="0">בשינוי שם</span> (ρ) כדי לקבל שני עותקים. הפתרון בונה את הביטוי צעד אחרי צעד, ואחרי כל צעד מוצגת הטבלה שהתקבלה על נתוני הבנק: שורות שנוספו מסומנות בסגול ושורות שנמחקו מחוקות. ״טבלאות המקור״ פותח את היחסים שהביטוי משתמש בהם.</p>
 <div class="ex alg" data-q="wRename">
 <div class="q"><b>השאלה</b>מצא את שמות כל הלקוחות הגרים בעיר שבה גר <bdi dir="ltr">Morag</bdi>.</div>
 <div class="exgrid">
@@ -86,7 +86,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="step"><div class="sh">מוצאים את <bdi dir="ltr">Morag</bdi></div><p>סינון רגיל: נשארת שורה אחת.</p></div>
 <div class="step"><div class="sh">רק העיר</div><p>מכל השורה צריך רק את העיר. התוצאה היא יחס עם עמודה אחת ושורה אחת: <bdi dir="ltr">Rishon</bdi>.</p></div>
 <div class="step"><div class="sh">נותנים שם: <bdi dir="ltr">cust2</bdi></div><p><code class="xp">ρ<sub>cust2</sub></code> לא משנה את התוכן, רק את השם. מעכשיו העמודה נקראת <code class="xp">cust2.customer-city</code>, ואפשר להבדיל בינה לבין <code class="xp">customer.customer-city</code>.</p></div>
-<div class="step"><div class="sh">מכפלה קרטזית</div><p>כל לקוח מקבל לצידו את העיר של <bdi dir="ltr">Morag</bdi>. יש ארבע שורות (4 × 1). עכשיו כל ההשוואה נמצאת בתוך אותה שורה.</p></div>
+<div class="step"><div class="sh"><span class="gt" data-tip="מחברת כל שורה מהטבלה הראשונה עם כל שורה מהשנייה." tabindex="0">מכפלה קרטזית</span></div><p>כל לקוח מקבל לצידו את העיר של <bdi dir="ltr">Morag</bdi>. יש ארבע שורות (4 × 1). עכשיו כל ההשוואה נמצאת בתוך אותה שורה.</p></div>
 <div class="step"><div class="sh">משווים בתוך השורה</div><p>עכשיו <code class="xp">σ</code> עובד: משאירים שורות שבהן שתי הערים שוות. השורות המחוקות הן לקוחות מ־<bdi dir="ltr">Haifa</bdi>.</p></div>
 <div class="step"><div class="sh">הטלה לתשובה</div><p><bdi dir="ltr">Morag</bdi> עצמו מופיע בתשובה, כי הוא גר בעיר של עצמו. אם השאלה הייתה ״לקוחות <strong>אחרים</strong>״, היינו מוסיפים לתנאי <code class="xp">customer-name≠'Morag'</code>.</p></div>
 </div></div></div>
@@ -113,7 +113,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <!-- ===== worked: division ===== -->
 <section id="w-div">
 <h2>פתרון מודרך: חילוק — ״בכל״</h2>
-<p class="intro">שאלות עם המילה ״בכל״ נפתרות בחילוק (÷). הפתרון מראה איך מזהים שאלה כזו, איך בונים את המחולק ואת המחלק, ומה החילוק מחזיר. הפתרון בונה את הביטוי צעד אחרי צעד, ואחרי כל צעד מוצגת הטבלה שהתקבלה על נתוני הבנק: שורות שנוספו מסומנות בסגול ושורות שנמחקו מחוקות. ״טבלאות המקור״ פותח את היחסים שהביטוי משתמש בהם.</p>
+<p class="intro">שאלות עם המילה ״בכל״ נפתרות <span class="gt" data-tip="מוצא ערכים שמופיעים יחד עם כל הערכים של קבוצה אחרת. מתאים לשאלות עם ״בכל״." tabindex="0">בחילוק</span> (÷). הפתרון מראה איך מזהים שאלה כזו, איך בונים את המחולק ואת המחלק, ומה החילוק מחזיר. הפתרון בונה את הביטוי צעד אחרי צעד, ואחרי כל צעד מוצגת הטבלה שהתקבלה על נתוני הבנק: שורות שנוספו מסומנות בסגול ושורות שנמחקו מחוקות. ״טבלאות המקור״ פותח את היחסים שהביטוי משתמש בהם.</p>
 <div class="ex alg" data-q="wDiv">
 <div class="q"><b>השאלה</b>מצא את שמות הלקוחות שיש להם חשבונות חיסכון בכל הסניפים בעיר <bdi dir="ltr">Jaffa</bdi>. <span class="muted">(בנתונים כאן נוספו הסניף <bdi dir="ltr">Darom</bdi> ושני חשבונות.)</span></div>
 <div class="exgrid">
@@ -130,7 +130,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></div></div>
 </section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
-<li>שרשרת צירופים: מוצאים איפה כל נתון, ומחברים לפי המפתחות הזרים.</li>
+<li>שרשרת צירופים: מוצאים איפה כל נתון, ומחברים לפי <span class="gt" data-tip="עמודה שהערכים שלה הם מפתח של טבלה אחרת. כך מקשרים בין טבלאות." tabindex="0">המפתחות הזרים</span>.</li>
 <li>כשמשווים שורות מאותו יחס, נותנים לעותק שם עם ρ.</li>
 <li>הערך המרבי: כל הערכים פחות אלה שיש ערך גדול מהם.</li>
 <li>„בכל ה…” הוא חילוק. מטילים קודם כדי שיישארו רק העמודות הנחוצות.</li>
@@ -140,7 +140,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div>
 </main>
 </div>
-<script src="guide.js?v=8ccc5ecc"></script>
+<script src="guide.js?v=dc368221"></script>
 <script src="sqldata.js?v=545e31a2"></script><script src="sqlpage.js?v=cb9217ce"></script><script src="peekdata.js?v=7856cc54"></script><script src="peek.js?v=4c762b74"></script><script src="palette.js?v=cf8db514"></script><script src="ex2sol.js?v=18aa3e35"></script><script src="tagger.js?v=03403f81"></script><script src="rax.js?v=98da61c1"></script>
 </body>
 </html>
