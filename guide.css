@@ -668,12 +668,7 @@ header.chap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;g
 .chapnav.prev{justify-self:start;text-align:start}.chapnav.next{justify-self:end;text-align:end}
 .chapnav.prev span::before{content:"→ "}.chapnav.next span::after{content:" ←"}
 .chapnav:hover{color:var(--ent)}
-nav.seg2{display:inline-flex;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:4px;gap:4px}
-nav.seg2 a{display:grid;padding:7px 22px;border-radius:9px;text-decoration:none;color:var(--ink);min-width:140px}
-nav.seg2 a b{font-size:1rem}nav.seg2 a small{font-size:.78rem;color:var(--muted)}
-nav.seg2 a[aria-current="page"]{background:var(--ent);color:#fff}nav.seg2 a[aria-current="page"] small{color:#dfe8ff}
-nav.seg2 a:not([aria-current]):hover{background:var(--ent-bg)}
-@media (max-width:700px){header.chap{grid-template-columns:1fr 1fr;margin-top:0}.chapmid{grid-column:1/-1;grid-row:1}.chapnav{max-width:none}nav.seg2 a{min-width:0;padding:6px 12px}.chaptitle{font-size:1.35rem}}
+@media (max-width:700px){header.chap{grid-template-columns:1fr 1fr;margin-top:0}.chapmid{grid-column:1/-1;grid-row:1}.chapnav{max-width:none}.chaptitle{font-size:1.35rem}}
 ol.chaptree{list-style:none;padding:0;margin:0 0 8px}
 ol.chaptree li.chap{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:6px 8px;border-radius:8px;margin:2px 0}
 ol.chaptree li.chap>a{grid-column:1/-1}

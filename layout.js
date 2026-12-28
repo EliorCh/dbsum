@@ -117,8 +117,8 @@ function build(){
  var tabs=ov.querySelector('.spltabs'),dc=ov.querySelector('.spld .splc'),wc=ov.querySelector('.splw .splc'),cur=-1,ph=[];
  var lastG=null;U.forEach(function(u,i){if(u.group!==lastG&&lastG!==null){var s=document.createElement('span');s.className='splsep';tabs.appendChild(s)}lastG=u.group;
   var b=document.createElement('button');b.type='button';b.innerHTML='<bdi>'+u.label+'</bdi>';b.title=u.title;b.onclick=function(){show(i)};tabs.appendChild(b)});
- function chapter(){var cm=(document.querySelector('.chapmid .chapnum, .chapmid small')||{}).textContent||'';var n=((document.querySelector('.chapmid')||{}).textContent||'').match(/פרק\s*(\d+)/);var ct=(document.querySelector('.chaptitle')||{}).textContent||'';var ex=((document.querySelector('nav.seg2 a[aria-current] b')||{}).textContent||'').trim();
-  return '<span class="splch">'+(n?'פרק '+n[1]+' · ':'')+esc(ct.trim())+'</span>'+(ex?' <span class="splex">'+esc(ex)+'</span>':'')}
+ function chapter(){var cm=(document.querySelector('.chapmid .chapnum, .chapmid small')||{}).textContent||'';var n=((document.querySelector('.chapmid')||{}).textContent||'').match(/פרק\s*(\d+)/);var ct=(document.querySelector('.chaptitle')||{}).textContent||'';
+  return '<span class="splch">'+(n?'פרק '+n[1]+' · ':'')+esc(ct.trim())+'</span>'}
  function park(){ov.classList.remove('xlive');if(ov._mo){ov._mo.disconnect();ov._mo=null}document.querySelectorAll('.splhideq').forEach(function(x){x.classList.remove('splhideq')});ph.forEach(function(p){p[0].parentNode.insertBefore(p[1],p[0]);p[0].remove()});ph=[]}
  function take(el,into){var m=document.createComment('spl');el.parentNode.insertBefore(m,el);ph.push([m,el]);into.appendChild(el)}
  var showAll=false;try{showAll=localStorage.getItem('spl-all')==='1'}catch(e){}
