@@ -45,36 +45,14 @@ document.addEventListener('DOMContentLoaded',function(){
     while(kids[i]&&kids[i].classList&&kids[i].classList.contains('mathline')){f.appendChild(kids[i]);last=kids[i];i++}
     continue}
    i++}});
- // section eyebrows + page map
+ // section take-aways
  var cm=(document.querySelector('.chapmid')||{}).textContent||'';var cn=(cm.match(/פרק\s*(\d+)/)||[])[1]||'';
  var secs=[].slice.call(document.querySelectorAll('main section[id]:not(.hero)')).filter(function(s){return s.querySelector(':scope>h2')});
- var map=document.createElement('nav');map.className='pmap';
- secs.forEach(function(s,n){var h=s.querySelector(':scope>h2');var eb=document.createElement('div');eb.className='peb';
-  eb.textContent=(cn?'פרק '+cn+' · ':'')+'סעיף '+(n+1)+' מתוך '+secs.length;s.insertBefore(eb,h);
-  var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<b>'+(n+1)+'</b><bdi>'+h.textContent.replace(/[—:].*$/,'').trim().slice(0,28)+'</bdi>';map.appendChild(a);
+ secs.forEach(function(s,n){
   if(GOT[s.id]){var g=GOT[s.id],d=document.createElement('div');d.className='pgot';
    d.innerHTML='<div class="pk"><b class="lb">💡 השורה התחתונה</b><p>'+g[0]+'</p></div><div class="pq"><p><b>בדוק את עצמך:</b> '+g[1]+'</p><button type="button">הצג תשובה</button><div class="pa">'+g[2]+'</div></div>';
    d.querySelector('button').onclick=function(){d.classList.toggle('open');this.textContent=d.classList.contains('open')?'הסתר':'הצג תשובה'};s.appendChild(d)}});
-if(secs.length>2&&document.body.classList.contains('chapter')){var ct=((document.querySelector('.chaptitle')||{}).textContent||'').trim();
-  var hd=document.createElement('a');hd.className='pmh';hd.href='#top';hd.innerHTML=(cn?'<b>פרק '+cn+'</b>':'')+'<bdi>'+ct+'</bdi>';
-  /* the chapter name stays put; only the section list scrolls */
-  var sc=document.createElement('div');sc.className='pmsc';while(map.firstChild)sc.appendChild(map.firstChild);
-  var sb=document.createElement('button');sb.type='button';sb.className='pmsrch';sb.title='חיפוש באתר (Ctrl+K)';sb.setAttribute('aria-label','חיפוש באתר');
-  sb.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
-  sb.onclick=function(){if(window.MTASearch)MTASearch.open();else{var f=document.querySelector('.mta-srch-fab');f&&f.click()}};
-  map.appendChild(hd);map.appendChild(sc);map.appendChild(sb);
-  document.body.insertBefore(map,document.body.firstChild);document.documentElement.classList.add('has-pmap');
-  var links=[].slice.call(sc.querySelectorAll('a'));
-  function upd(){var y=innerHeight*0.3,cur=-1;secs.forEach(function(s,n){if(s.getBoundingClientRect().top<y)cur=n});
-   links.forEach(function(a,n){a.classList.toggle('on',n===cur);a.classList.toggle('done',n<cur)});
-   if(cur>=0){var a=links[cur],ar=a.getBoundingClientRect(),sr=sc.getBoundingClientRect();if(ar.left<sr.left+20||ar.right>sr.right-20)sc.scrollLeft+=(ar.left+ar.width/2)-(sr.left+sr.width/2)}}
-  addEventListener('scroll',upd,{passive:true});upd();
-  /* arrows inside the chapter bar move between sections (RTL: left = next), not scroll the bar */
-  sc.addEventListener('keydown',function(e){if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();
-   var on=links.findIndex(function(a){return a===document.activeElement});if(on<0)on=links.findIndex(function(a){return a.classList.contains('on')});
-   var n=Math.max(0,Math.min(links.length-1,on+(e.key==='ArrowLeft'?1:-1)));var a=links[n];a.focus({preventScroll:true});
-   var t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+t.id)});
-  links.forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){a.focus({preventScroll:true})},0)})})}
+
  // exercise pages: question + its work side by side
  if(isEx){document.querySelectorAll('main section h3').forEach(function(h){var tq=h.nextElementSibling;if(!tq||!tq.classList.contains('taskq'))return;
 
@@ -136,7 +114,7 @@ function build(){
    var lab=t.querySelector('.rtname');if(!lab)return;var old=lab.querySelector('.xcnt');old&&old.remove();
    if(t.classList.contains('xoff'))return;
    var k=document.createElement('span');k.className='xcnt';k.textContent=(rows.length-gone)+' מתוך '+rows.length+(now?' · '+now+' נופלות עכשיו':'');lab.appendChild(k)})}
- function reveal(i,on){var u=U[i];var sol=wc.querySelector('.splsolbox');var btn=wc.querySelector('.splshow');
+ function reveal(i,on){var u=U[i];var sol=wc.querySelector('.splsolbox');var btn=ov.querySelector('.splshow');
   if(sol){sol.hidden=!on}
   wc.querySelectorAll('details.sol').forEach(function(d){d.open=on});
   if(btn)btn.textContent=on?'הסתר פתרון':'הצג פתרון';
@@ -154,14 +132,19 @@ function build(){
   if(u.intro){var ib=document.createElement('div');ib.className='splintrobox';ib.innerHTML=u.intro;dc.appendChild(ib);introH()}
   u.data.forEach(function(e){take(e,dc)});if(u.hideQ&&u.data[0])u.data[0].classList.add('splhideq');
   var slot=document.createElement('div');slot.className='splslot';dc.appendChild(slot);
-  var bar=document.createElement('div');bar.className='splsolbar';bar.innerHTML='<button type="button" class="splshow">הצג פתרון</button><span class="splhint">נסה לבד קודם — הטבלאות מימין. רווח מציג את הפתרון; ←/→ מעבירים שלב, Shift+←/→ שאלה.</span>';wc.appendChild(bar);
+  /* the button sits right under the question: beside the solution pane (side arrow), or above it when the question itself is there (SQL) */
+  var side=!u.pre;var bar=document.createElement('div');bar.className='splsolbar'+(side?' side':'');
+  bar.innerHTML='<button type="button" class="splshow">הצג פתרון</button><span class="splhint">נסה לבד קודם. רווח מציג את הפתרון; ←/→ מעבירים שלב, Shift+←/→ שאלה.</span>';
+  if(side){dc.insertBefore(bar,slot);}else wc.appendChild(bar);
   var hasDetails=u.work.some(function(e){return e.querySelector&&e.querySelector('details.sol')});
   if(hasDetails){u.work.forEach(function(e){take(e,wc)})}
   else{var box=document.createElement('div');box.className='splsolbox';box.hidden=true;wc.appendChild(box);u.work.forEach(function(e){take(e,box)})}
+  if(side){var em=document.createElement('p');em.className='splempty';em.textContent='הפתרון ייפתח כאן';wc.appendChild(em)}
   bar.querySelector('.splshow').onclick=function(){opened[i]=!(opened[i]||showAll);reveal(i,opened[i])};
   ov.querySelector('.splt').innerHTML=chapter();
   [].forEach.call(tabs.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k===i)});
   dc.scrollTop=0;wc.scrollTop=0;var a=tabs.querySelectorAll('button')[i];a.scrollIntoView({block:'nearest',inline:'center'});
+  wc.querySelectorAll('details.sol>summary').forEach(function(x){if(/^פתרון( מלא)?$/.test(x.textContent.trim()))x.classList.add('splgen')});
   reveal(i,opened[i]!==undefined?opened[i]:showAll)}
  function open(i){ov.hidden=false;document.documentElement.classList.add('spl-on');show(i||0)}
  function close(){park();ov.hidden=true;document.documentElement.classList.remove('spl-on');if(U[cur]){var e=U[cur].data[0];e&&e.scrollIntoView({block:'start'})}}
@@ -170,7 +153,7 @@ function build(){
     Space shows / hides the solution */
  addEventListener('keydown',function(e){if(ov.hidden)return;var ae=document.activeElement;if(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable)return;
   if(e.key==='Escape'){close();return}
-  if(e.key===' '||e.code==='Space'){e.preventDefault();var b=wc.querySelector('.splshow');b&&b.click();return}
+  if(e.key===' '||e.code==='Space'){e.preventDefault();var b=ov.querySelector('.splshow');b&&b.click();return}
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
   var fwd=e.key==='ArrowLeft';var nav=ov.classList.contains('solon')&&!e.shiftKey?wc.querySelector('.sqlx:not([hidden]) .xnav'):null;
   e.preventDefault();
@@ -438,7 +421,7 @@ function want(){
  if(document.body&&document.body.classList.contains('exw')){var h=document.querySelector('main .hero, main section:first-of-type');if(!h)return true;return h.getBoundingClientRect().bottom<innerHeight*.45}
  return false}
 var last=0;
-function apply(){t=0;if(manual||!wide())return;var w=want();if(H.classList.contains('mta-menu-collapsed')===w)return;
+function apply(){t=0;if(!wide())return;if(manual){zone();return}var w=want();if(H.classList.contains('mta-menu-collapsed')===w)return;
  var wait=last+600-Date.now();if(wait>0){t=setTimeout(apply,wait);return}   /* one slide at a time: no flicker while the page settles */
  last=Date.now();H.classList.toggle('mta-menu-collapsed',w);
  if(w&&started){var b=document.querySelector('.mta-expand');if(b){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');setTimeout(function(){b.classList.remove('pulse')},2600)}}}

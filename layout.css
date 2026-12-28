@@ -13,9 +13,7 @@ html.proto main h2{font-family:var(--serif)!important;font-weight:700!important;
  position:relative;padding-right:20px;border-bottom:0!important;margin:10px 0 18px}
 html.proto main h2::before{content:'';position:absolute;right:0;top:10px;bottom:10px;width:4px;background:var(--ind);border-radius:2px}
 html.proto main h3{font-family:var(--sans)!important;font-weight:700!important;font-size:21px;color:var(--ink);margin:30px 0 12px}
-html.proto .peb{display:inline-block;font-size:12px;font-weight:700;color:var(--ind);letter-spacing:.06em;background:var(--ind1);padding:4px 12px;border-radius:99px;margin-bottom:8px}
 html.proto body .wrap>section:not(.hero)>*{max-width:none!important}
-html.proto .peb+h2{margin-top:0!important}
 html.proto body .wrap>section:not(.hero){max-width:968px!important}
 html.proto main section:not(.hero){background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:26px 34px 24px;margin:0 auto 34px;
  box-shadow:0 1px 2px rgba(28,25,23,.04),0 1px 3px rgba(28,25,23,.06)}
@@ -61,12 +59,6 @@ html.proto .pgot button{font:inherit;font-weight:700;font-size:14px;border:1px s
 html.proto .pgot .pa{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--ebg);border-right:3px solid var(--eh)}
 html.proto .pgot.open .pa{display:block}
 /* page map: sticky chips */
-html.proto .pmap{position:sticky;top:0;max-width:1120px;z-index:30;display:flex;gap:6px;overflow-x:auto;padding:8px 6px;margin:0 auto 22px;background:rgba(251,249,243,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);scrollbar-width:none}
-html.proto.mta-menu-collapsed .pmap{padding-right:150px}
-html.proto .pmap a{flex-shrink:0;font-size:13.5px;font-weight:600;color:var(--mute);text-decoration:none;padding:4px 12px;border-radius:99px;border:1px solid transparent;white-space:nowrap}
-html.proto .pmap a b{font-family:ui-monospace,monospace;font-size:11px;margin-inline-end:6px;color:var(--ind)}
-html.proto .pmap a.on{background:var(--ind);color:#fff;border-color:var(--ind)} html.proto .pmap a.on b{color:#fde68a}
-html.proto .pmap a.done{color:var(--ink-soft)}
 /* exercises in the shared purple/green language */
 html.proto .taskq{background:#fafaf9!important;border:1px solid var(--xe)!important;border-radius:12px!important;box-shadow:none!important}
 
@@ -74,7 +66,6 @@ html.proto details.sol{border:1px solid var(--ee)!important;border-radius:12px!i
 html.proto details.sol>summary{background:var(--ebg);color:var(--eh);font-weight:700;border-radius:12px}
 /* ===== wide mode: menu collapsed ===== */
 html.proto.mta-menu-collapsed body .wrap>section:not(.hero){max-width:1120px!important}
-html.proto.mta-menu-collapsed .pmap{max-width:none}
 html.proto.mta-menu-collapsed .wrap{max-width:1500px!important}
 /* exercise pages: question pinned on the right, work on the left */
 html.proto.mta-menu-collapsed body.exw .wrap>section:not(.hero){max-width:1420px!important}
@@ -86,17 +77,13 @@ html.proto.mta-menu-collapsed body.exw .wrap>section:not(.hero){max-width:1420px
  html.proto.mta-menu-collapsed .sxgrid>.srcside{position:sticky;top:64px;align-self:start}
 }
 html.proto .pgiv.stk{grid-template-columns:1fr}
-html.proto .pmap{-webkit-mask-image:linear-gradient(to left,#000 85%,transparent);mask-image:linear-gradient(to left,#000 85%,transparent)}
 html{scroll-behavior:auto}
 @media (max-width:700px){
  html.proto main section:not(.hero){padding:18px 14px;border-radius:14px}
  html.proto .pgiv,html.proto .prow{grid-template-columns:1fr!important;padding:8px 12px}
  html.proto .prow p.mathline{text-align:center}
- html.proto .pmap{padding-right:170px!important}
  html.proto main h2{font-size:24px}
  }
-html.proto .pmap a{direction:rtl;unicode-bidi:isolate;display:inline-flex;align-items:baseline;gap:6px}
-html.proto .pmap a b{margin:0}
 /* split mode */
 .splgo{font:700 13px Assistant,sans-serif;border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;border-radius:99px;padding:3px 12px;cursor:pointer;margin-inline-start:12px;vertical-align:middle}
 .splgo.big{display:block;margin:14px 0 0;font-size:15px;padding:9px 18px}
@@ -200,11 +187,6 @@ html.proto .pgivs .pgh{color:var(--ent);background:var(--ent-bg)}
 .spltabs button.on{background:var(--ent,#2457C5)!important;border-color:var(--ent,#2457C5)!important}
 .splintro .splnote{font-size:14px;color:#57534e;margin-top:6px}
 /* chapter bar: at the top of the window from the start */
-html.proto .pmap{position:fixed!important;top:0;left:0;right:0;max-width:none!important;margin:0!important;z-index:55;height:50px;align-items:center;padding:0 160px 0 16px!important;border-bottom:1px solid #e7e5e0;background:rgba(251,249,243,.96)}
-html.proto.has-pmap body{padding-top:58px!important}
-html.proto .pmap a.pmh{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:16px;color:#1c1917;padding:4px 4px 4px 14px;border-left:1px solid #e7e5e0;border-radius:0;margin-left:6px;gap:8px}
-html.proto .pmap a.pmh b{font-family:Assistant,sans-serif;font-size:12.5px;color:var(--ent,#2457C5);background:var(--ent-bg,#E6EEFC);padding:2px 9px;border-radius:99px}
-html.proto .pmap{-webkit-mask-image:none;mask-image:none}
 html.proto .mta-expand,html.proto .mta-srch-fab{z-index:60!important}
 /* board: marks never change a cell's width */
 .xtw td,.xtw th,.srcside td,.wbt td,.wbt td span{font-weight:400!important}
@@ -212,7 +194,6 @@ html.proto .mta-expand,html.proto .mta-srch-fab{z-index:60!important}
 .xboard{display:flex;flex-direction:column;align-items:center;gap:2px}
 .xbarr{color:#a8a29e;font-size:18px;line-height:1}
 .xtw td.xcfade,.xtw th.xcfade{opacity:.3}
-html.proto .pmap a:focus-visible{outline:2px solid var(--ent,#2457C5);outline-offset:1px}
 html.proto main section[id]{scroll-margin-top:66px}
 /* data dock on study pages */
 .dock{display:none}
@@ -254,15 +235,6 @@ html.has-dock .docked-on{box-shadow:0 0 0 2px var(--ent,#2457C5)!important;borde
 .dock .rtcount,.spld .rtcount{display:none!important}
 .dock .xsrcbox,.dock .srcside,.dock .xsrc{margin:0!important;padding:0!important}
 /* chapter bar v2: fixed chapter name, scrolling sections, search on the left */
-html.proto .pmap{display:flex!important;gap:0!important;overflow:visible!important;padding:0 130px 0 10px!important}
-html.proto .pmap .pmh{flex-shrink:0}
-html.proto .pmsc{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center;height:100%;padding:0 6px;
- -webkit-mask-image:linear-gradient(to left,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}
-html.proto .pmsc::-webkit-scrollbar{display:none}
-html.proto .pmsrch{flex-shrink:0;width:36px;height:36px;border-radius:10px;border:1px solid #e7e5e0;background:#fff;color:#44403c;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:8px}
-html.proto .pmsrch:hover{border-color:var(--ent,#2457C5);color:var(--ent,#2457C5)}
-html.proto.has-pmap .mta-srch-fab{display:none!important}
-@media (max-width:700px){html.proto .pmap{padding-right:110px!important}html.proto .pmap .pmh bdi{display:none}}
 
 /* readability: comfortable line length and calmer spacing */
 html.proto main section p,html.proto main section li,html.proto main section .intro{max-width:72ch}
@@ -378,7 +350,6 @@ main .wrap>section,.spl .splc,.dock .docks,.box,.pbb{container-type:inline-size}
  html.has-dock body .wrap>section.dsec{max-width:min(900px,var(--dsw,900px))!important;margin-left:auto!important;margin-right:0!important}
  html.has-dock .dock{top:8px;bottom:8px;width:clamp(280px,32vw,480px);transition:opacity .2s}
  html.has-dock .dock.off{opacity:0;pointer-events:none}
- html.dock-vis.dock-top .pmap{left:var(--dockr,0)!important}
 }
 .docks{overflow:hidden!important}
 .dock .tcol .rtname,.dock .tcol .xtw>.rtname{background:var(--tc);border-radius:6px;padding:0 8px;display:inline-block}
@@ -502,7 +473,6 @@ html.has-srcdock .srcBtn,html.has-srcdock .srcDataBtn,html.has-srcdock .srcclose
  html.has-srcdock body .wrap>section:not(.hero){max-width:900px!important;margin-inline:auto!important}
  html.has-srcdock .srcpanel{left:12px!important;right:auto!important;top:8px!important;bottom:8px!important;width:clamp(280px,32vw,480px)!important;max-height:none!important;transform:none!important;border-radius:14px!important;z-index:40;transition:opacity .2s}
  html.has-srcdock .srcpanel.off{opacity:0;pointer-events:none}
- html.srcdock-vis .pmap{left:calc(clamp(280px,32vw,480px) + 22px)!important}
  html.srcdock-vis .ftools{left:auto;right:12px}
 }
 html.has-srcdock .srchead{cursor:default;background:var(--ent-bg,#E6EEFC)}
@@ -540,9 +510,7 @@ html.has-dock .sumgrid.sg2{grid-template-columns:minmax(0,1fr)}
  html.automenu.automenu.automenu.automenu:is(.has-dock,.has-srcdock) body .wrap>section:not(.hero):not(.zz):not(.zz){width:min(900px,calc(100vw - clamp(280px,32vw,480px) - 80px),calc(100vw - var(--mta-side-w,300px) - 110px))!important;max-width:none!important;margin-inline:auto!important;box-sizing:border-box}
 }
 /* one menu at a time: the side menu at the top of the page, the chapter bar once it has folded away */
-html.automenu .pmap{transition:opacity .3s ease,transform .3s ease}
 @media (min-width:901px){
- html.automenu:not(.mta-menu-collapsed) .pmap{opacity:0;transform:translateY(-100%);pointer-events:none}
 }
 /* where did the menu go? the button that brings it back glows for a moment */
 @keyframes mtaPulse{0%{box-shadow:0 0 0 0 rgba(36,87,197,.55),0 2px 10px rgba(0,0,0,.2);transform:scale(1)}
@@ -626,3 +594,20 @@ table.rt tr.fake td{background:#fdecec;color:#b42318}
 .hchain>span:not(.hbi){border:2px solid var(--line,#e7e5e0);border-radius:8px;padding:6px 12px;background:var(--surface,#fff)}
 .bmfig{display:flex;flex-direction:column;gap:12px;align-items:center}
 .bmfig td{text-align:center}
+
+/* split screen: the "show solution" button is next to the question */
+.splsolbar{flex-wrap:wrap}
+.splsolbar.side{margin:14px 0 18px}
+.splshow{display:inline-flex;align-items:center;gap:8px}
+.splshow::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.spl.solon .splshow::after{transform:translateY(2px) rotate(-135deg)}
+.splsolbar.side .splshow::after{transform:rotate(135deg)}
+.spl.solon .splsolbar.side .splshow::after{transform:rotate(-45deg)}
+.splempty{color:#a8a29e;text-align:center;margin:60px 0;font-size:15px}
+.spl.solon .splempty{display:none}
+.splw details.sol:not([open])>summary,.splw details.sol>summary.splgen{display:none!important}
+@media(max-width:900px){.splhint{display:none}
+ .splsolbar.side{position:sticky;bottom:-4px;z-index:3;margin:10px 0;padding:6px 0;background:linear-gradient(to top,#fffefa 75%,transparent)}
+ .splsolbar.side .splshow::after{transform:translateY(-2px) rotate(45deg)}
+ .spl.solon .splsolbar.side .splshow::after{transform:translateY(2px) rotate(-135deg)}
+ .spl .spld .splc{padding-bottom:12px}}
