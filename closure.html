@@ -63,7 +63,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>פירוק</strong> (decomposition)</td><td><code class="xp">α→βγ</code></td><td><code class="xp">α→β, α→γ</code></td><td><code class="xp">A→BCE</code> ⇐ <code class="xp">A→B</code></td></tr>
 <tr><td><strong>טרנזיטיביות מדומה</strong> (pseudotransitivity)</td><td><code class="xp">α→β, γβ→δ</code></td><td><code class="xp">αγ→δ</code></td><td>בדוגמה המלווה: <code class="xp">A→C, CG→I</code> ← <code class="xp">AG→I</code></td></tr>
 </table></div></div></div>
-
 <h3 id="arm-proofs">הוכחת הכללים הנגזרים — ״עם מילים״</h3>
 <p>הוכחה טובה כוללת הסבר במילים: בכל שורה כותבים מאיזה כלל היא נובעת ובאילו תלויות משתמשים.</p>
 <div class="kbox formula"><div class="kbox-h"><span>כלל הפירוק</span></div><div class="kbox-b"><p>נתון:</p><p class="mathline"><code class="xp">α → βγ</code></p>
@@ -95,7 +94,6 @@ repeat
     if β ⊆ result
       result = result ∪ γ
 until no change</pre></td><td><p><strong>האם <code class="xp">α→β ∈ F⁺</code>?</strong> בודקים אם <code class="xp">β ⊆ α⁺</code>. זו הדרך הקצרה ביותר לענות על ״האם התלות נובעת״.</p><p><strong>האם α מפתח־על?</strong> בודקים אם <code class="xp">α⁺ = R</code>.</p></td></tr></table></div></div></div>
-
 <div class="ex gstep" data-gen="f-closA"><div class="q"><b>דוגמה</b>על <code class="xp">R=(A,B,C,D,E)</code> עם <code class="xp">F={A→BCE, CD→E, B→D, E→A, C→B}</code>, חשב את <code class="xp">A⁺</code>.</div></div>
 <h3 id="clo-lecture">הדוגמה המלווה, בסדר הגרוע ביותר</h3>
 <p>מחשבים את <bdi dir="ltr">A⁺</bdi> על הדוגמה המלווה. התלויות מסודרות בכוונה בסדר הגרוע ביותר, כדי שיהיו כמה מעברים. כאן רואים כל מעבר וכל תלות שנבדקה:</p>
@@ -149,12 +147,8 @@ for each attribute A in result
 <tr><td><code class="xp">A→C</code>, <code class="xp">AC→D</code> (מ־F1)</td><td>F2</td><td><code class="xp">A⁺ = ACD</code>, <code class="xp">AC⁺ = ACD</code></td><td>✓</td></tr>
 <tr><td><code class="xp">E→AD</code>, <code class="xp">E→H</code> (מ־F1)</td><td>F2</td><td><code class="xp">E⁺ = ACDEH</code></td><td>✓</td></tr>
 </table></div><p>כל תלות בכל צד נובעת מהצד השני — הקבוצות שקולות. F2 פשוטה יותר: זה בדיוק מה שהכיסוי הקנוני עושה.</p></div></div>
-
-
-
-
 <div class="kbox example"><div class="kbox-h"><span>טיפ: עוצרים את הסגור מוקדם</span></div><div class="kbox-b"><p>כשבודקים אם <bdi dir="ltr">α → β</bdi> נובעת, עוצרים את חישוב <bdi dir="ltr">α⁺</bdi> ברגע ש־β כולה בפנים. למשל בבדיקת <bdi dir="ltr">A → CD</bdi> לפי F1, אחרי <bdi dir="ltr">A → C</bdi> ו־<bdi dir="ltr">AC → D</bdi> כבר יש <bdi dir="ltr">ACD</bdi> — אין צורך להמשיך.</p><p>שקילות היא יחס שקילות: רפלקסיבית, סימטרית וטרנזיטיבית.</p></div></div>
-<div class="kbox summary" id="part-sum"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul><li><strong>כללי ארמסטרונג</strong> הם רפלקסיביות, השלמה וטרנזיטיביות. מהם נובעים כל שאר הכללים.</li><li><strong>הסגור α⁺</strong> הוא קבוצת כל התכונות ש־α קובעת. מתחילים מ־α ומוסיפים אגפי ימין עד שאין שינוי.</li><li><strong>התלות α → β נובעת מ־<bdi dir="ltr">F</bdi></strong> אם ורק אם β מוכלת ב־α⁺.</li><li><strong>α היא מפתח־על</strong> אם הסגור שלה הוא כל התבנית, <strong>ומפתח קביל</strong> אם גם אי אפשר להוריד ממנה אף תכונה.</li><li><strong>שתי קבוצות תלויות שקולות</strong> אם כל תלות באחת נובעת מהשנייה, ולהפך.</li></ul></div></div></section>
+</section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כללי ארמסטרונג נאותים ושלמים: כל מה שמסיקים בהם נכון, וכל מה שנכון אפשר להסיק בהם.</li>
 <li>α⁺ מחשבים בלולאה: מוסיפים את אגף הימין של כל תלות שאגף השמאל שלה כבר בפנים.</li>

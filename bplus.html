@@ -68,7 +68,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><strong>פיצול צומת פנימי</strong></td><td>n+1 מצביעים: <code class="xp">⌈(n+1)/2⌉</code> הראשונים נשארים. הערך שביניהם <strong>עולה</strong> להורה (ולא נשאר בצומת). אם אין הורה — שורש חדש, והעץ גדל ברמה.</td></tr>
 <tr><td><strong>מחיקה</strong></td><td>אם נשארו מעט מדי ערכים: מנסים לאחד עם שכן (coalesce) — אם יחד הם נכנסים בצומת אחד. אחרת — חלוקה מחדש (redistribution): לוקחים ערך מהשכן ומעדכנים את ערך ההפרדה בהורה. איחוד מוחק ערך מההורה, ויכול להתגלגל למעלה. שורש עם בן אחד — נמחק, והעץ מתנמך.</td></tr>
 </table></div><p class="sxnote">בשכן: הבדיקה כאן מתחילה בשכן השמאלי (אם יש), כמו באלגוריתם של Silberschatz. בחירה בשכן הימני היא גם חוקית, ועשויה לתת עץ אחר.</p></div></div>
-
 <div class="kbox theory"><div class="kbox-h"><span>תפקיד הצמתים הפנימיים והעלים</span></div><div class="kbox-b"><p>צמתים פנימיים (כולל השורש) רק מנתבים: הם אומרים לאיזה תת־עץ ללכת. העלים ממלאים את התפקיד של האינדקס הצפוף — מהם יוצאים המצביעים לקובץ. בניגוד לעצים במבני נתונים, הנתונים עצמם לא יושבים בעלים — הם בקובץ בדיסק, והעלה מחזיק רק מצביע.</p></div></div>
 <h3 id="bplookup">חיפוש בעץ: בלוק אחד בכל רמה</h3>
 <div class="ex gstep" data-gen="i-lookup"><div class="q"><b>דוגמה</b>חיפוש Merkazi בעץ B+ עם n=3 על שמות הסניפים.</div></div>
@@ -90,10 +89,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>השכן מעל המינימום</td><td><b>חלוקה מחדש</b> (redistribution): השכן נותן מצביע אחד</td><td>רק ערך ההפרדה מתעדכן. סיימנו</td></tr>
 </table></div></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>למה תמיד לפחות אחת מהן אפשרית</span></div><div class="kbox-b"><p>למה תמיד לפחות אחת מהן אפשרית? בעלה המינימום הוא <code class="xp">m = ⌈(n − 1)/2⌉</code> ערכים, ונשארו בו <code class="xp">m − 1</code>. אם השכן במינימום, יחד יש:</p><p class="mathline"><code class="xp">(m − 1) + m = 2m − 1 ≤ n − 1</code></p><p>וזה נכנס בעלה אחד. אם השכן מעל המינימום, אחרי שהוא נותן ערך אחד הוא עדיין חוקי. החישוב בצומת פנימי זהה, עם <code class="xp">m = ⌈n/2⌉</code> מצביעים:</p><p class="mathline"><code class="xp">(m − 1) + m = 2m − 1 ≤ n</code></p><p>התהליך נעצר כשמגיעים לצומת חוקי, או כשהשורש נשאר עם בן אחד — ואז הוא נמחק והעץ מתנמך ברמה.</p></div></div>
-
-
-
-
 <div class="kbox example"><div class="kbox-h"><span>למה לפצל אם יש מקום אצל השכן?</span></div><div class="kbox-b"><p>בהכנסת D לעלה <bdi dir="ltr">[A E]</bdi> היה אפשר להעביר את E לעלה הימני, שבו היה רק M, ולא לפצל. האלגוריתם הפשוט לא עושה את זה.</p><p>יש אלגוריתמים שכן מעבירים לשכנים. הם נותנים עץ צפוף יותר, ולפעמים חוסכים רמה. המחיר: עדכונים מורכבים יותר, כי צריך לתקן גם ערכי הפרדה בצמתים שמעל. כאן עובדים לפי האלגוריתם הפשוט: אין מקום — מפצלים.</p></div></div>
 </section>
 <section id="bprange">
@@ -101,7 +96,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="ex gstep" data-gen="i-brange"><div class="q"><b>דוגמה</b>כל הסניפים בין Darom ל־Merkazi, בעץ עם n=3.</div></div>
 <div class="kbox theory"><div class="kbox-h"><span>לאן מצביעים המצביעים שבעלים</span></div><div class="kbox-b"><p>לאן מצביעים המצביעים שבעלים:</p><ul><li><b>אינדקס ראשי:</b> לבלוק הראשון בקובץ שבו מופיע הערך. הקובץ ממוין, ולכן קריאת הטווח היא קריאה רציפה — המקרה הטוב ביותר.</li>
 <li><b>אינדקס משני:</b> לדלי של מצביעים, אחד לכל רשומה עם הערך. הבלוקים בקובץ מפוזרים, אבל עדיין קוראים רק את מה שצריך.</li></ul></div></div>
-
 <h3>סדר ההכנסה משנה את העץ</h3>
 <p>שמות הסניפים, n=3. הכנסה בסדר עולה נותנת עץ בגובה 2. אפשר לקבל גם עץ חוקי בגובה 3 עם אותם ערכים. אותם ערכים יכולים לתת עצים שונים, לפי סדר ההכנסה.</p>
 <div class="ex gstep" data-gen="i-bslide"><div class="q"><b>דוגמה</b>הכנסה של Aviv, Darom, Eilat, Merkazi, Pinkas, Tsafon לעץ ריק עם n=3.</div></div>
@@ -122,9 +116,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>10</td><td><bdi dir="ltr">6</bdi> רמות</td><td><bdi dir="ltr">⌈8.6⌉ = 9</bdi> רמות</td></tr>
 <tr><td>205</td><td><bdi dir="ltr">⌈2.6⌉ = 3</bdi> רמות</td><td><bdi dir="ltr">⌈2.98⌉ = 3</bdi> רמות</td></tr>
 </table></div></div></div>
-
-
-
 <div class="kbox theory"><div class="kbox-h"><span>למה לא לבחור <bdi dir="ltr">n</bdi> ענק</span></div><div class="kbox-b"><p>אז למה לא לבחור n ענק? עוברים על האפשרויות:</p><div class="tbl"><table>
 <tr><th>הצעה</th><th>מה הבעיה</th></tr>
 <tr><td>n קטן מאוד</td><td>הרבה רמות, וכל רמה היא קריאה מהדיסק</td></tr>
@@ -132,11 +123,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>n שתלוי ב־N, למשל <bdi dir="ltr">log N</bdi> או <bdi dir="ltr">√N</bdi></td><td>הקובץ גדל, N גדל, ואז n משתנה — וצריך לבנות את <b>כל העץ מחדש</b>. מאבדים את היתרון של העץ: עדכון שנוגע רק במסלול אחד</td></tr>
 <tr><td><b>n קבוע, הגדול ביותר שנכנס בבלוק אחד</b></td><td><b>הבחירה הנכונה.</b> כל צומת עולה קריאה אחת, ומספר הרמות הכי קטן שאפשר במחיר הזה</td></tr>
 </table></div></div></div>
-
 <h3 id="nsize">כמה מצביעים בצומת? חישוב n</h3>
 <div class="kbox formula"><div class="kbox-h"><span>נוסחה: כמה מצביעים נכנסים בצומת</span></div><div class="kbox-b"><p>המטרה: שכל צומת ייכנס בדף אחד. צומת מכיל n מצביעים ו־n−1 מפתחות:</p><p class="mathline"><code class="xp">n · (pointer size) + (n − 1) · (key size) ≤ block size</code></p><p>לדוגמה: מפתח 16 בתים, מצביע 4, דף 4096 — <code class="xp">4n + 16(n−1) ≤ 4096</code>, כלומר <code class="xp">n ≤ 205.6</code>, ו־<code class="xp">n = 205</code>.</p></div></div>
-
-
 <div class="calc" id="nCalc7"><div class="calcin"><label>מפתח (בתים) <input class="narrow" dir="ltr" name="k" type="number" value="16"/></label><label>מצביע <input class="narrow" dir="ltr" name="p" type="number" value="4"/></label><label>בלוק <input class="narrow" dir="ltr" name="b" type="number" value="4096"/></label></div><div class="calcout"></div></div>
 <h4>כמה ערכים אפשר לאנדקס עם n=205?</h4>
 <div class="kbox example"><div class="kbox-h"><span>כמה ערכים בכל רמה</span></div><div class="kbox-b"><p>בכל רמה פנימית מתפצלים ל־205, ובכל עלה יש עד 204 ערכים:</p><div class="tbl"><table>
@@ -146,10 +134,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>3</td><td><bdi dir="ltr">205² · 204 = 8,573,100</bdi></td></tr>
 <tr><td>4</td><td><bdi dir="ltr">205³ · 204 = 1,757,485,500</bdi></td></tr>
 </table></div><p>לכן גם לקבצים ענקיים נדיר לראות עץ B+ עם יותר מ־4–5 רמות. ככל ששדה החיפוש קצר יותר, n גדול יותר והאינדקס יעיל יותר.</p></div></div>
-
-
 <div class="kbox example"><div class="kbox-h"><span>בלוקים מול זמן</span></div><div class="kbox-b"><p>הבחירה הזו ממזערת את מספר הבלוקים, וזה לא בדיוק אותו דבר כמו זמן. קריאה של שניים או שלושה בלוקים <b>רצופים</b> אורכת כמעט כמו קריאה של אחד, ולכן אם מודדים זמן אמיתי ייתכן שעדיף צומת שתופס כמה בלוקים רצופים.</p></div></div>
-<div class="kbox summary" id="part-sum"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul><li><strong>עץ <bdi dir="ltr">B+</bdi></strong> מאוזן: כל העלים באותה רמה, ולכן כל חיפוש עולה אותו מספר קריאות.</li><li><strong>צומת</strong> מכיל עד <bdi dir="ltr">n</bdi> מצביעים ו־<bdi dir="ltr">n − 1</bdi> ערכים, וחייב להיות מלא לפחות עד בערך חצי.</li><li><strong>בהכנסה לצומת מלא</strong> מפצלים אותו. פיצול של השורש מוסיף רמה לעץ.</li><li><strong>במחיקה</strong> צומת ריק מדי מתאחד עם שכן, או לוקח ממנו ערך.</li><li><strong>העלים מקושרים זה לזה</strong>, ולכן חיפוש טווח ממשיך מעלה לעלה.</li><li><strong>בוחרים את <bdi dir="ltr">n</bdi></strong> הכי גדול שאפשר, כל עוד צומת אחד נכנס בבלוק אחד.</li></ul></div></div></section>
+</section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><p><strong>המבנה:</strong> כל העלים באותה רמה ומקושרים זה לזה, ולכן אפשר לחפש גם ערך בודד וגם טווח.</p><p><strong>עלות חיפוש:</strong> קריאה אחת לכל רמה בעץ, ועוד קריאה אחת לקובץ.</p><p><strong>הכנסה:</strong> אם העלה מלא, הוא מתפצל. בפיצול עלה הערך הראשון של העלה החדש מועתק להורה. בפיצול צומת פנימי הערך האמצעי עולה להורה.</p><p><strong>מחיקה:</strong> אם נשארו בצומת מעט מדי ערכים, מאחדים אותו עם שכן או לוקחים ערך מהשכן.</p><p><strong>בחירת <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span>:</strong> הגדול ביותר שנכנס בבלוק אחד, כי כך יש פחות רמות.</p></div></div>
 <div class="pager"><a class="prev" href="indexing.html"><span>הקודם</span>6.1 · אחסון ואינדקסים מסודרים</a><a class="next" href="hashing.html"><span>הבא</span>6.3 · <bdi dir="ltr">hashing</bdi> ומפת סיביות</a></div>
 </div>

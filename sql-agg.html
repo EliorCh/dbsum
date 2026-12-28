@@ -104,7 +104,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
   primary key (account_number, customer_name),
   foreign key (branch_name)   references branch,
   foreign key (customer_name) references customer )</pre></div></div>
-
 <div class="kbox theory"><div class="kbox-h"><span>סוגי האילוצים</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>אילוץ</th><th>מה הוא מבטיח</th><th>מתי נבדק</th></tr>
 <tr><td><code class="xp">primary key</code></td><td>הערכים ייחודיים ואינם <bdi dir="ltr">null</bdi>. אחד לכל טבלה</td><td><bdi dir="ltr">insert</bdi>, ו־<bdi dir="ltr">update</bdi> של עמודות המפתח (לא <bdi dir="ltr">delete</bdi>)</td></tr>
@@ -123,7 +122,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>מפתח קביל</td><td>מפתח־על מינימלי. יכולים להיות כמה, ובגדלים שונים</td><td>סטודנט: תעודת זהות, וגם שם המשתמש במכללה. חייל: מספר אישי, וגם תעודת זהות</td></tr>
 <tr><td>מפתח ראשי</td><td>המפתח הקביל שנבחר. האחרים מוגדרים ב־<bdi dir="ltr">SQL</bdi> כ־<code class="xp">unique</code></td><td></td></tr>
 </table></div></div></div>
-
 <div class="kbox warn"><div class="kbox-h"><span>מספר טלפון אינו מפתח</span></div><div class="kbox-b"><p>הוא נראה ייחודי, אבל חברות הטלפון ממחזרות מספרים, ומספר יכול לעבור בין אנשים. השאלה היא תמיד ״האם זה ייחודי בכל מצב חוקי?״ — לא ״האם זה ייחודי בנתונים שיש לי״.</p></div></div>
 <h3 id="ddl-dangling">למה צריך מפתח זר: קשרים ״מדולדלים״</h3>
 <p>במודל <bdi dir="ltr">ER</bdi> קשר מחבר שתי ישויות קיימות — אין קשר שמצביע על ״כלום״. במודל היחסים הקישור הוא רק דרך <strong>ערכים</strong>: ב־<bdi dir="ltr">deposit</bdi> כתוב שם סניף. אם מישהו הקליד <code class="xp">Avir</code> במקום <code class="xp">Aviv</code>, אין שום הפרה של טיפוס או של מפתח — ובכל זאת החשבון מקושר לסניף שלא קיים. קישור כזה נקרא <strong>קשר מדולדל</strong> (<bdi dir="ltr">dangling</bdi>), ומפתח זר הוא מה שמונע אותו.</p>
@@ -135,7 +133,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>3</td><td>delete</td><td>האב (<bdi dir="ltr">branch</bdi>)</td><td>שאין ב־<bdi dir="ltr">deposit</bdi> שורות שמפנות לסניף שנמחק</td></tr>
 <tr><td>4</td><td><bdi dir="ltr">update</bdi> של <bdi dir="ltr">branch_name</bdi></td><td>האב (<bdi dir="ltr">branch</bdi>)</td><td>שאין שורות שיישארו מפנות לשם הישן</td></tr>
 </table></div></div></div>
-
 <div class="kbox example"><div class="kbox-h"><span>האם שאילתה בודקת מפתח זר?</span></div><div class="kbox-b"><p>האם <code class="xp">select</code> בודק את המפתח הזר? <strong>לא</strong> — קריאה לא משנה נתונים, ולכן לא יכולה ליצור הפרה. וההשוואה: אילוץ של מפתח ראשי נבדק רק ב־<bdi dir="ltr">insert</bdi> וב־<bdi dir="ltr">update</bdi> של המפתח; מחיקה לעולם לא יוצרת כפילות.</p></div></div>
 <p>ארבעת המקרים על נתוני דוגמה — כל אחד נדחה:</p>
 <div class="sqlex" data-ex="fk1"></div>
@@ -153,8 +150,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><code class="xp">set null</code></td><td>המפתח הזר בשורות הבן הופך ל־<bdi dir="ltr">null</bdi></td></tr>
 <tr><td><code class="xp">set default</code></td><td>המפתח הזר מקבל את ערך ברירת המחדל של העמודה</td></tr>
 </table></div></div></div>
-
-
 <div class="kbox warn"><div class="kbox-h"><span>רק לפעולות על טבלת האב</span></div><div class="kbox-b"><p>ההתנהגות החלופית חלה רק על מקרים 3 ו־4 — <bdi dir="ltr">delete</bdi> או <bdi dir="ltr">update</bdi> ב־<bdi dir="ltr">branch</bdi>. הוספה או עדכון בטבלת הבן לערך שלא קיים (מקרים 1 ו־2) נדחים <strong>תמיד</strong>.</p></div></div>
 <div class="kbox example"><div class="kbox-h"><span>מתי כל אפשרות הגיונית</span></div><div class="kbox-b"><p>מתי זה הגיוני?</p><div class="tbl"><table>
 <tr><th>הגדרה</th><th>מה יקרה</th><th>הגיוני?</th></tr>
@@ -162,7 +157,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><code class="xp">on delete cascade</code> משורת חשבונית לחשבונית</td><td>מחיקת חשבונית מוחקת את השורות שלה</td><td>כן — לשורה אין משמעות בלי החשבונית</td></tr>
 <tr><td><code class="xp">on update cascade</code> מ־<bdi dir="ltr">deposit</bdi> ל־<bdi dir="ltr">branch</bdi></td><td>שינוי שם סניף (<bdi dir="ltr">Aviv</bdi> ← <bdi dir="ltr">Ramat Aviv</bdi>) מעדכן את כל החשבונות</td><td>כן</td></tr>
 </table></div></div></div>
-
 <div class="sqlex" data-ex="fk6"></div>
 <div class="sqlex" data-ex="fk7"></div>
 <h3 id="ddl-null"><bdi dir="ltr">null</bdi> במפתחות, והפניה למפתח קביל</h3>
@@ -186,9 +180,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><code class="xp">float</code> / <code class="xp">real</code> / <code class="xp">double precision</code></td><td>ממשי (מקורב)</td></tr>
 <tr><td><code class="xp">date</code> / <code class="xp">time</code> / <code class="xp">datetime</code></td><td>תאריך / שעה / שניהם</td></tr>
 </table></div><p>שמות הטיפוסים משתנים בין מערכות (<bdi dir="ltr">number</bdi> או <bdi dir="ltr">numeric, int</bdi> או <bdi dir="ltr">integer, varchar</bdi> ועוד), ולכן הגדרת טבלאות שעוברת ממערכת למערכת לא תמיד רצה כמו שהיא.</p></div></div>
-
-
-<div class="kbox summary" id="part-sum"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul><li><strong><bdi dir="ltr">group by</bdi></strong> מחלק את השורות לקבוצות, ופונקציות הקבוצה מחזירות ערך אחד לכל קבוצה.</li><li><strong><bdi dir="ltr">where</bdi></strong> מסנן שורות לפני ההקבצה, <strong>ו־<bdi dir="ltr">having</bdi></strong> מסנן קבוצות אחריה.</li><li><strong><bdi dir="ltr">null</bdi></strong> הוא ערך לא ידוע. כל פונקציות הקבוצה מתעלמות ממנו, חוץ מ־<code class="xp">count(*)</code>.</li><li><strong>תצפית</strong> היא שם לשאילתה. אפשר לעדכן דרכה רק כשברור איזו שורה בטבלת הבסיס משתנה.</li><li><strong>מפתח זר</strong> נבדק בארבעה מקרים: הוספה ועדכון בטבלת הבן, מחיקה ועדכון בטבלת האב.</li><li><strong><bdi dir="ltr">on delete cascade</bdi></strong> מוחק גם את השורות המצביעות, במקום לדחות את המחיקה.</li></ul></div></div></section>
+</section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>פונקציות ההקבצה מדלגות על <bdi dir="ltr">null</bdi>. רק <bdi dir="ltr">count</bdi>(*) סופר כל שורה.</li>
 <li><bdi dir="ltr">where</bdi> מסנן שורות לפני ההקבצה, <bdi dir="ltr">having</bdi> מסנן קבוצות אחריה.</li>

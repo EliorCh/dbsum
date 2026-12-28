@@ -72,14 +72,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><code class="xp">Borrow=(branch-name, loan-number, customer-name, amount)</code></td><td><code class="xp">loan-number → amount, branch-name</code></td><td>להלוואה סכום אחד וסניף אחד — אבל כמה לווים</td></tr>
 <tr><td><code class="xp">Deposit=(branch-name, account-number, customer-name, balance)</code></td><td><code class="xp">account-number → balance, branch-name</code></td><td>לחשבון יתרה אחת וסניף אחד</td></tr>
 </table></div><p>ב־Borrow אין תלות <code class="xp">loan-number → customer-name</code>, כי להלוואה אחת יכולים להיות כמה לווים. לכן <code class="xp">loan-number</code> לבד אינו מפתח של Borrow.</p></div></div>
-
 </section>
 <section id="fd-lecture">
 <h2>הדוגמה המלווה</h2>
 <div class="kbox example"><div class="kbox-h"><span>התבנית והתלויות</span></div><div class="kbox-b"><p class="intro">עם הדוגמה הזו עובדים עד סוף הפרק, ולכן כדאי להכיר אותה היטב. התבנית:</p><p class="mathline"><code class="xp">R = (A, B, C, G, H, I)</code></p><p>וקבוצת התלויות:</p><p class="mathline"><code class="xp">F = { A → B,   A → C,   CG → H,   CG → I,   B → H }</code></p></div></div>
-
-
-
 <h3 id="fd-proof-ah">הוכחה מההגדרה: <bdi dir="ltr">A → H</bdi> נובעת מ־<bdi dir="ltr">F</bdi></h3>
 <p>התלות <bdi dir="ltr">A → H</bdi> לא כתובה ב־<bdi dir="ltr">F</bdi>. כדי להראות שהיא מתקיימת בכל יחס חוקי, לוקחים שתי שורות כלשהן <bdi dir="ltr">t1, t2</bdi> ביחס <bdi dir="ltr">r</bdi> שמקיים את <bdi dir="ltr">F</bdi>, ומניחים שהן מסכימות על <bdi dir="ltr">A</bdi>:</p>
 <p class="mathline"><code class="xp">t1[A] = t2[A]</code></p>
@@ -94,9 +90,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox theory"><div class="kbox-h"><span>הסגור של <bdi dir="ltr">F</bdi></span></div><div class="kbox-b"><p><bdi dir="ltr">F</bdi>⁺ היא קבוצת <strong>כל</strong> התלויות שנובעות מ־<bdi dir="ltr">F</bdi> — כל תלות שמתקיימת בכל יחס שמקיים את <bdi dir="ltr">F</bdi>. למשל <bdi dir="ltr">A → H</bdi> שייכת ל־<bdi dir="ltr">F</bdi>⁺ אף שאינה ב־<bdi dir="ltr">F</bdi>:</p>
 <p class="mathline"><code class="xp">A → H ∈ F⁺</code></p></div></div>
 <div class="kbox example"><div class="kbox-h"><span>הסגורים בדוגמה הזו</span></div><div class="kbox-b"><p>הסגורים של קבוצות תכונות בדוגמה הזו מחושבים צעד אחרי צעד בפרק <a href="closure.html#closure">סגור α⁺</a>, והמפתח הקביל בפרק <a href="closure.html#keys">מפתח קביל</a>. התוצאות שם:</p><p class="mathline"><code class="xp">A⁺ = ABCH</code></p><p class="mathline"><code class="xp">AG⁺ = ABCGHI = R</code></p><p>לכן <bdi dir="ltr">AG</bdi> הוא מפתח־על, ומאלגוריתם המפתח הקביל יוצא שהוא גם המפתח הקביל היחיד.</p></div></div>
-
-
-
 <div class="kbox example"><div class="kbox-h"><span>״למה תלות היא אילוץ״ — דוגמה מהחיים</span></div><div class="kbox-b"><p>טבלת תשלומים של מדור שכר לימוד:</p>
 <p class="mathline"><code class="xp">Payments = (student-id, first-name, last-name, user, date, amount)</code></p>
 <p>לסטודנט יש הרבה תשלומים, ולכן <bdi dir="ltr">student-id</bdi> חוזר בהרבה שורות. אבל בכל השורות האלה השם ושם המשתמש חייבים להיות זהים:</p>
@@ -109,9 +102,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><code class="xp">AC → D</code></td><td><code class="xp">{A, C} → D</code></td><td><bdi dir="ltr">AC</bdi> היא הקבוצה {<bdi dir="ltr">A, C</bdi>} — לא מכפלה. את הסוגריים המסולסלים משמיטים</td></tr>
 <tr><td>α, β, γ — קבוצות של תכונות; <bdi dir="ltr">t1, t2</bdi> — שורות (<bdi dir="ltr">tuples</bdi>)</td><td></td><td></td></tr>
 </table></div><p>דוגמה: ביחס על התבנית (<bdi dir="ltr">A, B, C</bdi>), השורה <bdi dir="ltr">t = (2, 3, 8)</bdi> ו־<bdi dir="ltr">α = AB.</bdi> אז:</p><p class="mathline"><code class="xp">t[AB] = (2, 3)</code></p><p>הצמצום הזה הוא שורה של היחס π_<bdi dir="ltr">AB</bdi>(<bdi dir="ltr">r</bdi>) — לא של <bdi dir="ltr">r</bdi> עצמו.</p></div></div>
-
-
-
 <h3 id="fd-proofs">שתי הוכחות מההגדרה</h3>
 <div class="kbox theory"><div class="kbox-h"><span>טענה 1: אם <bdi dir="ltr">β ⊆ α</bdi>, אז <bdi dir="ltr">α → β</bdi> מתקיימת על כל יחס</span></div><div class="kbox-b">
 <p>יהיו <bdi dir="ltr">t1, t2</bdi> שמסכימות על α:</p>
@@ -135,7 +125,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li>במערכת אמיתית לא בטוח שהיו אוכפים את זה; זו דוגמה בלבד.</li>
 </ul>
 <div class="kbox example"><div class="kbox-h"><span>לקראת נרמול</span></div><div class="kbox-b"><p>על התבנית (<bdi dir="ltr">street, city, zip</bdi>) עם שתי התלויות האלה: המפתחות הקבילים הם {<bdi dir="ltr">street, city</bdi>} ו־{<bdi dir="ltr">street, zip</bdi>}. התלות <bdi dir="ltr">zip → city</bdi> מפרה <bdi dir="ltr">BCNF</bdi>, כי <bdi dir="ltr">zip</bdi> אינו מפתח־על. אבל <bdi dir="ltr">city</bdi> שייכת למפתח קביל, ולכן התבנית ב־<bdi dir="ltr">3NF</bdi>. זו הדוגמה הקלאסית לתבנית שנמצאת ב־<bdi dir="ltr">3NF</bdi> ולא ב־<bdi dir="ltr">BCNF</bdi> — היא תחזור ב<a href="norm.html">פרק הנרמול</a>.</p></div></div>
-<div class="kbox summary" id="part-sum"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul><li><strong>תלות פונקציונלית α → β</strong> אומרת: שתי שורות שמסכימות על α מסכימות גם על β.</li><li><strong>תלות היא אילוץ על התבנית</strong>, ולכן יחס אחד יכול להפריך אותה אבל לא להוכיח אותה.</li><li><strong>תלות טריוויאלית</strong> מתקיימת תמיד, כי β מוכלת ב־α.</li><li><strong>הוכחה מההגדרה</strong> מתחילה בשתי שורות שמסכימות על אגף שמאל, ומראה שהן מסכימות על אגף ימין.</li><li><strong><bdi dir="ltr">F⁺</bdi></strong> היא קבוצת כל התלויות שנובעות מ־<bdi dir="ltr">F</bdi>.</li></ul></div></div></section>
+</section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>תלות נקבעת מהעולם, לא מהטבלה. מטבלה אחת אפשר רק להפריך תלות, לא להוכיח שהיא מתקיימת.</li>
 <li>החץ אינו גרירה לוגית: α ו-β הן קבוצות תכונות.</li>
