@@ -12,7 +12,7 @@
 <script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="db" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <link href="layout.css?v=5eef29eb" rel="stylesheet"/>
-<script src="layout.js?v=431012fe"></script>
+<script src="layout.js?v=ff2ccd59"></script>
 <style id="learn-template">:root{--defc:var(--rel)}
 .box.def{border-inline-start-color:var(--rel)}
 .box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
@@ -51,19 +51,19 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <section id="armstrong">
 <h2>כללי ארמסטרונג והסגור F⁺</h2>
 <p>בהינתן קבוצה F של תלויות על R, יש תלויות נוספות שנובעות ממנה לוגית. <strong>הסגור</strong> <code class="xp">F⁺</code> הוא קבוצת כל התלויות שנובעות לוגית מ־F. מסיקים אותן בשלושה כללים:</p>
-<div class="tbl"><table>
+<div class="kbox formula"><div class="kbox-h"><span>שלושת כללי ארמסטרונג</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>כלל</th><th>אם</th><th>אז</th><th>דוגמה על <code class="xp">F={A→BCE, CD→E, B→D, E→A, C→B}</code></th></tr>
 <tr><td><strong>רפלקסיביות</strong> (reflexivity)</td><td><code class="xp">β ⊆ α</code></td><td><code class="xp">α→β</code></td><td><code class="xp">CD→C</code></td></tr>
 <tr><td><strong>השלמה</strong> (augmentation)</td><td><code class="xp">α→β</code></td><td><code class="xp">γα→γβ</code></td><td>מ־<code class="xp">B→D</code> עם γ=C: <code class="xp">BC→CD</code></td></tr>
 <tr><td><strong>טרנזיטיביות</strong> (transitivity)</td><td><code class="xp">α→β, β→γ</code></td><td><code class="xp">α→γ</code></td><td><code class="xp">C→B, B→D</code> ⇐ <code class="xp">C→D</code></td></tr>
-</table></div>
-<p>כללים נוספים — נגזרים משלושת הכללים, ולכן מותר להשתמש בהם:</p>
-<div class="tbl"><table>
+</table></div></div></div>
+<div class="kbox formula"><div class="kbox-h"><span>כללים נגזרים</span></div><div class="kbox-b"><p>כללים נוספים — נגזרים משלושת הכללים, ולכן מותר להשתמש בהם:</p><div class="tbl"><table>
 <tr><th>כלל</th><th>אם</th><th>אז</th><th>דוגמה</th></tr>
 <tr><td><strong>איחוד</strong> (union)</td><td><code class="xp">α→β, α→γ</code></td><td><code class="xp">α→βγ</code></td><td><code class="xp">C→B, C→D</code> ⇐ <code class="xp">C→BD</code></td></tr>
 <tr><td><strong>פירוק</strong> (decomposition)</td><td><code class="xp">α→βγ</code></td><td><code class="xp">α→β, α→γ</code></td><td><code class="xp">A→BCE</code> ⇐ <code class="xp">A→B</code></td></tr>
 <tr><td><strong>טרנזיטיביות מדומה</strong> (pseudotransitivity)</td><td><code class="xp">α→β, γβ→δ</code></td><td><code class="xp">αγ→δ</code></td><td>בדוגמה המלווה: <code class="xp">A→C, CG→I</code> ← <code class="xp">AG→I</code></td></tr>
-</table></div>
+</table></div></div></div>
+
 <h3 id="arm-proofs">הוכחת הכללים הנגזרים — ״עם מילים״</h3>
 <p>הוכחה טובה כוללת הסבר במילים: בכל שורה כותבים מאיזה כלל היא נובעת ובאילו תלויות משתמשים.</p>
 <div class="kbox formula"><div class="kbox-h"><span>כלל הפירוק</span></div><div class="kbox-b"><p>נתון:</p><p class="mathline"><code class="xp">α → βγ</code></p>
@@ -88,14 +88,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <section id="closure">
 <h2>סגור של קבוצת תכונות α⁺</h2>
 <p>לחשב את כל <code class="xp">F⁺</code> זה אקספוננציאלי: כבר מרפלקסיביות לבדה, כל אחת מ־<code class="xp">2^|R|</code> תתי־הקבוצות של R היא אגף שמאל של תלות טריוויאלית. לעומת זאת α⁺ חסומה בגודל R. מה שכן צריך לדעת הוא להכריע אם תלות מסוימת שייכת ל־F⁺. במקום זה מחשבים את <strong>הסגור של קבוצת תכונות</strong>: כל התכונות ש־α קובעת.</p>
-<p class="mathline"><code class="xp">α⁺ = { A ∈ R | α→A ∈ F⁺ }</code></p>
-<div class="tbl"><table><tr><th>האלגוריתם</th><th>שימוש</th></tr>
+<div class="kbox formula"><div class="kbox-h"><span>הגדרת הסגור, והאלגוריתם</span></div><div class="kbox-b"><p class="mathline"><code class="xp">α⁺ = { A ∈ R | α→A ∈ F⁺ }</code></p><div class="tbl"><table><tr><th>האלגוריתם</th><th>שימוש</th></tr>
 <tr><td><pre class="algo" dir="ltr">result = α
 repeat
   for each β→γ in F
     if β ⊆ result
       result = result ∪ γ
-until no change</pre></td><td><p><strong>האם <code class="xp">α→β ∈ F⁺</code>?</strong> בודקים אם <code class="xp">β ⊆ α⁺</code>. זו הדרך הקצרה ביותר לענות על ״האם התלות נובעת״.</p><p><strong>האם α מפתח־על?</strong> בודקים אם <code class="xp">α⁺ = R</code>.</p></td></tr></table></div>
+until no change</pre></td><td><p><strong>האם <code class="xp">α→β ∈ F⁺</code>?</strong> בודקים אם <code class="xp">β ⊆ α⁺</code>. זו הדרך הקצרה ביותר לענות על ״האם התלות נובעת״.</p><p><strong>האם α מפתח־על?</strong> בודקים אם <code class="xp">α⁺ = R</code>.</p></td></tr></table></div></div></div>
+
 <div class="ex gstep" data-gen="f-closA"><div class="q"><b>דוגמה</b>על <code class="xp">R=(A,B,C,D,E)</code> עם <code class="xp">F={A→BCE, CD→E, B→D, E→A, C→B}</code>, חשב את <code class="xp">A⁺</code>.</div></div>
 <h3 id="clo-lecture">הדוגמה המלווה, בסדר הגרוע ביותר</h3>
 <p>מחשבים את <bdi dir="ltr">A⁺</bdi> על הדוגמה המלווה. התלויות מסודרות בכוונה בסדר הגרוע ביותר, כדי שיהיו כמה מעברים. כאן רואים כל מעבר וכל תלות שנבדקה:</p>
@@ -127,10 +127,10 @@ until no change</pre></td><td><p><strong>האם <code class="xp">α→β ∈ F�
 <section id="keys">
 <h2>מפתח קביל</h2>
 <p>α היא <strong>מפתח־על</strong> אם <code class="xp">α⁺ = R</code>. α היא <strong>מפתח קביל</strong> אם היא מפתח־על מינימלי: אי אפשר להוריד ממנה אף תכונה. האלגוריתם מתחיל מכל R ומוריד תכונות כל עוד הסגור נשאר R:</p>
-<pre class="algo" dir="ltr">result = R
+<div class="kbox formula"><div class="kbox-h"><span>אלגוריתם למציאת מפתח קביל אחד</span></div><div class="kbox-b"><pre class="algo" dir="ltr">result = R
 for each attribute A in result
   if (result − A)⁺ = R
-    result = result − A</pre>
+    result = result − A</pre></div></div>
 <div class="ex gstep" data-gen="f-key"><div class="q"><b>דוגמה</b>מצא מפתח קביל של <code class="xp">R=(A,B,C,D,E)</code> עם <code class="xp">F={A→BCE, CD→E, B→D, E→A, C→B}</code>.</div></div>
 <div class="ex gstep" data-gen="f-lecKey"><div class="q"><b>דוגמה</b>מצא מפתח קביל של <code class="xp">R=(A,B,C,G,H,I)</code> עם <code class="xp">F={A→B, A→C, CG→H, CG→I, B→H}</code>, בהסרה משמאל לימין.</div></div>
 <div class="ex gstep" data-gen="f-twoKeys"><div class="q"><b>דוגמה</b>מצא מפתח קביל של <code class="xp">R=(A,B,C)</code> עם <code class="xp">F={A→B, B→A}</code>. מה קורה אם משנים את סדר ההסרה?</div></div>
@@ -142,19 +142,19 @@ for each attribute A in result
 <section id="equiv">
 <h2>שקילות של קבוצות תלויות</h2>
 <p>שתי קבוצות <code class="xp">F1</code> ו־<code class="xp">F2</code> שקולות לוגית אם <code class="xp">F1⁺ = F2⁺</code>. בפועל בודקים שכל תלות באחת נובעת מהשנייה — בעזרת סגור.</p>
-<p>לדוגמה:</p>
-<p class="mathline"><code class="xp">F1 = {A→C, AC→D, E→AD, E→H}</code></p>
-<p class="mathline"><code class="xp">F2 = {A→CD, E→AH}</code></p>
-<div class="tbl"><table>
+<div class="kbox example"><div class="kbox-h"><span>בדיקת שקילות של שתי קבוצות</span></div><div class="kbox-b"><p>לדוגמה:</p><p class="mathline"><code class="xp">F1 = {A→C, AC→D, E→AD, E→H}</code></p><p class="mathline"><code class="xp">F2 = {A→CD, E→AH}</code></p><div class="tbl"><table>
 <tr><th>תלות</th><th>נובעת מ־</th><th>הסגור</th><th>?</th></tr>
 <tr><td><code class="xp">A→CD</code> (מ־F2)</td><td>F1</td><td><code class="xp">A⁺ = ACD</code></td><td>✓</td></tr>
 <tr><td><code class="xp">E→AH</code> (מ־F2)</td><td>F1</td><td><code class="xp">E⁺ = ACDEH</code></td><td>✓</td></tr>
 <tr><td><code class="xp">A→C</code>, <code class="xp">AC→D</code> (מ־F1)</td><td>F2</td><td><code class="xp">A⁺ = ACD</code>, <code class="xp">AC⁺ = ACD</code></td><td>✓</td></tr>
 <tr><td><code class="xp">E→AD</code>, <code class="xp">E→H</code> (מ־F1)</td><td>F2</td><td><code class="xp">E⁺ = ACDEH</code></td><td>✓</td></tr>
-</table></div>
-<p>כל תלות בכל צד נובעת מהצד השני — הקבוצות שקולות. F2 פשוטה יותר: זה בדיוק מה שהכיסוי הקנוני עושה.</p>
+</table></div><p>כל תלות בכל צד נובעת מהצד השני — הקבוצות שקולות. F2 פשוטה יותר: זה בדיוק מה שהכיסוי הקנוני עושה.</p></div></div>
+
+
+
+
 <div class="kbox example"><div class="kbox-h"><span>טיפ: עוצרים את הסגור מוקדם</span></div><div class="kbox-b"><p>כשבודקים אם <bdi dir="ltr">α → β</bdi> נובעת, עוצרים את חישוב <bdi dir="ltr">α⁺</bdi> ברגע ש־β כולה בפנים. למשל בבדיקת <bdi dir="ltr">A → CD</bdi> לפי F1, אחרי <bdi dir="ltr">A → C</bdi> ו־<bdi dir="ltr">AC → D</bdi> כבר יש <bdi dir="ltr">ACD</bdi> — אין צורך להמשיך.</p><p>שקילות היא יחס שקילות: רפלקסיבית, סימטרית וטרנזיטיבית.</p></div></div>
-</section>
+<div class="kbox summary" id="part-sum"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul><li><strong>כללי ארמסטרונג</strong> הם רפלקסיביות, השלמה וטרנזיטיביות. מהם נובעים כל שאר הכללים.</li><li><strong>הסגור α⁺</strong> הוא קבוצת כל התכונות ש־α קובעת. מתחילים מ־α ומוסיפים אגפי ימין עד שאין שינוי.</li><li><strong>התלות α → β נובעת מ־<bdi dir="ltr">F</bdi></strong> אם ורק אם β מוכלת ב־α⁺.</li><li><strong>α היא מפתח־על</strong> אם הסגור שלה הוא כל התבנית, <strong>ומפתח קביל</strong> אם גם אי אפשר להוריד ממנה אף תכונה.</li><li><strong>שתי קבוצות תלויות שקולות</strong> אם כל תלות באחת נובעת מהשנייה, ולהפך.</li></ul></div></div></section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כללי ארמסטרונג נאותים ושלמים: כל מה שמסיקים בהם נכון, וכל מה שנכון אפשר להסיק בהם.</li>
 <li>α⁺ מחשבים בלולאה: מוסיפים את אגף הימין של כל תלות שאגף השמאל שלה כבר בפנים.</li>

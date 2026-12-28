@@ -12,7 +12,7 @@
 <script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="db" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <link href="layout.css?v=5eef29eb" rel="stylesheet"/>
-<script src="layout.js?v=431012fe"></script>
+<script src="layout.js?v=ff2ccd59"></script>
 <style id="learn-template">:root{--defc:var(--rel)}
 .box.def{border-inline-start-color:var(--rel)}
 .box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
@@ -51,12 +51,12 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <section id="hashing">
 <h2>הרעיון, ו־hashing סטטי</h2>
 <p>פונקציית hash מחשבת ישירות את כתובת הבלוק (הדלי) מתוך ערך השדה. אין עץ ואין חיפוש — בדרך כלל גישה אחת.</p>
-<div class="tbl"><table>
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">hashing</bdi> סטטי מול דינמי</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th></th><th>hashing סטטי</th><th>hashing דינמי (בר־הרחבה)</th></tr>
 <tr><td>מספר דליים</td><td>קבוע</td><td>גדל ומתכווץ עם הקובץ</td></tr>
 <tr><td>כשהקובץ גדל</td><td>דליי גלישה (overflow), הביצועים יורדים</td><td>מפצלים רק את הדלי שהתמלא</td></tr>
 <tr><td>חיפוש טווח</td><td colspan="2">לא מתאים — ערכים קרובים מתפזרים לדליים שונים. לטווחים: עץ B+</td></tr>
-</table></div>
+</table></div></div></div>
 <div class="kbox theory"><div class="kbox-h"><span>דלי (bucket)</span></div><div class="kbox-b"><p>יחידת אחסון שיכולה לגדול: רשימה מקושרת של בלוקים. כשבלוק מתמלא, הוא מצביע לבלוק הבא. לכן המינימום שקוראים מדלי הוא בלוק אחד.</p></div></div>
 <h3 id="hstatic">דוגמה: 5 דליים</h3>
 <div class="ex gstep" data-gen="i-hstat"><div class="q"><b>דוגמה</b>אינדקס hash על branch_name עם 5 דליים: בנייה, חיפוש, ומה קורה כשהקובץ גדל.</div></div>
@@ -69,40 +69,40 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox theory"><div class="kbox-h"><span>המבנה</span></div><div class="kbox-b"><ul>
 <li><strong>עומק גלובלי i</strong>: טבלת הכתובות (bucket address table) מכילה <code class="xp">2<sup>i</sup></code> כניסות, לפי i ביטים של ה־hash.</li>
 <li><strong>עומק מקומי <code class="xp">i<sub>j</sub></code></strong> לכל דלי: כמה ביטים באמת מבדילים אותו. <code class="xp">2<sup>i − i<sub>j</sub></sup></code> כניסות מצביעות אליו.</li></ul></div></div>
-<div class="tbl"><table><tr><th>מכניסים לדלי מלא, ו־</th><th>מה עושים</th></tr>
+<div class="kbox formula"><div class="kbox-h"><span>מה עושים כשהדלי מלא</span></div><div class="kbox-b"><div class="tbl"><table><tr><th>מכניסים לדלי מלא, ו־</th><th>מה עושים</th></tr>
 <tr><td>העומק המקומי <strong>קטן</strong> מהגלובלי</td><td>מפצלים רק את הדלי: עומק מקומי +1, מחלקים את הערכים לפי הביט החדש, ומעדכנים חצי מהכניסות שהצביעו אליו</td></tr>
-<tr><td>העומק המקומי <strong>שווה</strong> לגלובלי</td><td>קודם מכפילים את הטבלה (i+1, כל כניסה מוכפלת) — ואז מפצלים כמו בשורה הקודמת</td></tr></table></div>
-<p>אחרי פיצול מנסים שוב להכניס. אם כל הערכים עברו לאותו צד — מפצלים שוב.</p>
+<tr><td>העומק המקומי <strong>שווה</strong> לגלובלי</td><td>קודם מכפילים את הטבלה (i+1, כל כניסה מוכפלת) — ואז מפצלים כמו בשורה הקודמת</td></tr></table></div><p>אחרי פיצול מנסים שוב להכניס. אם כל הערכים עברו לאותו צד — מפצלים שוב.</p></div></div>
+
 <p>לדוגמה: הביטים נלקחים <strong>משמאל</strong> (prefix), דלי מכיל 2 רשומות, ו־8 הביטים הראשונים של ה־hash הם:</p>
 <div class="tbl"><table><tr><th>סניף</th><th>8 הביטים הראשונים</th></tr>
 <tr><td>Aviv</td><td><code class="xp">0010 1101</code></td></tr><tr><td>Darom</td><td><code class="xp">1010 0011</code></td></tr><tr><td>Eilat</td><td><code class="xp">1000 0111</code></td></tr><tr><td>Merkazi</td><td><code class="xp">1111 0001</code></td></tr><tr><td>Pinkas</td><td><code class="xp">1011 0101</code></td></tr><tr><td>Tsafon</td><td><code class="xp">0101 1000</code></td></tr><tr><td>Carmel</td><td><code class="xp">1101 0101</code></td></tr></table></div>
 <div class="ex gstep" data-gen="i-ehslide"><div class="q"><b>דוגמה</b>הכנסת שבעת הסניפים לפי הסדר.</div></div>
-<p>בסוף העומק הגלובלי הוא <code class="xp">i = 3</code>, ובטבלה <code class="xp">2³ = 8</code> כניסות. כמה כניסות מצביעות לכל דלי:</p>
-<div class="tbl"><table>
+<div class="kbox example"><div class="kbox-h"><span>העומק הגלובלי והמקומי בסוף הדוגמה</span></div><div class="kbox-b"><p>בסוף העומק הגלובלי הוא <code class="xp">i = 3</code>, ובטבלה <code class="xp">2³ = 8</code> כניסות. כמה כניסות מצביעות לכל דלי:</p><div class="tbl"><table>
 <tr><th>דלי</th><th>עומק מקומי</th><th><bdi dir="ltr">2<sup>i − i<sub>j</sub></sup></bdi></th><th>הכניסות</th></tr>
 <tr><td>Aviv, Tsafon</td><td>1</td><td><bdi dir="ltr">2² = 4</bdi></td><td><bdi dir="ltr">000, 001, 010, 011</bdi></td></tr>
 <tr><td>Eilat</td><td>3</td><td><bdi dir="ltr">2⁰ = 1</bdi></td><td><bdi dir="ltr">100</bdi></td></tr>
 <tr><td>Darom, Pinkas</td><td>3</td><td><bdi dir="ltr">2⁰ = 1</bdi></td><td><bdi dir="ltr">101</bdi></td></tr>
 <tr><td>Merkazi, Carmel</td><td>2</td><td><bdi dir="ltr">2¹ = 2</bdi></td><td><bdi dir="ltr">110, 111</bdi></td></tr>
-</table></div>
-<p>בדיקה: <bdi dir="ltr">4 + 1 + 1 + 2 = 8</bdi>, כמספר הכניסות. לדלי הראשון מגיע כל ערך שמתחיל ב־0. הוא נוצר בפיצול הראשון ומאז לא התמלא, ולכן לא נגענו בו — גם כשהטבלה הוכפלה פעמיים.</p>
+</table></div><p>בדיקה: <bdi dir="ltr">4 + 1 + 1 + 2 = 8</bdi>, כמספר הכניסות. לדלי הראשון מגיע כל ערך שמתחיל ב־0. הוא נוצר בפיצול הראשון ומאז לא התמלא, ולכן לא נגענו בו — גם כשהטבלה הוכפלה פעמיים.</p></div></div>
+
+
 <h4>מחיקה</h4>
-<p>מחיקה היא אותו תהליך הפוך. שני דליים שנבדלים רק בביט האחרון שלהם, ויחד נכנסים בדלי אחד — מתאחדים, והעומק המקומי קטן ב־1. אם אחרי זה אין אף דלי שהעומק המקומי שלו שווה לגלובלי, הטבלה מתכווצת לחצי.</p>
-<p>למשל, אם מוחקים כאן את Eilat: הדלי 100 ריק ומתאחד עם הדלי 101. העומק המקומי החדש הוא 2, אין יותר דלי עם עומק 3, והטבלה חוזרת ל־4 כניסות.</p>
+<div class="kbox theory"><div class="kbox-h"><span>איך מאחדים דליים</span></div><div class="kbox-b"><p>מחיקה היא אותו תהליך הפוך. שני דליים שנבדלים רק בביט האחרון שלהם, ויחד נכנסים בדלי אחד — מתאחדים, והעומק המקומי קטן ב־1. אם אחרי זה אין אף דלי שהעומק המקומי שלו שווה לגלובלי, הטבלה מתכווצת לחצי.</p><p>למשל, אם מוחקים כאן את Eilat: הדלי 100 ריק ומתאחד עם הדלי 101. העומק המקומי החדש הוא 2, אין יותר דלי עם עומק 3, והטבלה חוזרת ל־4 כניסות.</p></div></div>
+
 <h3 id="ehcost">כמה עולה חיפוש?</h3>
-<p>שתי קריאות, גם אם הקובץ ענק:</p>
-<ol><li>הבלוק של טבלת הכתובות שבו נמצאת הכניסה המתאימה. גם אם הטבלה גדולה, יודעים בדיוק לאיזה מקום בה לקפוץ, ולכן קוראים ממנה בלוק אחד.</li><li>הדלי עצמו.</li></ol>
-<p>אחריהן קוראים את הרשומות בקובץ. בעץ B+ מספר הקריאות גדל (לאט) עם הקובץ; כאן הוא קבוע.</p>
+<div class="kbox theory"><div class="kbox-h"><span>שתי קריאות מהדיסק</span></div><div class="kbox-b"><p>שתי קריאות, גם אם הקובץ ענק:</p><ol><li>הבלוק של טבלת הכתובות שבו נמצאת הכניסה המתאימה. גם אם הטבלה גדולה, יודעים בדיוק לאיזה מקום בה לקפוץ, ולכן קוראים ממנה בלוק אחד.</li><li>הדלי עצמו.</li></ol><p>אחריהן קוראים את הרשומות בקובץ. בעץ B+ מספר הקריאות גדל (לאט) עם הקובץ; כאן הוא קבוע.</p></div></div>
+
+
 <h3 id="ehprob">מה הסיכוי שפיצול לא יעזור?</h3>
-<p>דלי מכיל K ערכים, ומגיע עוד אחד. מפצלים לפי הביט הבא. הפיצול נכשל אם <b>כל</b> <code class="xp">K + 1</code> הערכים מקבלים אותו ביט — כולם 0 או כולם 1 — ואז צריך להכפיל ולפצל שוב. אם הביטים מתפזרים באופן אחיד:</p>
-<p class="mathline"><code class="xp">2 · (1/2)<sup>K+1</sup> = (1/2)<sup>K</sup></code></p>
-<div class="tbl"><table>
+<div class="kbox theory"><div class="kbox-h"><span>חישוב הסיכוי</span></div><div class="kbox-b"><p>דלי מכיל K ערכים, ומגיע עוד אחד. מפצלים לפי הביט הבא. הפיצול נכשל אם <b>כל</b> <code class="xp">K + 1</code> הערכים מקבלים אותו ביט — כולם 0 או כולם 1 — ואז צריך להכפיל ולפצל שוב. אם הביטים מתפזרים באופן אחיד:</p><p class="mathline"><code class="xp">2 · (1/2)<sup>K+1</sup> = (1/2)<sup>K</sup></code></p><div class="tbl"><table>
 <tr><th>K</th><th>ההסתברות</th></tr>
 <tr><td>2 (כמו בדוגמה)</td><td><bdi dir="ltr">1/4</bdi></td></tr>
 <tr><td>10</td><td><bdi dir="ltr">1/1024 ≈ 0.001</bdi></td></tr>
 <tr><td>100 (דלי אמיתי, בגודל בלוק)</td><td><bdi dir="ltr">≈ 10<sup>−30</sup></bdi></td></tr>
-</table></div>
-<p>בדלי אמיתי יש מאות ערכים, ולכן בפועל זה לא קורה. בתרגילים, עם דליים קטנים, זה דווקא קורה — ואז פשוט מפצלים שוב.</p>
+</table></div><p>בדלי אמיתי יש מאות ערכים, ולכן בפועל זה לא קורה. בתרגילים, עם דליים קטנים, זה דווקא קורה — ואז פשוט מפצלים שוב.</p></div></div>
+
+
+
 <h3 id="ehq">בדיקת הבנה</h3>
 <div class="taskq"><p><strong>במבנה extendable hashing יש 8 דליים. מה הגודל הקטן ביותר והגדול ביותר האפשרי של טבלת הכתובות?</strong></p></div>
 <details class="how"><summary>פתרון</summary>
@@ -112,14 +112,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </section>
 <section id="hvsb">
 <h2>אז למה לא תמיד hash?</h2>
-<div class="tbl"><table>
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">hash</bdi> מול עץ <bdi dir="ltr">B+</bdi></span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>שאילתה</th><th>hash</th><th>עץ B+</th></tr>
 <tr><td>ערך בודד: <code class="xp">branch_name = 'Eilat'</code></td><td><b>טוב יותר</b> — מספר קבוע של קריאות</td><td>קריאה בכל רמה: 3–4</td></tr>
 <tr><td>טווח: <code class="xp">branch_name between 'Darom' and 'Merkazi'</code></td><td><b>לא עוזר.</b> ערכים קרובים מתפזרים לדליים שונים, ואין דרך לדעת לאילו</td><td><b>מצוין</b> — יורדים פעם אחת וממשיכים לאורך העלים</td></tr>
 <tr><td>אי־שוויון: <code class="xp">grade &lt; 60</code></td><td>לא עוזר</td><td>מצוין</td></tr>
 <tr><td>שמירה על הסדר</td><td>אין</td><td>העלים ממוינים</td></tr>
-</table></div>
-<p>שאילתות טווח נפוצות מאוד: ציונים בין 50 ל־59, העשירון התחתון, תאריכים. לכן ברוב המקרים בוחרים בעץ B+, אף שבחיפוש של ערך בודד hash מהיר יותר.</p>
+</table></div><p>שאילתות טווח נפוצות מאוד: ציונים בין 50 ל־59, העשירון התחתון, תאריכים. לכן ברוב המקרים בוחרים בעץ B+, אף שבחיפוש של ערך בודד hash מהיר יותר.</p></div></div>
+
 </section>
 <section id="bitmap">
 <h2>אינדקס מפת סיביות (bitmap index)</h2>
@@ -127,25 +127,25 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="kbox theory"><div class="kbox-h"><span>המבנה</span></div><div class="kbox-b"><p>לכל ערך v של העמודה יש וקטור ביטים באורך מספר הרשומות. הביט של רשומה הוא 1 אם יש לה את הערך v, ואחרת 0.</p></div></div>
 <div class="ex gstep" data-gen="i-bm"><div class="q"><b>דוגמה</b>7 רשומות עם מגדר ורמת הכנסה: בניית המפות, ושאילתות עם AND, OR ו־NOT.</div></div>
 <h3>מתי זה מתאים</h3>
-<ul><li>עמודות עם <b>מעט ערכים שונים</b>: מגדר, מצב משפחתי, צבע.</li>
+<div class="kbox theory"><div class="kbox-h"><span>לאילו עמודות מפת סיביות מתאימה</span></div><div class="kbox-b"><ul><li>עמודות עם <b>מעט ערכים שונים</b>: מגדר, מצב משפחתי, צבע.</li>
 <li>עמודות שאפשר לחלק לקבוצות. הכנסה, למשל, לפי עשירונים או לפי תחומים קבועים: <bdi dir="ltr">0–9999</bdi>, <bdi dir="ltr">10000–19999</bdi>, <bdi dir="ltr">20000–50000</bdi>, ומעל <bdi dir="ltr">50000</bdi>.</li>
-<li>מחסני נתונים (data warehouse) ומערכות אנליטיות, שבהם יש הרבה שאילתות עם כמה תנאים.</li></ul>
+<li>מחסני נתונים (data warehouse) ומערכות אנליטיות, שבהם יש הרבה שאילתות עם כמה תנאים.</li></ul></div></div>
 <div class="kbox warn"><div class="kbox-h"><span>מתי לא</span></div><div class="kbox-b"><p>לשאילתה על <b>תכונה בודדת</b> התועלת קטנה: חצי מהרשומות הן נשים, וממילא צריך לקרוא כמעט את כל הבלוקים. ועל עמודה עם הרבה ערכים, כמו ID, תהיה מפה נפרדת לכל רשומה — והאינדקס יהיה עצום.</p></div></div>
 <h3 id="bmplay">נסה בעצמך</h3>
 <div class="bmdemo" id="bitmapDemo"><div class="bmpick fdpick"></div><div class="rtrow"><div class="bmrecs"></div><div class="bmops"></div></div><div class="bmall"></div></div>
 <h3 id="bmfast">למה זה קטן ומהיר</h3>
-<p><b>גודל.</b> ברשומה של 100 בתים יש 800 ביטים. במפה אחת היא תופסת ביט אחד:</p>
-<p class="mathline"><code class="xp">1 / (100 · 8) = 1/800</code></p>
-<p>אם לעמודה יש 8 ערכים שונים, צריך 8 מפות:</p>
-<p class="mathline"><code class="xp">8 / 800 = 1%</code></p>
-<p><b>פעולות לוגיות.</b> המעבד מבצע AND על מילה שלמה, 32 או 64 ביטים, בפקודה אחת. על מיליון ביטים, במעבד של 32 ביט:</p>
-<p class="mathline"><code class="xp">1,000,000 / 32 = 31,250</code></p>
-<p><b>ספירת אחדות.</b> מכינים מראש טבלה של 256 כניסות: לכל בית אפשרי — כמה אחדות יש בו. עוברים על המפה בית אחר בית, ומחברים. לדוגמה:</p>
-<p class="mathline"><code class="xp">0110 1100 = 108 ,   table[108] = 4</code></p>
-<p>מיליון ביטים הם 125,000 בתים, ולכן 125,000 חיבורים במקום מיליון בדיקות.</p>
+<div class="kbox theory"><div class="kbox-h"><span>גודל המפה, פעולות וספירה</span></div><div class="kbox-b"><p><b>גודל.</b> ברשומה של 100 בתים יש 800 ביטים. במפה אחת היא תופסת ביט אחד:</p><p class="mathline"><code class="xp">1 / (100 · 8) = 1/800</code></p><p>אם לעמודה יש 8 ערכים שונים, צריך 8 מפות:</p><p class="mathline"><code class="xp">8 / 800 = 1%</code></p><p><b>פעולות לוגיות.</b> המעבד מבצע AND על מילה שלמה, 32 או 64 ביטים, בפקודה אחת. על מיליון ביטים, במעבד של 32 ביט:</p><p class="mathline"><code class="xp">1,000,000 / 32 = 31,250</code></p><p><b>ספירת אחדות.</b> מכינים מראש טבלה של 256 כניסות: לכל בית אפשרי — כמה אחדות יש בו. עוברים על המפה בית אחר בית, ומחברים. לדוגמה:</p><p class="mathline"><code class="xp">0110 1100 = 108 ,   table[108] = 4</code></p><p>מיליון ביטים הם 125,000 בתים, ולכן 125,000 חיבורים במקום מיליון בדיקות.</p></div></div>
+
+
+
+
+
+
+
+
 </section>
 <section id="itraps">
-<h2>מלכודות</h2><div class="kbox warn"><div class="kbox-h"><span>הטעויות הנפוצות בעצי B+ וב־hashing</span></div><div class="kbox-b"><div class="tbl"><table>
+<div class="kbox warn"><div class="kbox-h"><span>הטעויות הנפוצות בעצי B+ וב־hashing</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>טעות</th><th>למה זה שגוי</th><th>התיקון</th></tr>
 <tr><td>בפיצול צומת פנימי, הערך נשאר גם בצומת</td><td>רק בעלה הערך מועתק. בצומת פנימי הוא <strong>עולה</strong> ונעלם מהרמה</td><td>n+1 מצביעים: ⌈(n+1)/2⌉ נשארים, ערך אחד עולה</td></tr>
 <tr><td>n = מספר הערכים בצומת</td><td>n הוא מספר <strong>המצביעים</strong>; ערכים n−1</td><td>עלה מלא עם n=4 מכיל 3 ערכים</td></tr>
@@ -157,12 +157,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td>hash לשאילתת <code class="xp">between</code></td><td>ערכים קרובים מתפזרים לדליים שונים</td><td>לטווח — עץ B+</td></tr>
 <tr><td>bitmap על עמודה עם הרבה ערכים</td><td>מפה לכל ערך</td><td>רק לעמודות עם מעט ערכים, או אחרי חלוקה לתחומים</td></tr>
 </table></div></div></div>
-
-
 </section>
-<section class="sumsec" id="sum">
-<h2 id="sum-h">סיכום הפרק</h2>
-<p class="sumbig">בסיס נתונים שומר את הטבלאות על הדיסק, וקריאה מהדיסק איטית פי עשרות אלפים מקריאה מהזיכרון. לכן מה שקובע את המהירות הוא מספר <b>הבלוקים</b> שקוראים. אינדקס הוא מבנה עזר שמאפשר להגיע לשורות המבוקשות בלי לסרוק את כל הקובץ — כמו אינדקס בסוף ספר.</p><h3>המבנים</h3><ul><li><strong>אינדקס ראשי ומשני:</strong> ראשי — הקובץ ממוין לפי מפתח החיפוש שלו. משני — כל אינדקס אחר.</li><li><strong>צפוף ודליל:</strong> צפוף — רשומת אינדקס לכל ערך. דליל — רק לחלק מהערכים, ואפשרי רק באינדקס ראשי.</li><li><strong>עץ <bdi dir="ltr">B</bdi>+:</strong> עץ מאוזן: כל העלים באותה רמה, ולכן חיפוש עולה מספר בלוקים שווה לגובה. מתאים גם לחיפוש טווח.</li><li><strong><bdi dir="ltr">hashing</bdi> סטטי:</strong> פונקציית <bdi dir="ltr">hash</bdi> מחשבת ישירות את הדלי — בדרך כלל גישה אחת. מספר הדליים קבוע, ולכן נוצרים דליי גלישה.</li><li><strong>extendable hashing:</strong> טבלת כתובות עם עומק גלובלי <bdi dir="ltr">i</bdi>. רק הדלי שהתמלא מתפצל, והטבלה מוכפלת רק כשצריך.</li><li><strong>אינדקס מפת סיביות:</strong> לכל ערך — מערך ביטים בגודל מספר הרשומות. מתאים לעמודות עם מעט ערכים שונים.</li></ul><h3>הכללים של עץ <bdi dir="ltr">B</bdi>+</h3><div class="tbl"><table><tr><th>צומת</th><th>כמה</th></tr><tr><td>כל צומת</td><td><bdi dir="ltr">n</bdi> מצביעים ו־<code class="xp">n−1</code> ערכים לכל היותר</td></tr><tr><td>צומת פנימי (לא שורש)</td><td>בין <code class="xp">⌈n/2⌉</code> ל־<bdi dir="ltr">n</bdi> מצביעים</td></tr><tr><td>עלה</td><td>בין <code class="xp">⌈(n−1)/2⌉</code> ל־<code class="xp">n−1</code> ערכים</td></tr><tr><td>שורש שאינו עלה</td><td>לפחות 2 בנים</td></tr></table></div><p>את <bdi dir="ltr">n</bdi> מחשבים כך שצומת ייכנס בבלוק אחד:</p><p class="mathline"><code class="xp">n · P + (n − 1) · K ≤ B</code></p><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>בפיצול עלה הערך הראשון של העלה החדש <b>מועתק</b> להורה. בפיצול צומת פנימי הערך האמצעי <b>עולה</b> להורה ולא נשאר.</li><li>אחרי מחיקה: השכן במינימום — מאחדים. מעל המינימום — לוקחים ממנו מצביע אחד.</li><li><bdi dir="ltr">n</bdi> הוא קבוע: הגדול ביותר שצומת איתו נכנס בבלוק. כך יוצאות 3–4 רמות גם לקובץ ענק.</li><li>חיפוש ב־<bdi dir="ltr">extendable hashing</bdi>: שתי קריאות (טבלה ודלי), בלי תלות בגודל הקובץ.</li><li>מפת סיביות: כמה תנאים יחד, על עמודות עם מעט ערכים. <bdi dir="ltr">AND</bdi>, <bdi dir="ltr">OR</bdi> ו־<bdi dir="ltr">NOT</bdi> ביט מול ביט.</li><li><bdi dir="ltr">hashing</bdi> לא מתאים לחיפוש טווח — לשם כך עץ <bdi dir="ltr">B</bdi>+.</li><li>ב־<bdi dir="ltr">extendable hashing</bdi>: עומק מקומי קטן מהגלובלי — מפצלים רק את הדלי. שווה — קודם מכפילים את הטבלה.</li></ul></section>
+<section class="sumsec" id="sum"><div class="kbox summary" id="sum-h"><div class="kbox-h"><span>סיכום הפרק</span></div><div class="kbox-b">
+
+<p class="sumbig">בסיס נתונים שומר את הטבלאות על הדיסק, וקריאה מהדיסק איטית פי עשרות אלפים מקריאה מהזיכרון. לכן מה שקובע את המהירות הוא מספר <b>הבלוקים</b> שקוראים. אינדקס הוא מבנה עזר שמאפשר להגיע לשורות המבוקשות בלי לסרוק את כל הקובץ — כמו אינדקס בסוף ספר.</p><h3>המבנים</h3><ul><li><strong>אינדקס ראשי ומשני:</strong> ראשי — הקובץ ממוין לפי מפתח החיפוש שלו. משני — כל אינדקס אחר.</li><li><strong>צפוף ודליל:</strong> צפוף — רשומת אינדקס לכל ערך. דליל — רק לחלק מהערכים, ואפשרי רק באינדקס ראשי.</li><li><strong>עץ <bdi dir="ltr">B</bdi>+:</strong> עץ מאוזן: כל העלים באותה רמה, ולכן חיפוש עולה מספר בלוקים שווה לגובה. מתאים גם לחיפוש טווח.</li><li><strong><bdi dir="ltr">hashing</bdi> סטטי:</strong> פונקציית <bdi dir="ltr">hash</bdi> מחשבת ישירות את הדלי — בדרך כלל גישה אחת. מספר הדליים קבוע, ולכן נוצרים דליי גלישה.</li><li><strong>extendable hashing:</strong> טבלת כתובות עם עומק גלובלי <bdi dir="ltr">i</bdi>. רק הדלי שהתמלא מתפצל, והטבלה מוכפלת רק כשצריך.</li><li><strong>אינדקס מפת סיביות:</strong> לכל ערך — מערך ביטים בגודל מספר הרשומות. מתאים לעמודות עם מעט ערכים שונים.</li></ul><h3>הכללים של עץ <bdi dir="ltr">B</bdi>+</h3><div class="tbl"><table><tr><th>צומת</th><th>כמה</th></tr><tr><td>כל צומת</td><td><bdi dir="ltr">n</bdi> מצביעים ו־<code class="xp">n−1</code> ערכים לכל היותר</td></tr><tr><td>צומת פנימי (לא שורש)</td><td>בין <code class="xp">⌈n/2⌉</code> ל־<bdi dir="ltr">n</bdi> מצביעים</td></tr><tr><td>עלה</td><td>בין <code class="xp">⌈(n−1)/2⌉</code> ל־<code class="xp">n−1</code> ערכים</td></tr><tr><td>שורש שאינו עלה</td><td>לפחות 2 בנים</td></tr></table></div><p>את <bdi dir="ltr">n</bdi> מחשבים כך שצומת ייכנס בבלוק אחד:</p><p class="mathline"><code class="xp">n · P + (n − 1) · K ≤ B</code></p><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>בפיצול עלה הערך הראשון של העלה החדש <b>מועתק</b> להורה. בפיצול צומת פנימי הערך האמצעי <b>עולה</b> להורה ולא נשאר.</li><li>אחרי מחיקה: השכן במינימום — מאחדים. מעל המינימום — לוקחים ממנו מצביע אחד.</li><li><bdi dir="ltr">n</bdi> הוא קבוע: הגדול ביותר שצומת איתו נכנס בבלוק. כך יוצאות 3–4 רמות גם לקובץ ענק.</li><li>חיפוש ב־<bdi dir="ltr">extendable hashing</bdi>: שתי קריאות (טבלה ודלי), בלי תלות בגודל הקובץ.</li><li>מפת סיביות: כמה תנאים יחד, על עמודות עם מעט ערכים. <bdi dir="ltr">AND</bdi>, <bdi dir="ltr">OR</bdi> ו־<bdi dir="ltr">NOT</bdi> ביט מול ביט.</li><li><bdi dir="ltr">hashing</bdi> לא מתאים לחיפוש טווח — לשם כך עץ <bdi dir="ltr">B</bdi>+.</li><li>ב־<bdi dir="ltr">extendable hashing</bdi>: עומק מקומי קטן מהגלובלי — מפצלים רק את הדלי. שווה — קודם מכפילים את הטבלה.</li></ul></div></div></section>
 <div class="pager"><a class="prev" href="bplus.html"><span>הקודם</span>6.2 · עץ <bdi dir="ltr">B+</bdi></a><a class="next" href="cc.html"><span>הבא</span>7 · בקרת בו־זמניות</a></div>
 </div>
 </main>

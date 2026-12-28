@@ -12,7 +12,7 @@
 <script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="db" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <link href="layout.css?v=5eef29eb" rel="stylesheet"/>
-<script src="layout.js?v=431012fe"></script>
+<script src="layout.js?v=ff2ccd59"></script>
 <style id="learn-template">:root{--defc:var(--rel)}
 .box.def{border-inline-start-color:var(--rel)}
 .box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
@@ -111,7 +111,7 @@ remove trivial f.d.'s</pre>
 </section>
 <!-- /LECTURES:lec-fd -->
 <section id="fdtraps">
-<h2>מלכודות</h2><div class="kbox warn"><div class="kbox-h"><span>הטעויות הנפוצות בעבודה עם תלויות, ואיך מתקנים</span></div><div class="kbox-b"><div class="tbl"><table>
+<div class="kbox warn"><div class="kbox-h"><span>הטעויות הנפוצות בעבודה עם תלויות, ואיך מתקנים</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>טעות</th><th>למה זה שגוי</th><th>התיקון</th></tr>
 <tr><td>״<code class="xp">AB→C</code>, לכן <code class="xp">A→C</code>״</td><td>פירוק עובד רק באגף ימין. באגף שמאל אסור להוריד תכונות סתם</td><td>בדוק אם <code class="xp">C ∈ A⁺</code></td></tr>
 <tr><td>״הטבלה מקיימת את התלות, לכן היא מתקיימת על R״</td><td>יחס אחד יכול רק להפריך. תלות היא אילוץ על <strong>כל</strong> יחס חוקי</td><td>נמק מהמשמעות של הנתונים</td></tr>
@@ -123,8 +123,6 @@ remove trivial f.d.'s</pre>
 <tr><td>״<bdi dir="ltr">AB→BC</bdi>, אז מצמצמים ל־<bdi dir="ltr">A→C</bdi>״</td><td>אין ״צמצום״ של אגפים. ה־B מימין עודפת (תמיד), אבל זה לא אומר כלום על ה־B משמאל</td><td>מורידים תכונה אחת בכל פעם, רק אחרי בדיקת סגור. טעות נפוצה</td></tr>
 <tr><td>״הכיסוי הקנוני הוא יחיד״</td><td>סדר הבדיקה משפיע על התוצאה</td><td>כל תוצאה תקינה אם אין עודפות ויש שקילות</td></tr>
 </table></div></div></div>
-
-
 </section>
 <section id="fdtool">
 <h2>מחשבון תלויות</h2>
@@ -142,9 +140,9 @@ remove trivial f.d.'s</pre>
 <li>בדיקת תכונה עודפת באגף שמאל ובאגף ימין שונות: כל אחת עם סגור אחר.</li>
 <li>הכיסוי הקנוני לא בהכרח יחיד.</li>
 </ul></div></div>
-<section class="sumsec" id="sum">
-<h2 id="sum-h">סיכום הפרק כולו</h2>
-<p class="sumbig">תלות פונקציונלית היא אילוץ על הנתונים: ״אם שתי שורות מסכימות על α, הן מסכימות גם על β״. היא מתארת משמעות — לכל חשבון יתרה אחת, לכל סניף עיר אחת — ולכן נקבעת מהעולם, לא מהטבלה. מהתלויות מחשבים מפתחות, ובפרק הבא משתמשים בהן כדי לפרק טבלאות בלי לאבד מידע.</p><h3>ההגדרה</h3><p>התלות <bdi dir="ltr">α → β</bdi> מתקיימת על <bdi dir="ltr">R</bdi> אם בכל יחס חוקי, לכל שתי שורות <bdi dir="ltr">t1, t2</bdi>:</p><p class="mathline"><code class="xp">t1[α] = t2[α]  ⇒  t1[β] = t2[β]</code></p><h3>המושגים</h3><ul><li><strong>תלות טריוויאלית:</strong> מתקיימת על כל יחס. <bdi dir="ltr">α → β</bdi> טריוויאלית בדיוק כש־<bdi dir="ltr">β ⊆ α.</bdi></li><li><strong>מפתח־על:</strong> α מפתח־על של <bdi dir="ltr">R</bdi> בדיוק כש־<bdi dir="ltr">α → R.</bdi></li><li><strong><bdi dir="ltr">F</bdi>⁺ — הסגור של <bdi dir="ltr">F</bdi>:</strong> כל התלויות שנובעות מ־<bdi dir="ltr">F</bdi>. מסיקים אותן בכללי ארמסטרונג: רפלקסיביות, הוספה, טרנזיטיביות.</li><li><strong>α⁺ — סגור של קבוצת תכונות:</strong> כל התכונות ש־α קובעת. מחשבים בלולאה: מוסיפים אגף ימין של כל תלות שאגף השמאל שלה כבר בפנים.</li><li><strong>מפתח קביל:</strong> α עם <bdi dir="ltr">α⁺ = R</bdi>, שאף תת־קבוצה שלה לא מספיקה.</li><li><strong>כיסוי קנוני <bdi dir="ltr">Fc</bdi>:</strong> גרסה מינימלית ושקולה של <bdi dir="ltr">F</bdi>: בלי תכונות עודפות ובלי תלויות כפולות.</li></ul><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>מטבלה אחת אפשר רק להפריך תלות, לא להוכיח שהיא מתקיימת.</li><li>החץ אינו גרירה לוגית — α ו־β הן קבוצות תכונות. ״טרנזיטיביות״ צריך להוכיח מההגדרה.</li><li>שאלה ״האם <bdi dir="ltr">α → β</bdi> ב־<bdi dir="ltr">F</bdi>⁺?״ עונים בחישוב α⁺ ובדיקה ש־<bdi dir="ltr">β ⊆ α⁺.</bdi></li><li>תלות פונקציונלית היא האילוץ היחיד שאין לו פקודה ב־<bdi dir="ltr">SQL</bdi> — אוכפים אותה בנרמול.</li></ul></section>
+<section class="sumsec" id="sum"><div class="kbox summary" id="sum-h"><div class="kbox-h"><span>סיכום הפרק</span></div><div class="kbox-b">
+
+<p class="sumbig">תלות פונקציונלית היא אילוץ על הנתונים: ״אם שתי שורות מסכימות על α, הן מסכימות גם על β״. היא מתארת משמעות — לכל חשבון יתרה אחת, לכל סניף עיר אחת — ולכן נקבעת מהעולם, לא מהטבלה. מהתלויות מחשבים מפתחות, ובפרק הבא משתמשים בהן כדי לפרק טבלאות בלי לאבד מידע.</p><h3>ההגדרה</h3><p>התלות <bdi dir="ltr">α → β</bdi> מתקיימת על <bdi dir="ltr">R</bdi> אם בכל יחס חוקי, לכל שתי שורות <bdi dir="ltr">t1, t2</bdi>:</p><p class="mathline"><code class="xp">t1[α] = t2[α]  ⇒  t1[β] = t2[β]</code></p><h3>המושגים</h3><ul><li><strong>תלות טריוויאלית:</strong> מתקיימת על כל יחס. <bdi dir="ltr">α → β</bdi> טריוויאלית בדיוק כש־<bdi dir="ltr">β ⊆ α.</bdi></li><li><strong>מפתח־על:</strong> α מפתח־על של <bdi dir="ltr">R</bdi> בדיוק כש־<bdi dir="ltr">α → R.</bdi></li><li><strong><bdi dir="ltr">F</bdi>⁺ — הסגור של <bdi dir="ltr">F</bdi>:</strong> כל התלויות שנובעות מ־<bdi dir="ltr">F</bdi>. מסיקים אותן בכללי ארמסטרונג: רפלקסיביות, הוספה, טרנזיטיביות.</li><li><strong>α⁺ — סגור של קבוצת תכונות:</strong> כל התכונות ש־α קובעת. מחשבים בלולאה: מוסיפים אגף ימין של כל תלות שאגף השמאל שלה כבר בפנים.</li><li><strong>מפתח קביל:</strong> α עם <bdi dir="ltr">α⁺ = R</bdi>, שאף תת־קבוצה שלה לא מספיקה.</li><li><strong>כיסוי קנוני <bdi dir="ltr">Fc</bdi>:</strong> גרסה מינימלית ושקולה של <bdi dir="ltr">F</bdi>: בלי תכונות עודפות ובלי תלויות כפולות.</li></ul><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>מטבלה אחת אפשר רק להפריך תלות, לא להוכיח שהיא מתקיימת.</li><li>החץ אינו גרירה לוגית — α ו־β הן קבוצות תכונות. ״טרנזיטיביות״ צריך להוכיח מההגדרה.</li><li>שאלה ״האם <bdi dir="ltr">α → β</bdi> ב־<bdi dir="ltr">F</bdi>⁺?״ עונים בחישוב α⁺ ובדיקה ש־<bdi dir="ltr">β ⊆ α⁺.</bdi></li><li>תלות פונקציונלית היא האילוץ היחיד שאין לו פקודה ב־<bdi dir="ltr">SQL</bdi> — אוכפים אותה בנרמול.</li></ul></div></div></section>
 <div class="pager"><a class="prev" href="closure.html"><span>הקודם</span>4.2 · ארמסטרונג, סגור ומפתחות</a><a class="next" href="norm.html"><span>הבא</span>5.1 · פירוק משמר מידע ותלויות</a></div>
 </div>
 </main>

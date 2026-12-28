@@ -12,7 +12,7 @@
 <script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="db" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <link href="layout.css?v=5eef29eb" rel="stylesheet"/>
-<script src="layout.js?v=431012fe"></script>
+<script src="layout.js?v=ff2ccd59"></script>
 <style id="learn-template">:root{--defc:var(--rel)}
 .box.def{border-inline-start-color:var(--rel)}
 .box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
@@ -86,56 +86,56 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="sqlex" data-ex="v1"></div>
 <div class="sqlex" data-ex="v2"></div>
 <div class="sqlex" data-ex="v3"></div>
-<div class="tbl"><table>
+<div class="kbox formula"><div class="kbox-h"><span>מתי אפשר לעדכן תצפית</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>מתי אפשר לעדכן תצפית?</th><th>למה</th></tr>
 <tr><td>מבוססת על טבלה אחת, כוללת מפתח (ראשי או קביל) וכל עמודה שהיא <code class="xp">not null</code></td><td>כל שורה בתצפית מתאימה לשורה אחת בטבלה — ברור מה לשנות</td></tr>
 <tr><td>מבוססת על צירוף של כמה טבלאות — בדרך כלל לא</td><td>שינוי בשורה אחת של התצפית יכול להתאים לכמה דרכים לשנות את הטבלאות</td></tr>
 <tr><td>כוללת הקבצה או פונקציית הקבצה — לא</td><td>אין דרך לדעת אילו שורות מקוריות לשנות (ראה v3)</td></tr>
-</table></div>
+</table></div></div></div>
 </section>
 <section id="sql-ddl">
 <h2>הגדרת טבלאות ואילוצים</h2>
 <p>אילוצי שלמות הם כללים שבסיס הנתונים אוכף בעצמו: כל פקודה שמפרה אחד מהם נדחית. חשוב לדעת <strong>לקרוא</strong> הגדרת <code class="xp">create table</code> — התרשים לא מראה הכול (טיפוסים, אינדקסים, מה קורה במחיקה).</p>
-<p>הבנק, עם כל סוגי האילוצים:</p>
-<pre class="sqlcode" data-hl="">create table deposit (
+<div class="kbox example"><div class="kbox-h"><span>הבנק, עם כל סוגי האילוצים</span></div><div class="kbox-b"><p>הבנק, עם כל סוגי האילוצים:</p><pre class="sqlcode" data-hl="">create table deposit (
   branch_name    char(15),
   account_number char(10) not null,
   customer_name  char(20) not null,
   balance        integer,
   primary key (account_number, customer_name),
   foreign key (branch_name)   references branch,
-  foreign key (customer_name) references customer )</pre>
-<div class="tbl"><table>
+  foreign key (customer_name) references customer )</pre></div></div>
+
+<div class="kbox theory"><div class="kbox-h"><span>סוגי האילוצים</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>אילוץ</th><th>מה הוא מבטיח</th><th>מתי נבדק</th></tr>
 <tr><td><code class="xp">primary key</code></td><td>הערכים ייחודיים ואינם <bdi dir="ltr">null</bdi>. אחד לכל טבלה</td><td><bdi dir="ltr">insert</bdi>, ו־<bdi dir="ltr">update</bdi> של עמודות המפתח (לא <bdi dir="ltr">delete</bdi>)</td></tr>
 <tr><td><code class="xp">unique</code></td><td>הערכים ייחודיים — מפתח קביל שלא נבחר להיות הראשי</td><td><bdi dir="ltr">insert</bdi> ו־<bdi dir="ltr">update</bdi></td></tr>
 <tr><td><code class="xp">not null</code></td><td>חובה להזין ערך</td><td><bdi dir="ltr">insert</bdi> ו־<bdi dir="ltr">update</bdi></td></tr>
 <tr><td><code class="xp">foreign key … references t</code></td><td>כל ערך (שאינו <bdi dir="ltr">null</bdi>) מופיע כמפתח הראשי של <bdi dir="ltr">t</bdi> — שלמות קישור</td><td>בארבעה מקרים — ראה למטה</td></tr>
-</table></div>
+</table></div></div></div>
 <p>עכשיו ראה אותם עובדים: כל ניסיון כאן נדחה, והודעת השגיאה היא ההודעה האמיתית של <bdi dir="ltr">SQLite</bdi>.</p>
 <div class="sqlex" data-ex="d1"></div>
 <div class="sqlex" data-ex="d2"></div>
 <div class="sqlex" data-ex="d3"></div>
 <h3 id="ddl-keys">מפתחות — ההגדרות</h3>
-<p>ההגדרות הן על <strong>התבנית</strong> — על כל יחס אפשרי עליה, ולא רק על הנתונים שיש כרגע בטבלה:</p>
-<div class="tbl"><table>
+<div class="kbox formula"><div class="kbox-h"><span>הגדרות המפתחות</span></div><div class="kbox-b"><p>ההגדרות הן על <strong>התבנית</strong> — על כל יחס אפשרי עליה, ולא רק על הנתונים שיש כרגע בטבלה:</p><div class="tbl"><table>
 <tr><th>מושג</th><th>הגדרה</th><th>דוגמה</th></tr>
 <tr><td>מפתח־על</td><td>קבוצת תכונות שערכיה שונים בכל שתי שורות, בכל יחס חוקי. כל קבוצה שמכילה מפתח־על היא מפתח־על</td><td>תעודת זהות; גם (תעודת זהות, שם פרטי)</td></tr>
 <tr><td>מפתח קביל</td><td>מפתח־על מינימלי. יכולים להיות כמה, ובגדלים שונים</td><td>סטודנט: תעודת זהות, וגם שם המשתמש במכללה. חייל: מספר אישי, וגם תעודת זהות</td></tr>
 <tr><td>מפתח ראשי</td><td>המפתח הקביל שנבחר. האחרים מוגדרים ב־<bdi dir="ltr">SQL</bdi> כ־<code class="xp">unique</code></td><td></td></tr>
-</table></div>
+</table></div></div></div>
+
 <div class="kbox warn"><div class="kbox-h"><span>מספר טלפון אינו מפתח</span></div><div class="kbox-b"><p>הוא נראה ייחודי, אבל חברות הטלפון ממחזרות מספרים, ומספר יכול לעבור בין אנשים. השאלה היא תמיד ״האם זה ייחודי בכל מצב חוקי?״ — לא ״האם זה ייחודי בנתונים שיש לי״.</p></div></div>
 <h3 id="ddl-dangling">למה צריך מפתח זר: קשרים ״מדולדלים״</h3>
 <p>במודל <bdi dir="ltr">ER</bdi> קשר מחבר שתי ישויות קיימות — אין קשר שמצביע על ״כלום״. במודל היחסים הקישור הוא רק דרך <strong>ערכים</strong>: ב־<bdi dir="ltr">deposit</bdi> כתוב שם סניף. אם מישהו הקליד <code class="xp">Avir</code> במקום <code class="xp">Aviv</code>, אין שום הפרה של טיפוס או של מפתח — ובכל זאת החשבון מקושר לסניף שלא קיים. קישור כזה נקרא <strong>קשר מדולדל</strong> (<bdi dir="ltr">dangling</bdi>), ומפתח זר הוא מה שמונע אותו.</p>
 <h3 id="ddl-fk">מתי נבדק מפתח זר — ארבעה מקרים</h3>
-<p>הדוגמה: <code class="xp">deposit.branch_name</code> מפנה ל־<code class="xp">branch</code>. <bdi dir="ltr">deposit</bdi> היא טבלת ה<strong>בן</strong> (המפנה), <bdi dir="ltr">branch</bdi> היא טבלת ה<strong>אב</strong> (שאליה מפנים).</p>
-<div class="tbl"><table>
+<div class="kbox theory"><div class="kbox-h"><span>ארבעת המקרים</span></div><div class="kbox-b"><p>הדוגמה: <code class="xp">deposit.branch_name</code> מפנה ל־<code class="xp">branch</code>. <bdi dir="ltr">deposit</bdi> היא טבלת ה<strong>בן</strong> (המפנה), <bdi dir="ltr">branch</bdi> היא טבלת ה<strong>אב</strong> (שאליה מפנים).</p><div class="tbl"><table>
 <tr><th>#</th><th>פעולה</th><th>באיזו טבלה</th><th>מה נבדק</th></tr>
 <tr><td>1</td><td>insert</td><td>הבן (<bdi dir="ltr">deposit</bdi>)</td><td>שהסניף של השורה החדשה קיים ב־<bdi dir="ltr">branch</bdi></td></tr>
 <tr><td>2</td><td><bdi dir="ltr">update</bdi> של <bdi dir="ltr">branch_name</bdi></td><td>הבן (<bdi dir="ltr">deposit</bdi>)</td><td>שהערך החדש קיים ב־<bdi dir="ltr">branch</bdi></td></tr>
 <tr><td>3</td><td>delete</td><td>האב (<bdi dir="ltr">branch</bdi>)</td><td>שאין ב־<bdi dir="ltr">deposit</bdi> שורות שמפנות לסניף שנמחק</td></tr>
 <tr><td>4</td><td><bdi dir="ltr">update</bdi> של <bdi dir="ltr">branch_name</bdi></td><td>האב (<bdi dir="ltr">branch</bdi>)</td><td>שאין שורות שיישארו מפנות לשם הישן</td></tr>
-</table></div>
+</table></div></div></div>
+
 <div class="kbox example"><div class="kbox-h"><span>האם שאילתה בודקת מפתח זר?</span></div><div class="kbox-b"><p>האם <code class="xp">select</code> בודק את המפתח הזר? <strong>לא</strong> — קריאה לא משנה נתונים, ולכן לא יכולה ליצור הפרה. וההשוואה: אילוץ של מפתח ראשי נבדק רק ב־<bdi dir="ltr">insert</bdi> וב־<bdi dir="ltr">update</bdi> של המפתח; מחיקה לעולם לא יוצרת כפילות.</p></div></div>
 <p>ארבעת המקרים על נתוני דוגמה — כל אחד נדחה:</p>
 <div class="sqlex" data-ex="fk1"></div>
@@ -144,51 +144,51 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="sqlex" data-ex="fk4"></div>
 <div class="sqlex" data-ex="fk5"></div>
 <h3 id="ddl-cascade"><bdi dir="ltr">on delete / on update</bdi> — מה לעשות במקום לדחות</h3>
-<p>ברירת המחדל במקרים 3 ו־4 היא לדחות את הפעולה. אפשר להגדיר התנהגות אחרת, בסוף הגדרת המפתח הזר:</p>
-<pre class="sqlcode" data-hl="">foreign key (branch_name) references branch
+<div class="kbox theory"><div class="kbox-h"><span>האפשרויות במקום דחייה</span></div><div class="kbox-b"><p>ברירת המחדל במקרים 3 ו־4 היא לדחות את הפעולה. אפשר להגדיר התנהגות אחרת, בסוף הגדרת המפתח הזר:</p><pre class="sqlcode" data-hl="">foreign key (branch_name) references branch
     on delete cascade
-    on update cascade</pre>
-<div class="tbl"><table>
+    on update cascade</pre><div class="tbl"><table>
 <tr><th>אפשרות</th><th>מה קורה לשורות בבן כשהאב נמחק / משתנה</th></tr>
 <tr><td>(ברירת מחדל)</td><td>הפעולה על האב נדחית</td></tr>
 <tr><td><code class="xp">cascade</code></td><td>״מפל״: במחיקה — גם שורות הבן נמחקות; בעדכון — גם הן מתעדכנות לערך החדש</td></tr>
 <tr><td><code class="xp">set null</code></td><td>המפתח הזר בשורות הבן הופך ל־<bdi dir="ltr">null</bdi></td></tr>
 <tr><td><code class="xp">set default</code></td><td>המפתח הזר מקבל את ערך ברירת המחדל של העמודה</td></tr>
-</table></div>
+</table></div></div></div>
+
+
 <div class="kbox warn"><div class="kbox-h"><span>רק לפעולות על טבלת האב</span></div><div class="kbox-b"><p>ההתנהגות החלופית חלה רק על מקרים 3 ו־4 — <bdi dir="ltr">delete</bdi> או <bdi dir="ltr">update</bdi> ב־<bdi dir="ltr">branch</bdi>. הוספה או עדכון בטבלת הבן לערך שלא קיים (מקרים 1 ו־2) נדחים <strong>תמיד</strong>.</p></div></div>
-<p>מתי זה הגיוני?</p>
-<div class="tbl"><table>
+<div class="kbox example"><div class="kbox-h"><span>מתי כל אפשרות הגיונית</span></div><div class="kbox-b"><p>מתי זה הגיוני?</p><div class="tbl"><table>
 <tr><th>הגדרה</th><th>מה יקרה</th><th>הגיוני?</th></tr>
 <tr><td><code class="xp">on delete cascade</code> מ־<bdi dir="ltr">deposit</bdi> ל־<bdi dir="ltr">branch</bdi></td><td>סגירת סניף מוחקת את כל החשבונות שלו, עם הכסף</td><td>לא — ״התנהגות מטורפת״ בהקשר הזה</td></tr>
 <tr><td><code class="xp">on delete cascade</code> משורת חשבונית לחשבונית</td><td>מחיקת חשבונית מוחקת את השורות שלה</td><td>כן — לשורה אין משמעות בלי החשבונית</td></tr>
 <tr><td><code class="xp">on update cascade</code> מ־<bdi dir="ltr">deposit</bdi> ל־<bdi dir="ltr">branch</bdi></td><td>שינוי שם סניף (<bdi dir="ltr">Aviv</bdi> ← <bdi dir="ltr">Ramat Aviv</bdi>) מעדכן את כל החשבונות</td><td>כן</td></tr>
-</table></div>
+</table></div></div></div>
+
 <div class="sqlex" data-ex="fk6"></div>
 <div class="sqlex" data-ex="fk7"></div>
 <h3 id="ddl-null"><bdi dir="ltr">null</bdi> במפתחות, והפניה למפתח קביל</h3>
-<div class="tbl"><table>
+<div class="kbox theory"><div class="kbox-h"><span><bdi dir="ltr">null</bdi>, מפתח ראשי ומפתח זר</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>שאלה</th><th>תשובה</th></tr>
 <tr><td>מפתח ראשי יכול להיות <bdi dir="ltr">null</bdi>?</td><td>לא (לפי התקן)</td></tr>
 <tr><td>מפתח זר יכול להיות <bdi dir="ltr">null</bdi>?</td><td>כן — ״לא מקושר״. כדי למנוע, מוסיפים <bdi dir="ltr">not null</bdi></td></tr>
 <tr><td><bdi dir="ltr">unique</bdi> יכול להכיל כמה <bdi dir="ltr">null</bdi>?</td><td>כן — <bdi dir="ltr">null</bdi> לא נחשב שווה ל־<bdi dir="ltr">null</bdi></td></tr>
 <tr><td>לאן מפנה <code class="xp">references t</code>?</td><td>תמיד למפתח הראשי של <bdi dir="ltr">t</bdi>, גם אם לעמודה קוראים אחרת (למשל <code class="xp">prod_id references product</code> מפנה ל־<code class="xp">product.id</code>)</td></tr>
 <tr><td>ואם רוצים מפתח קביל אחר?</td><td>כותבים את העמודה בסוגריים: <code class="xp">references t(col)</code>, ו־<bdi dir="ltr">col</bdi> חייבת להיות <bdi dir="ltr">unique</bdi></td></tr>
-</table></div>
+</table></div></div></div>
 <div class="sqlex" data-ex="fk8"></div>
 <div class="sqlex" data-ex="fk9"></div>
 <div class="sqlex" data-ex="fk10"></div>
 <h3 id="ddl-domain">אילוצי תחום (טיפוסים)</h3>
-<p>לטיפוסים יש שתי מטרות: לוודא שכל ערך שנכנס תקין, וגם לבדוק <strong>שאילתות</strong> עוד לפני שהן רצות — למשל השוואה של סכום לתאריך תיכשל כבר בבדיקת הטיפוסים.</p>
-<div class="tbl"><table>
+<div class="kbox theory"><div class="kbox-h"><span>טיפוסי הנתונים</span></div><div class="kbox-b"><p>לטיפוסים יש שתי מטרות: לוודא שכל ערך שנכנס תקין, וגם לבדוק <strong>שאילתות</strong> עוד לפני שהן רצות — למשל השוואה של סכום לתאריך תיכשל כבר בבדיקת הטיפוסים.</p><div class="tbl"><table>
 <tr><th>תחום</th><th>משמעות</th></tr>
 <tr><td><code class="xp">char(n)</code> / <code class="xp">varchar(n)</code></td><td>מחרוזת באורך קבוע / עד <bdi dir="ltr">n</bdi></td></tr>
 <tr><td><code class="xp">numeric(n,m)</code> / <code class="xp">decimal(n,m)</code></td><td>מספר עשרוני: <bdi dir="ltr">n</bdi> ספרות, מהן <bdi dir="ltr">m</bdi> אחרי הנקודה. ייצוג <strong>מדויק</strong> (קרוב ל־<bdi dir="ltr">int</bdi>, לא ל־<bdi dir="ltr">float</bdi>) — ולכן מתאים לכסף</td></tr>
 <tr><td><code class="xp">integer</code> / <code class="xp">smallint</code></td><td>מספר שלם</td></tr>
 <tr><td><code class="xp">float</code> / <code class="xp">real</code> / <code class="xp">double precision</code></td><td>ממשי (מקורב)</td></tr>
 <tr><td><code class="xp">date</code> / <code class="xp">time</code> / <code class="xp">datetime</code></td><td>תאריך / שעה / שניהם</td></tr>
-</table></div>
-<p>שמות הטיפוסים משתנים בין מערכות (<bdi dir="ltr">number</bdi> או <bdi dir="ltr">numeric, int</bdi> או <bdi dir="ltr">integer, varchar</bdi> ועוד), ולכן הגדרת טבלאות שעוברת ממערכת למערכת לא תמיד רצה כמו שהיא.</p>
-</section>
+</table></div><p>שמות הטיפוסים משתנים בין מערכות (<bdi dir="ltr">number</bdi> או <bdi dir="ltr">numeric, int</bdi> או <bdi dir="ltr">integer, varchar</bdi> ועוד), ולכן הגדרת טבלאות שעוברת ממערכת למערכת לא תמיד רצה כמו שהיא.</p></div></div>
+
+
+<div class="kbox summary" id="part-sum"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul><li><strong><bdi dir="ltr">group by</bdi></strong> מחלק את השורות לקבוצות, ופונקציות הקבוצה מחזירות ערך אחד לכל קבוצה.</li><li><strong><bdi dir="ltr">where</bdi></strong> מסנן שורות לפני ההקבצה, <strong>ו־<bdi dir="ltr">having</bdi></strong> מסנן קבוצות אחריה.</li><li><strong><bdi dir="ltr">null</bdi></strong> הוא ערך לא ידוע. כל פונקציות הקבוצה מתעלמות ממנו, חוץ מ־<code class="xp">count(*)</code>.</li><li><strong>תצפית</strong> היא שם לשאילתה. אפשר לעדכן דרכה רק כשברור איזו שורה בטבלת הבסיס משתנה.</li><li><strong>מפתח זר</strong> נבדק בארבעה מקרים: הוספה ועדכון בטבלת הבן, מחיקה ועדכון בטבלת האב.</li><li><strong><bdi dir="ltr">on delete cascade</bdi></strong> מוחק גם את השורות המצביעות, במקום לדחות את המחיקה.</li></ul></div></div></section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>פונקציות ההקבצה מדלגות על <bdi dir="ltr">null</bdi>. רק <bdi dir="ltr">count</bdi>(*) סופר כל שורה.</li>
 <li><bdi dir="ltr">where</bdi> מסנן שורות לפני ההקבצה, <bdi dir="ltr">having</bdi> מסנן קבוצות אחריה.</li>

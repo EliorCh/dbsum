@@ -12,7 +12,7 @@
 <script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="db" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <link href="layout.css?v=5eef29eb" rel="stylesheet"/>
-<script src="layout.js?v=431012fe"></script>
+<script src="layout.js?v=ff2ccd59"></script>
 <style id="learn-template">:root{--defc:var(--rel)}
 .box.def{border-inline-start-color:var(--rel)}
 .box.def h4{color:var(--rel)} .box.def h4::before{content:"📘 "}
@@ -104,7 +104,7 @@ where (select T.branch_name
 </section>
 <!-- /LECTURES:lec-sql -->
 <section id="sql-traps">
-<h2>מלכודות ב־SQL</h2><div class="kbox warn"><div class="kbox-h"><span>הטעויות שחוזרות בכתיבת SQL</span></div><div class="kbox-b"><p>בסוגריים — הדוגמה בעמוד שמראה את הטעות:</p><div class="tbl"><table>
+<div class="kbox warn"><div class="kbox-h"><span>הטעויות שחוזרות בכתיבת SQL</span></div><div class="kbox-b"><p>בסוגריים — הדוגמה בעמוד שמראה את הטעות:</p><div class="tbl"><table>
 <tr><th>טעות</th><th>מה קורה</th><th>התיקון</th></tr>
 <tr><td>שכחת <code class="xp">distinct</code></td><td>שורות כפולות בתוצאה (b1)</td><td><code class="xp">select distinct</code> כשהשאלה מבקשת רשימת ערכים</td></tr>
 <tr><td>כמה טבלאות ב־<code class="xp">from</code> בלי תנאי צירוף</td><td>מכפלה קרטזית — כל שורה עם כל שורה</td><td>תנאי שוויון ב־where לכל זוג טבלאות, או join</td></tr>
@@ -117,8 +117,6 @@ where (select T.branch_name
 <tr><td>שני <code class="xp">update</code>־ים חופפים</td><td>שורה מתעדכנת פעמיים (u6)</td><td>הפעל קודם את התנאי שתוצאתו לא תיכנס לתנאי השני</td></tr>
 <tr><td>חילוק שלם</td><td><code class="xp">500/1700000 = 0</code> ב־SQLite</td><td><code class="xp">500 * 1.0 / 1700000</code> (b7)</td></tr>
 </table></div></div></div>
-
-
 </section>
 <section id="sql-play">
 <h2>ארגז חול</h2>
@@ -139,8 +137,8 @@ group by branch_name</textarea>
 <li><bdi dir="ltr">contains</bdi> קיים רק בתחביר הקורס.</li>
 <li>בודקים כל שאילתה על הנתונים, ולא רק קוראים אותה.</li>
 </ul></div></div>
-<section class="sumsec" id="sum">
-<h2 id="sum-h">סיכום הפרק כולו</h2>
+<section class="sumsec" id="sum"><div class="kbox summary" id="sum-h"><div class="kbox-h"><span>סיכום הפרק</span></div><div class="kbox-b">
+
 <p class="sumbig"><bdi dir="ltr">SQL</bdi> היא השפה שבה מדברים עם בסיס נתונים אמיתי. היא הצהרתית: כותבים <b>מה</b> רוצים, והמערכת מחליטה איך לחשב. כל שאילתה בסיסית היא ביטוי של אלגברת יחסים: <bdi dir="ltr">select</bdi> היא π, <bdi dir="ltr">from</bdi> היא ×, ו־<bdi dir="ltr">where</bdi> היא σ. מעבר לאלגברה יש ל־<bdi dir="ltr">SQL</bdi> הקבצה, מיון, עדכון נתונים והגדרת טבלאות עם אילוצים.</p><h3>התבנית הבסיסית</h3><p class="mathline"><code class="xp">select A1, …, An  from r1, …, rm  where P</code></p><p>שקולה לביטוי:</p><p class="mathline"><code class="xp">π A1,…,An ( σ P ( r1 × … × rm ) )</code></p><h3>סדר הביצוע — לא סדר הכתיבה</h3><div class="tbl"><table><tr><th>שלב</th><th>מה קורה</th></tr><tr><td>1. from</td><td>המכפלה (או הצירוף) של הטבלאות</td></tr><tr><td>2. where</td><td>סינון שורות בודדות</td></tr><tr><td>3. group by</td><td>חלוקת השורות לקבוצות</td></tr><tr><td>4. having</td><td>סינון קבוצות</td></tr><tr><td><bdi dir="ltr">5. select</bdi> (ו־<bdi dir="ltr">distinct</bdi>)</td><td>בחירת העמודות, ואם כתוב — זריקת כפילויות</td></tr><tr><td>6. order by</td><td>מיון — תמיד בסוף</td></tr></table></div><h3>המבנים העיקריים</h3><div class="sumgrid sg2"><div class="sumc sumc2"><b>שאילתה בסיסית</b><div class="sci" data-db="bank" data-sql="select customer_name, balance
 from deposit
 where balance &gt; 1000"><div class="scc" dir="ltr"><code class="xp">select … from … where</code></div><div class="sce">אילו עמודות, מאילו טבלאות, ואילו שורות נשארות.</div></div><div class="sci" data-db="bank" data-sql="select distinct branch_name
@@ -190,7 +188,7 @@ insert into cards values (1, 'Morag');
 insert into cards values (2, 'Morag')"><div class="scc" dir="ltr"><code class="xp">unique</code></div><div class="sce">ערך ייחודי — מפתח קביל נוסף.</div></div><div class="sci" data-db="bank" data-sql="create table account (no integer primary key, branch_name text not null);
 insert into account (no) values (1)"><div class="scc" dir="ltr"><code class="xp">not null</code></div><div class="sce">חובה לתת ערך.</div></div><div class="sci" data-db="bank" data-sql="create table account (no integer primary key,
   branch_name text references branch(branch_name));
-insert into account values (1, 'Darom')"><div class="scc" dir="ltr"><code class="xp">foreign key … references</code></div><div class="sce">הערך חייב להופיע כמפתח בטבלה אחרת. המערכת דוחה כל פעולה שמפרה אילוץ.</div></div></div></div><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>עם <bdi dir="ltr">group by</bdi>, ב־<bdi dir="ltr">select</bdi> מותר לכתוב בלי פונקציית הקבצה רק עמודות שמופיעות ב־<bdi dir="ltr">group by</bdi>.</li><li><bdi dir="ltr">where</bdi> על שורות, <bdi dir="ltr">having</bdi> על קבוצות. השאלה: ״אפשר לבדוק את התנאי על שורה אחת?״</li><li><bdi dir="ltr">SQL</bdi> לא זורקת כפילויות לבד — <bdi dir="ltr">select distinct</bdi> כשצריך רשימת ערכים.</li><li>אי אפשר להרכיב פונקציות הקבצה: <bdi dir="ltr">max</bdi>(<bdi dir="ltr">avg</bdi>(…)) לא עובד.</li></ul></section>
+insert into account values (1, 'Darom')"><div class="scc" dir="ltr"><code class="xp">foreign key … references</code></div><div class="sce">הערך חייב להופיע כמפתח בטבלה אחרת. המערכת דוחה כל פעולה שמפרה אילוץ.</div></div></div></div><h3>הכי חשוב לזכור</h3><ul class="sumkeys"><li>עם <bdi dir="ltr">group by</bdi>, ב־<bdi dir="ltr">select</bdi> מותר לכתוב בלי פונקציית הקבצה רק עמודות שמופיעות ב־<bdi dir="ltr">group by</bdi>.</li><li><bdi dir="ltr">where</bdi> על שורות, <bdi dir="ltr">having</bdi> על קבוצות. השאלה: ״אפשר לבדוק את התנאי על שורה אחת?״</li><li><bdi dir="ltr">SQL</bdi> לא זורקת כפילויות לבד — <bdi dir="ltr">select distinct</bdi> כשצריך רשימת ערכים.</li><li>אי אפשר להרכיב פונקציות הקבצה: <bdi dir="ltr">max</bdi>(<bdi dir="ltr">avg</bdi>(…)) לא עובד.</li></ul></div></div></section>
 <div class="pager"><a class="prev" href="sql-agg.html"><span>הקודם</span>3.2 · הקבצה, עדכונים והגדרת טבלאות</a><a class="next" href="sum-queries.html"><span>הבא</span>📌 סיכום: מודלים ושאילתות</a></div>
 </div>
 </main>
