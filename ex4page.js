@@ -23,7 +23,7 @@ host.querySelectorAll('.ex4t').forEach(el=>{const t=M.tasks[+el.dataset.i];
     <textarea dir="ltr" spellcheck="false" rows="6" aria-label="השאילתה שלך">-- ${t.id}\n</textarea>
     <div class="ldbtns"><button class="btn runBtn" type="button">בדוק</button><button class="btn ghost hintBtn2" type="button">רמז</button><button class="btn ghost expBtn" type="button">תוצאה צפויה</button><span class="kbd">Ctrl+Enter</span></div>
     <div class="sqlout"></div><div class="pexp" hidden></div>
-    <details class="sol"><summary>פתרון</summary>${t.course!==t.sql?`<div class="sxlab">בתחביר הקורס</div><pre class="sqlcode course">${K.hl(t.course)}</pre><div class="sxlab">גרסה שרצה ב־SQLite</div>`:''}<pre class="sqlcode">${K.hl(t.sql)}</pre></details>`;
+    <details class="sol"><summary>פתרון</summary><div class="ans"><div class="st">${t.course!==t.sql?`<div class="sxlab">בתחביר הקורס</div><pre class="sqlcode course">${K.hl(t.course)}</pre><div class="sxlab">גרסה שרצה ב־SQLite</div>`:''}<pre class="sqlcode">${K.hl(t.sql)}</pre></div></div></details>`;
   el.insertAdjacentHTML('beforeend',side?`<div class="sxgrid"><div class="sxmain">${main}</div>${side}</div>`:main);
   const hints=[...el.querySelectorAll('.hints li')];let n=0;hints.forEach(h=>h.hidden=true);const hb=el.querySelector('.hintBtn2');
   const upd=()=>{hb.textContent=n<hints.length?`רמז ${n+1} מתוך ${hints.length}`:'כל הרמזים פתוחים';hb.disabled=n>=hints.length;};upd();hb.onclick=()=>{if(n<hints.length){hints[n].hidden=false;n++;upd();}};
